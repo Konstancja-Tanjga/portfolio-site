@@ -11,6 +11,7 @@ import { flowLogistics } from "./flow-logistics";
 import { fox } from "./fox";
 import { fsc } from "./fsc";
 import { futures } from "./futures";
+import { mentorWebsite } from "./mentor-website";
 import { ost } from "./ost";
 import { possible } from "./possible";
 import { pzu } from "./pzu";
@@ -30,7 +31,8 @@ import type { CaseStudy, Group, Process } from "./types";
  * holds Ogólnopolska Strefa Talentu. `practice` follows the order
  * Konstancja set on 19 November 2026: the Salesforce FSC concept, World of
  * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. SailRock,
- * merged on 16 November, goes second as the next-newest wall.
+ * merged on 16 November, goes second as the next-newest wall. The mentor
+ * website leads the band, at her request of 7 December 2026.
  */
 export const cases: CaseStudy[] = [
   // product: newest first, by the end of each period on its strip.
@@ -48,6 +50,7 @@ export const cases: CaseStudy[] = [
   // identity
   ost,
   // practice
+  mentorWebsite,
   fsc,
   sailrock,
   sky,
