@@ -12,7 +12,12 @@ import { Lane } from "./Wall";
  * is shown at once.
  */
 export function Counter({ value, run }: { value: string; run: boolean }) {
-  const match = value.match(/^(\D*?)(\d[\d\s,.]*)(.*)$/);
+  // The number ends on a digit, so the space before a unit or "of 21" stays
+  // in the suffix instead of being swallowed by the count.
+  const match = value.match(/^(\D*?)(\d(?:[\d\s,.]*\d)?)(.*)$/);
+  // Thousands written with a space keep one while counting: a narrow no-break
+  // space, the thin space of STYLE.md that a large number cannot break at.
+  const grouped = match ? /\s/.test(match[2]) : false;
   const target = match ? parseFloat(match[2].replace(/[\s,]/g, "")) : NaN;
   const decimals = match && match[2].includes(".") ? match[2].split(".")[1].length : 0;
   const [n, setN] = useState(0);
@@ -42,7 +47,9 @@ export function Counter({ value, run }: { value: string; run: boolean }) {
   return (
     <>
       {match[1]}
-      {(run ? n : 0).toFixed(decimals)}
+      {grouped
+        ? Math.round(run ? n : 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f")
+        : (run ? n : 0).toFixed(decimals)}
       {match[3]}
     </>
   );
