@@ -1,0 +1,428 @@
+import type { CaseStudy } from "./types";
+
+/**
+ * The rebuild of krzysztofkwiecien.com, the site of a career mentor for
+ * senior leaders. It sits in `practice` because it is a freelance job for one
+ * client, run end to end from November to December 2026.
+ *
+ * The audit, the visual system, and the design direction are mine; Claude,
+ * Anthropic's AI model, wrote the code with me in Claude Code. The cover
+ * credit and the Role row say both, as on SailRock; change them together.
+ *
+ * Written for readers whose first language is not English: one idea per
+ * sentence, common words, active voice (docs/STYLE.md).
+ *
+ * Every screen is a flat screenshot of the live site, taken on 7 December
+ * 2026 with Playwright at 1440 by 900 and 390 by 844, at 2x. "Before" is
+ * https://krzysztofkwiecien.com (WordPress); "after" is
+ * https://krzysztofkwiecien.vercel.app, deployed from commit c41a20c of
+ * Konstancja-Tanjga/krzysztofkw. Every number has its source in
+ * docs/copy-edit/log-mentor-website.md. Nothing about use was measured, so
+ * the Outcome row says what was delivered and accepted, and that use is
+ * not measured.
+ */
+
+export const mentorWebsite: CaseStudy = {
+  slug: "mentor-website",
+  title: "A mentor's website",
+  what: "The website of a career mentor for senior leaders, rebuilt from WordPress as one light page with booking in a real calendar",
+  lead:
+    "Krzysztof Kwiecień mentors senior leaders. His WordPress site hid the offer and the booking. I audited it, built a visual system from his logo, and designed one page that ends in his calendar. He accepted the design and corrected only the copy.",
+  status: { state: "live" },
+  group: "practice",
+  cover: {
+    kicker: "PRACTICE · WEBSITE REBUILD",
+    headline: ["A mentor's", "website"],
+    subline: "from a WordPress template to one page that ends in a calendar",
+    stamp: "UX AUDIT · VISUAL SYSTEM · ONE PAGE · CALENDLY · MOBILE",
+    credit: "Audit, design and direction · Built with Claude · 2026",
+    org: "Krzysztof Kwiecień",
+    art: { src: "/work/mentor-website/new-desk-hero.jpg" },
+    shot: { src: "/work/mentor-website/00-cover.jpg" },
+  },
+  meta: [
+    { label: "Role", value: "UX audit, visual system, page design, and direction. Code written with Claude" },
+    { label: "Client", value: "Krzysztof Kwiecień, career mentor, ICF coach, and Hogan assessor" },
+    { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. Calendly for booking" },
+    { label: "Live", value: "The accepted version", href: "https://krzysztofkwiecien.vercel.app" },
+    { label: "Before", value: "The WordPress site", href: "https://krzysztofkwiecien.com" },
+    { label: "Screens", value: "The old site in its own English version. The new site in Google Translate, until his English text is ready" },
+    { label: "Period and team", value: "November to December 2026. Me and the client, with Claude" },
+  ],
+  chapters: [
+    /* ---------------------------------------------------------------- 00 */
+    {
+      id: "in-short",
+      n: "00",
+      heading: "In short",
+      blocks: [
+        {
+          kind: "brief",
+          rows: [
+            {
+              key: "What",
+              value:
+                "The website of a career mentor for senior leaders, rebuilt from a WordPress template as one page.",
+            },
+            {
+              key: "Problem",
+              value:
+                "Visitors had to search for the offer, and booking led to a contact page. On a phone, the only booking button sat almost five screens down.",
+            },
+            {
+              key: "My role",
+              value:
+                "I audited the old site, set the visual system, designed the page, and directed the build. Claude wrote the code with me.",
+            },
+            {
+              key: "Decision 1",
+              value:
+                "The first screen asks a question of the kind he asks leaders, with the booking button next to it.",
+              shot: { src: "/work/mentor-website/new-desk-hero.jpg", alt: "The new first screen: a question, his photograph, and the booking button", to: "#first-screen" },
+            },
+            {
+              key: "Decision 2",
+              value:
+                "Two audiences share one page. A switch shows four situations for a leader or four for a company.",
+              shot: { src: "/work/mentor-website/new-desk-paths.jpg", alt: "The switch between a leader and a company, with one situation open", to: "#situations" },
+            },
+            {
+              key: "Decision 3",
+              value:
+                "The visitor picks a topic on the site and a time in his Calendly calendar. The topic arrives with the booking.",
+              shot: { src: "/work/mentor-website/new-desk-booking-2.jpg", alt: "Step 2 of booking, his Calendly calendar inside the page", to: "#booking" },
+            },
+            {
+              key: "Outcome",
+              value:
+                "The client accepted the design and sent only text corrections. I sent the handover files to the client in December 2026. Use is not measured yet.",
+            },
+            {
+              key: "Period and team",
+              value: "November to December 2026. Me and the client, with Claude writing the code.",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 01 */
+    {
+      id: "old-site",
+      n: "01",
+      heading: "Before: the site I started from",
+      maxim: "A visitor must see in five seconds who this is and what to do next.",
+      standfirst: "Everything in this chapter is the old WordPress site, as I found it, before my work. Point at a note to read it.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/old-desk-hero.jpg",
+          caption: "Before, on a desktop: three blocks compete, and no block tells the visitor what to do.",
+          hotspots: [
+            { x: 12, y: 10, text: "The name sits on the left, and the logo repeats it in the centre. The brand appears twice." },
+            { x: 49, y: 12, text: "A green triangle in the logo, and later one green word on the page. Nothing explains the green. I saw that it came from the logo only after some time." },
+            { x: 6, y: 28, text: "Three equal blocks. None of them is a heading: the page has no H1." },
+            { x: 33, y: 52, text: "The two blocks swap places on a click. On the business page, “For your business!” moves to the left and “For You!” to the right. The visitor loses track of which is which." },
+            { x: 46, y: 32, text: "Orange carries the text and the lines, but the logo is navy and green." },
+            { x: 64, y: 78, text: "Three type styles with no system: a serif, a bold sans serif, and italics. Eight exclamation marks on the page." },
+            { x: 8, y: 88, text: "No priority. Slogans, the offer, and his credentials all get the same weight, so nothing says what matters first." },
+          ],
+        },
+        {
+          kind: "set",
+          size: "phone",
+          items: [
+            {
+              src: "/work/mentor-website/old-phone-hero.jpg",
+              caption: "Before, on a phone: two slogans fill the screen. No photograph and no button.",
+              hotspots: [
+                { x: 45, y: 21, text: "A slogan, not an offer." },
+                { x: 50, y: 50, text: "Orange on navy, in bold, with three exclamation marks." },
+              ],
+            },
+            {
+              src: "/work/mentor-website/old-phone-cta.jpg",
+              caption: "Before: the first booking button, 4 109 px down the page. It opens a contact page with his email address.",
+              hotspots: [{ x: 33, y: 65, text: "The only call to action. It leads to a contact page, not a calendar." }],
+            },
+            {
+              src: "/work/mentor-website/old-phone-voices.jpg",
+              caption: "Before: each recommendation stops in the middle of a sentence.",
+              hotspots: [{ x: 37, y: 40, text: "“See more” hides the rest of the quote." }],
+            },
+            {
+              src: "/work/mentor-website/old-phone-footer.jpg",
+              caption: "Before: the footer, with a LinkedIn link that does not open his profile.",
+              hotspots: [{ x: 15, y: 76, text: "“linkedin” opens linkedin.com, not his profile." }],
+            },
+          ],
+          caption: "Before, on a phone, 390 by 844 px.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 02 */
+    {
+      id: "audit",
+      n: "02",
+      heading: "What the audit found",
+      standfirst: "I measured the English home page of the old site in a browser, at 1440 and 390 px.",
+      blocks: [
+        {
+          kind: "stats",
+          items: [
+            { value: "4.9", label: "phone screens of scrolling to the first booking button" },
+            { value: "0", label: "H1 headings: every heading is an H3" },
+            { value: "8", label: "exclamation marks on the home page" },
+            { value: "18", label: "of 21 links and buttons smaller than 44 px on a phone" },
+            { value: "3", label: "type styles on one screen" },
+            { value: "0", label: "links to his LinkedIn profile" },
+          ],
+        },
+        {
+          kind: "fold",
+          title: "All eleven findings, one line each",
+          hint: "Open: the full list",
+          blocks: [
+            {
+              kind: "points",
+              items: [
+                "<b>No booking on the first screen.</b> The only button, “Start the conversation”, sits 2 713 px down on a desktop and 4 109 px down on a phone. It opens a contact page.",
+                "<b>No outline.</b> The page has no H1 and no H2. Every heading is an H3.",
+                "<b>Blocks that swap places.</b> “For You!” and “For your business!” change sides on a click.",
+                "<b>No priority.</b> Slogans, the offer, and his credentials get the same weight.",
+                "<b>Three type styles on one screen.</b> Montserrat in bold, Playfair Display, and italic quotes.",
+                "<b>A colour from nowhere.</b> Orange leads the page, but the logo is navy and green.",
+                "<b>Slogans before facts.</b> His credentials sit at the bottom of the page.",
+                "<b>Recommendations cut short.</b> Each quote stops in the middle of a sentence, behind “See more”.",
+                "<b>Broken links.</b> “linkedin” opens linkedin.com. In the Polish version, “strona główna” (home page) opens the About page.",
+                "<b>Small targets on a phone.</b> 18 of 21 links and buttons are smaller than 44 px.",
+                "<b>Missing basics.</b> No meta description, and no alternative text on either photograph.",
+              ],
+            },
+          ],
+        },
+        {
+          kind: "fold",
+          title: "The evidence: recommendations and footer of the old site",
+          hint: "Open: two screens with notes",
+          blocks: [
+            {
+              kind: "shot",
+              width: "wall",
+              src: "/work/mentor-website/old-desk-voices.jpg",
+              caption: "Recommendations on the old site: every quote ends with an ellipsis and a link.",
+            },
+            {
+              kind: "shot",
+              width: "wall",
+              src: "/work/mentor-website/old-desk-footer.jpg",
+              caption: "The old footer: the LinkedIn link opens linkedin.com, and his credentials sit just above it.",
+              hotspots: [
+                { x: 8, y: 83, text: "Opens linkedin.com, not his profile." },
+                { x: 30, y: 25, text: "His credentials, at the very bottom of the page." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 03 */
+    {
+      id: "first-screen",
+      n: "03",
+      heading: "One question and one button",
+      maxim: "A question of the kind he asks on the first call says more than a slogan.",
+      standfirst: "Point at the screen to read the notes.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/new-desk-hero.jpg",
+          caption: "After, on a desktop: one question, his photograph, and the booking button on the first screen. His facts follow right below it.",
+          hotspots: [
+            { x: 13, y: 9, text: "The logo in the top-left corner: one brand mark, with his name and role beside it." },
+            { x: 84, y: 9, text: "A booking button in the header, on every screen." },
+            { x: 52, y: 28, text: "His roles first: leadership career mentor, ICF coach, and Hogan assessor." },
+            { x: 51, y: 48, text: "A question as the headline. Five questions of the kind he asks leaders rotate, and the visitor can move to the next one." },
+            { x: 26, y: 90, text: "The booking button on the first screen, with the length of the call beside it." },
+          ],
+        },
+        {
+          kind: "set",
+          size: "phone",
+          pairs: true,
+          items: [
+            { src: "/work/mentor-website/old-phone-hero.jpg", caption: "Before: two slogans, no button." },
+            { src: "/work/mentor-website/new-phone-hero.jpg", caption: "After: the question, with the booking button in the header." },
+            { src: "/work/mentor-website/old-phone-cta.jpg", caption: "Before: the booking button, 4 109 px down. It opens a contact page." },
+            { src: "/work/mentor-website/new-phone-booking-1.jpg", caption: "After: any booking button opens step 1, the topic of the call." },
+          ],
+          caption: "Two pairs, before and after, on the same phone of 390 by 844 px.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 04 */
+    {
+      id: "system",
+      n: "04",
+      heading: "A visual system from the logo",
+      maxim: "Every colour on the page comes from the logo, and each one has one job.",
+      blocks: [
+        {
+          kind: "palette",
+          standfirst: "I set three constraints: a light page with space, no serif type, and no heavy bold. The palette takes the two colours of his logo and derives the greys from the navy.",
+          items: [
+            { hex: "#23304F", name: "Navy", role: "Text, buttons, and the logo", note: "13.1:1 on white" },
+            { hex: "#5B6579", name: "Navy grey", role: "Body text", note: "5.9:1 on white" },
+            { hex: "#E4E8EF", name: "Line", role: "Rules and borders" },
+            { hex: "#F4F6F9", name: "Mist", role: "Alternate section background" },
+            { hex: "#57CA00", name: "Green", role: "The triangle from the logo only: bullets, the active item, and the photographs", note: "Never text, never a button" },
+          ],
+        },
+        {
+          kind: "points",
+          items: [
+            "<b>One typeface.</b> Hanken Grotesk at weights 300, 400, and 500, on a scale of 1.25 from 18 px.",
+            "<b>Green only as a mark.</b> The triangle from the logo marks a list item, the active tab, and the edge of each photograph. It never fills a button.",
+            "<b>Space.</b> Sections are 96 to 168 px apart. The header keeps a margin from the top edge.",
+          ],
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 05 */
+    {
+      id: "situations",
+      n: "05",
+      heading: "Two audiences, one page",
+      maxim: "A leader and an HR director come with different situations, so the page asks which one is theirs.",
+      standfirst: "Point at the screen to read the notes.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/new-desk-paths.jpg",
+          caption: "After: the company side, with the succession situation open and its booking button.",
+          hotspots: [
+            { x: 78, y: 25, text: "A switch instead of two sub-pages: “For yourself” or “For the company”." },
+            { x: 12, y: 45, text: "Situations, not services. Each side lists four situations a visitor recognises." },
+            { x: 88, y: 62, text: "Each situation opens what he does about it, in three bullets." },
+            { x: 52, y: 83, text: "Each situation ends in booking. “Let's talk about it” opens booking with this topic already chosen." },
+          ],
+        },
+        {
+          kind: "set",
+          size: "phone",
+          pairs: true,
+          items: [
+            { src: "/work/mentor-website/new-phone-paths-me.jpg", caption: "The switch, after: “For yourself”, four situations of a leader." },
+            { src: "/work/mentor-website/new-phone-paths.jpg", caption: "The switch, after: “For the company”, four situations of a company." },
+            { src: "/work/mentor-website/old-phone-voices.jpg", caption: "Recommendations, before: each quote stops in the middle of a sentence." },
+            { src: "/work/mentor-website/new-phone-voices.jpg", caption: "Recommendations, after: each quote in full, one at a time, with arrows." },
+          ],
+          caption: "Left pair: the two sides of the switch. Right pair: recommendations, before and after.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 06 */
+    {
+      id: "booking",
+      n: "06",
+      heading: "From a contact page to a calendar",
+      maxim: "A call is booked when visitors have a time, not when they have an email address.",
+      blocks: [
+        {
+          kind: "flow",
+          stages: [
+            { title: "Topic, on the site", body: "The visitor chooses a leader or a company, a situation, and an optional note." },
+            { title: "Time, in Calendly", body: "His Calendly calendar opens inside the page and shows his free times." },
+            { title: "Confirmation, by email", body: "The topic and the note arrive with the booking he receives. Both sides get a confirmation email." },
+          ],
+          note: "The site stores nothing. The topic travels to Calendly as the answer to its first question, so he reads it before the call.",
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/new-desk-booking-1.jpg",
+          caption: "Step 1: the topic comes preselected from the situation the visitor opened.",
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/new-desk-booking-2.jpg",
+          caption: "Step 2: his Calendly calendar, inside the same panel.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 07 */
+    {
+      id: "gaps",
+      n: "07",
+      heading: "Gaps closed before launch",
+      standfirst: "A new page must not break what the old one did. These details keep the old links and features working.",
+      blocks: [
+        {
+          kind: "points",
+          items: [
+            "<b>His LinkedIn profile.</b> The footer link now opens his profile, not linkedin.com.",
+            "<b>Old addresses still work.</b> /o-mnie/, /dla-twojego-biznesu/, and /kontakt/ redirect to the matching section, so search results and bookmarks keep working.",
+            "<b>The privacy policy moved with the site.</b> It had lived on a WordPress page that the switch removes.",
+            "<b>English until his translation is ready.</b> EN opens the page in Google Translate. Google Translate blocks form fields. So in the translated page, booking opens Calendly directly.",
+            "<b>Fonts from his own server.</b> Visitors' IP addresses no longer go to Google Fonts.",
+            "<b>Basics.</b> One H1, alternative text on every photograph, contrast of 4.5:1 or more, and touch targets of 44 px.",
+          ],
+        },
+        {
+          kind: "tabs",
+          label: "The new details",
+          items: [
+            {
+              label: "Footer",
+              blocks: [{ kind: "shot", width: "wall", src: "/work/mentor-website/new-desk-footer.jpg", caption: "The contact section and the footer: phone and email to copy, and his LinkedIn profile." }],
+            },
+            {
+              label: "English",
+              blocks: [{ kind: "shot", width: "wall", src: "/work/mentor-website/new-desk-lang.jpg", caption: "EN: the English version is in preparation, and the page can open in automatic translation." }],
+            },
+          ],
+        },
+        {
+          kind: "set",
+          size: "phone",
+          pairs: true,
+          items: [
+            { src: "/work/mentor-website/old-phone-footer.jpg", caption: "The footer, before: “linkedin” opens linkedin.com." },
+            { src: "/work/mentor-website/new-phone-footer.jpg", caption: "The footer, after: “LinkedIn” opens his profile." },
+            { src: "/work/mentor-website/old-phone-contact.jpg", caption: "Contact, before: a separate page with his email address and no booking." },
+            { src: "/work/mentor-website/new-phone-cta.jpg", caption: "Contact, after: the booking button, with phone and email to copy." },
+          ],
+          caption: "Left pair: the LinkedIn link. Right pair: contact. Before and after, on a phone.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 08 */
+    {
+      id: "differently",
+      n: "08",
+      heading: "What I would do differently",
+      blocks: [
+        {
+          kind: "joint",
+          question: "What would make the next rebuild faster and easier to judge?",
+          answers: [
+            "Measure the old site first. I have no booking numbers from before, so I cannot show a change in bookings.",
+            "Agree on the hosting at the start. The hosting question came at the end and added a handover step.",
+            "Ask for the text corrections as edits in a shared document, not as a list of changes.",
+          ],
+        },
+      ],
+    },
+  ],
+};

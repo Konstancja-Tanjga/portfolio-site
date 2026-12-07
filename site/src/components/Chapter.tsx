@@ -49,7 +49,7 @@ function BlockView({ block }: { block: Block }) {
     case "duo":
       return <Duo items={block.items} caption={block.caption} width={block.width} />;
     case "set":
-      return <ShotSet items={block.items} size={block.size} caption={block.caption} />;
+      return <ShotSet items={block.items} size={block.size} pairs={block.pairs} caption={block.caption} />;
     case "video":
       return (
         <Video

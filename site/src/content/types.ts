@@ -301,6 +301,13 @@ export type Block =
       items: Shot[];
       /** phone: tall handset · square: an icon or illustration · wide: a screen */
       size?: "phone" | "square" | "wide";
+      /**
+       * The items read as before-and-after pairs, in order: two pairs share a
+       * row, with a wider gap between the pairs than inside a pair, so the
+       * reader sees which two screens belong together. On a narrow screen,
+       * one pair per row.
+       */
+      pairs?: boolean;
       caption?: string;
     }
   | ({ kind: "video"; width?: Width } & Video)

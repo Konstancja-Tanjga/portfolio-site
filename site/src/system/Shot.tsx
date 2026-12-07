@@ -75,17 +75,19 @@ export function Duo({ items, caption, width = "wall" }: { items: ShotData[]; cap
 export function ShotSet({
   items,
   size = "phone",
+  pairs,
   caption,
 }: {
   items: ShotData[];
   size?: "phone" | "square" | "wide";
+  pairs?: boolean;
   caption?: string;
 }) {
   const { ref, shown } = useReveal<HTMLElement>();
   return (
     <Lane width="wall">
       <figure ref={ref} className={shown ? "shot shot--set is-shown" : "shot shot--set"}>
-        <div className={`shot__set shot__set--${size}`}>
+        <div className={`shot__set shot__set--${size}${pairs ? " shot__set--pairs" : ""}`}>
           {items.map((item, i) => (
             <div className="shot__cell" key={item.src ?? i}>
               <ShotFrame {...item} />
