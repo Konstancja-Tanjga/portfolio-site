@@ -25,6 +25,8 @@ https://krzysztofkwiecien.vercel.app, deployed from commit `c41a20c` of
 | “Almost five screens down” | 4 012 px ÷ 844 px = 4.75 screens |
 | The button opens a contact page with his email address | `/kontakt/` has no `form` and no `input`; its only contact link is `mailto:kkwiecienhr@outlook.com` |
 | No H1 and no H2; every heading is an H3 | `document.querySelectorAll('h1')` and `('h2')` return 0 |
+| The two blocks swap places on a click | At 1440 px, “Dla Ciebie!” starts at x = 100 px on `/` and at x = 533 px on `/dla-twojego-biznesu/`; “Dla Twojego biznesu!” moves from 534 px to 100 px |
+| Green unexplained; no priority between slogans, offer, and credentials | Konstancja's reading of the page as a first-time visitor, 7 December 2026; stated as her experience, not as a measurement |
 | Three equal blocks on the first screen | “Dla Ciebie!”, “Dla Twojego biznesu!”, and the photograph, in three columns of one row at 1440 px |
 | Nine exclamation marks on the page | Count of `!` in `document.body.innerText` at 1440 px: 9 (10 at 390 px) |
 | Three exclamation marks in the navy block on a phone | “Dla Twojego biznesu!”, “…najlepszych liderów!”, “Uwolnij ich potencjał!” |

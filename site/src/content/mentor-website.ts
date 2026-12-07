@@ -109,20 +109,23 @@ export const mentorWebsite: CaseStudy = {
     {
       id: "old-site",
       n: "01",
-      heading: "The site I started from",
+      heading: "Before: the site I started from",
       maxim: "A visitor must see in five seconds who this is and what to do next.",
-      standfirst: "The first screen of the WordPress site, on a desktop and on a phone. Point at a note to read it.",
+      standfirst: "Everything in this chapter is the old WordPress site, as I found it, before my work. Point at a note to read it.",
       blocks: [
         {
           kind: "shot",
-          width: "wall",
+          width: "column",
           src: "/work/mentor-website/old-desk-hero.jpg",
           caption: "Before, on a desktop: three blocks compete, and no block tells the visitor what to do.",
           hotspots: [
-            { x: 50, y: 5, text: "The logo sits in the centre, and the name repeats on the left. The brand appears twice." },
+            { x: 15, y: 5, text: "The name sits on the left, and the logo repeats it in the centre. The brand appears twice." },
+            { x: 49, y: 4, text: "A green triangle in the logo, and later one green word on the page. Nothing explains the green. I saw that it came from the logo only after some time." },
             { x: 17, y: 22, text: "Three equal blocks. None of them is a heading: the page has no H1." },
+            { x: 33, y: 40, text: "The two blocks swap places on a click. On the business page, “Dla Twojego biznesu!” moves to the left and “Dla Ciebie!” to the right. The visitor loses track of which is which." },
             { x: 48, y: 30, text: "Orange carries the text and the lines, but the logo is navy and green." },
-            { x: 50, y: 62, text: "A serif face, a bold sans serif, and nine exclamation marks on the page." },
+            { x: 50, y: 62, text: "Three type styles with no system: a serif, a bold sans serif, and italics. Nine exclamation marks on the page." },
+            { x: 50, y: 88, text: "No priority. Slogans, the offer, and his credentials all get the same weight, so nothing says what matters first." },
           ],
         },
         {
@@ -139,10 +142,24 @@ export const mentorWebsite: CaseStudy = {
             },
             {
               src: "/work/mentor-website/old-phone-cta.jpg",
-              caption: "The first booking button, 4 012 px down the page. It opens a contact page with his email address.",
+              caption: "Before: the first booking button, 4 012 px down the page. It opens a contact page with his email address.",
               hotspots: [{ x: 30, y: 59, text: "The only call to action. It leads to a contact page, not a calendar." }],
             },
+            {
+              src: "/work/mentor-website/old-phone-voices.jpg",
+              caption: "Before: each recommendation stops in the middle of a sentence.",
+              hotspots: [{ x: 57, y: 42, text: "“Zobacz więcej” (see more) hides the rest of the quote." }],
+            },
+            {
+              src: "/work/mentor-website/old-phone-footer.jpg",
+              caption: "Before: the footer, with links that go to the wrong place.",
+              hotspots: [
+                { x: 15, y: 76, text: "Opens linkedin.com, not his profile." },
+                { x: 22, y: 80, text: "“Strona główna” (home page) opens the About page." },
+              ],
+            },
           ],
+          caption: "Before, on a phone, 390 by 844 px.",
         },
       ],
     },
@@ -159,6 +176,8 @@ export const mentorWebsite: CaseStudy = {
           items: [
             "<b>No booking on the first screen.</b> The only button sits 2 783 px down on a desktop and 4 012 px down on a phone. It opens a contact page.",
             "<b>No outline.</b> The page has no H1 and no H2. Every heading is an H3, so search engines and screen readers get no outline.",
+            "<b>Blocks that swap places.</b> “Dla Ciebie!” (for you) and “Dla Twojego biznesu!” (for your business) change sides on a click, so a visitor cannot learn where each one is.",
+            "<b>No priority.</b> Slogans, the offer, and his credentials get the same weight. Nothing says what matters first.",
             "<b>Three type styles on one screen.</b> Montserrat in bold, Playfair Display, and italic quotes.",
             "<b>A colour from nowhere.</b> Orange leads the page, but the logo is navy and green. Green appears once, on one word.",
             "<b>Slogans before facts.</b> Thirty-three years in HR, the ICF coach credential, and the Hogan certification sit at the bottom.",
