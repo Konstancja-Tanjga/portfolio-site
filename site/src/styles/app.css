@@ -1610,6 +1610,15 @@ img { max-width: 100%; height: auto; }
 .shot__set--phone { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 .shot__set--square { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 .shot__set--wide { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+/* Before-and-after pairs: one pair per row on a phone, two pairs per row
+   from a tablet up, with an empty track between the pairs so the eye
+   groups them by distance before it reads a caption. */
+.shot__set--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--bh-space-6); }
+@media (min-width: 720px) {
+  .shot__set--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)) var(--bh-space-6) repeat(2, minmax(0, 1fr)); }
+  .shot__set--pairs > .shot__cell:nth-child(4n + 3) { grid-column: 4; }
+  .shot__set--pairs > .shot__cell:nth-child(4n + 4) { grid-column: 5; }
+}
 
 .shot__cell { min-width: 0; }
 /* The images inside a set keep their own proportions — these are exports of

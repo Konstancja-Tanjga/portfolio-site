@@ -1460,6 +1460,12 @@ article { position: relative; z-index: 1; }
 .shot--set .shot__cell:nth-child(3) { transition-delay: 200ms; }
 .shot--set .shot__cell:nth-child(4) { transition-delay: 300ms; }
 .shot--set .shot__cell:nth-child(5) { transition-delay: 400ms; }
+/* Each cell carries a transform, so each is its own stacking context and a
+   later cell paints over the bubbles of the one before it. The cell under
+   the cursor rises above its neighbours, so its notes are never covered. */
+.shot--set .shot__cell, .shot--duo .shot__pair > div { position: relative; }
+.shot--set .shot__cell:hover, .shot--set .shot__cell:focus-within,
+.shot--duo .shot__pair > div:hover, .shot--duo .shot__pair > div:focus-within { z-index: 2; }
 .shot--set .shot__stage::after { content: none !important; }
 
 /* folders: brackets, not a raster */
