@@ -30,9 +30,10 @@ import type { CaseStudy, Group, Process } from "./types";
  * with the two short pages, Xecta and Riyad Bank, at the end. `identity`
  * holds Ogólnopolska Strefa Talentu. `practice` follows the order
  * Konstancja set on 19 November 2026: the Salesforce FSC concept, World of
- * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. SailRock,
- * merged on 16 November, goes second as the next-newest wall. The mentor
- * website leads the band, at her request of 7 December 2026.
+ * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. Two walls
+ * were added at the front later: the mentor website leads the band, at her
+ * request of 7 December 2026, and SailRock, merged on 16 November, follows
+ * the FSC concept.
  */
 export const cases: CaseStudy[] = [
   // product: newest first, by the end of each period on its strip.

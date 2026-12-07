@@ -3,11 +3,11 @@ import type { CaseStudy } from "./types";
 /**
  * The rebuild of krzysztofkwiecien.com, the site of a career mentor for
  * senior leaders. It sits in `practice` because it is a freelance job for one
- * client, run end to end in five weeks.
+ * client, run end to end from November to December 2026.
  *
  * The audit, the visual system, and the design direction are mine; Claude,
- * Anthropic's AI model, wrote the code with me in Claude Code. The credit
- * says both, as on SailRock; change them together.
+ * Anthropic's AI model, wrote the code with me in Claude Code. The cover
+ * credit and the Role row say both, as on SailRock; change them together.
  *
  * Written for readers whose first language is not English: one idea per
  * sentence, common words, active voice (docs/STYLE.md).
@@ -15,9 +15,11 @@ import type { CaseStudy } from "./types";
  * Every screen is a flat screenshot of the live site, taken on 7 December
  * 2026 with Playwright at 1440 by 900 and 390 by 844, at 2x. "Before" is
  * https://krzysztofkwiecien.com (WordPress); "after" is
- * https://krzysztofkwiecien.vercel.app. Every number has its source in
+ * https://krzysztofkwiecien.vercel.app, deployed from commit c41a20c of
+ * Konstancja-Tanjga/krzysztofkw. Every number has its source in
  * docs/copy-edit/log-mentor-website.md. Nothing about use was measured, so
- * the Outcome row says what the client did, and no more.
+ * the Outcome row says what was delivered and accepted, and that use is
+ * not measured.
  */
 
 export const mentorWebsite: CaseStudy = {
@@ -64,7 +66,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "Problem",
               value:
-                "Visitors could not see the offer or book a call. On a phone, the only booking button sat almost five screens down.",
+                "Visitors had to search for the offer, and booking led to a contact page. On a phone, the only booking button sat almost five screens down.",
             },
             {
               key: "My role",
@@ -74,7 +76,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "Decision 1",
               value:
-                "The first screen asks the question he asks leaders, and offers the booking button next to it.",
+                "The first screen asks a question of the kind he asks leaders, with the booking button next to it.",
               shot: { src: "/work/mentor-website/new-desk-hero.jpg", alt: "The new first screen: a question, his photograph, and the booking button", to: "#first-screen" },
             },
             {
@@ -92,7 +94,11 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "The client accepted the design and sent only text corrections. His administrator received the files in December 2026. Use is not measured yet.",
+                "The client accepted the design and sent only text corrections. I sent the handover files to the client in December 2026. Use is not measured yet.",
+            },
+            {
+              key: "Period and team",
+              value: "November to December 2026. Me and the client, with Claude writing the code.",
             },
           ],
         },
@@ -133,8 +139,8 @@ export const mentorWebsite: CaseStudy = {
             },
             {
               src: "/work/mentor-website/old-phone-cta.jpg",
-              caption: "The first booking button, 4 012 px down the page. It opens a contact page.",
-              hotspots: [{ x: 30, y: 59, text: "The only call to action. It leads to an email address, not a calendar." }],
+              caption: "The first booking button, 4 012 px down the page. It opens a contact page with his email address.",
+              hotspots: [{ x: 30, y: 59, text: "The only call to action. It leads to a contact page, not a calendar." }],
             },
           ],
         },
@@ -152,11 +158,11 @@ export const mentorWebsite: CaseStudy = {
           kind: "points",
           items: [
             "<b>No booking on the first screen.</b> The only button sits 2 783 px down on a desktop and 4 012 px down on a phone. It opens a contact page.",
-            "<b>No outline.</b> The page has no H1 and no H2. Search engines and screen readers get no structure.",
+            "<b>No outline.</b> The page has no H1 and no H2. Every heading is an H3, so search engines and screen readers get no outline.",
             "<b>Three type styles on one screen.</b> Montserrat in bold, Playfair Display, and italic quotes.",
             "<b>A colour from nowhere.</b> Orange leads the page, but the logo is navy and green. Green appears once, on one word.",
             "<b>Slogans before facts.</b> Thirty-three years in HR, the ICF coach credential, and the Hogan certification sit at the bottom.",
-            "<b>Recommendations cut short.</b> Each quote stops in the middle of a sentence, behind a “Zobacz więcej” link.",
+            "<b>Recommendations cut short.</b> Each quote stops in the middle of a sentence, behind a “Zobacz więcej” (see more) link.",
             "<b>Broken links.</b> “linkedin” opens linkedin.com, not his profile. “strona główna” (home page) opens the About page.",
             "<b>Small targets on a phone.</b> 18 of 21 links and buttons are smaller than 44 px.",
             "<b>Missing basics.</b> No meta description, and no alternative text on either photograph.",
@@ -194,15 +200,15 @@ export const mentorWebsite: CaseStudy = {
       id: "first-screen",
       n: "03",
       heading: "One question and one button",
-      maxim: "His best sales argument is the question he asks on the first call.",
+      maxim: "A question of the kind he asks on the first call says more than a slogan.",
       blocks: [
         {
           kind: "points",
           items: [
             "<b>A question as the headline.</b> Five questions of the kind he asks leaders rotate, typed one letter at a time. The visitor can move to the next one.",
-            "<b>The booking button on the first screen.</b> “Umów bezpłatną rozmowę”, with “45 minutes, no obligation” beside it.",
+            "<b>The booking button on the first screen.</b> “Umów bezpłatną rozmowę” (book a free call), with “45 minutes, no obligation” beside it.",
             "<b>The logo in the top-left corner.</b> One brand mark, with his name and role beside it.",
-            "<b>Facts under the fold.</b> 33 years, ICF, Hogan, and C-level work, in one strip, before any slogan.",
+            "<b>Facts right below the first screen.</b> 33 years, ICF, Hogan, and C-level work, in one strip, before any slogan.",
           ],
         },
         {
@@ -245,7 +251,7 @@ export const mentorWebsite: CaseStudy = {
           kind: "points",
           items: [
             "<b>One typeface.</b> Hanken Grotesk at weights 300, 400, and 500, on a scale of 1.25 from 18 px.",
-            "<b>Green as a mark, not a colour.</b> The triangle from the logo marks a list item, the active tab, and the edge of each photograph. It never fills a button.",
+            "<b>Green only as a mark.</b> The triangle from the logo marks a list item, the active tab, and the edge of each photograph. It never fills a button.",
             "<b>Space.</b> Sections are 96 to 168 px apart. The header keeps a margin from the top edge.",
           ],
         },
@@ -295,7 +301,7 @@ export const mentorWebsite: CaseStudy = {
           kind: "flow",
           stages: [
             { title: "Topic, on the site", body: "The visitor chooses a leader or a company, a situation, and an optional note." },
-            { title: "Time, in Calendly", body: "His Calendly calendar opens inside the page and shows only his free times." },
+            { title: "Time, in Calendly", body: "His Calendly calendar opens inside the page and shows his free times." },
             { title: "Confirmation, by email", body: "The topic and the note arrive with the booking he receives. Both sides get a confirmation email." },
           ],
           note: "The site stores nothing. The topic travels to Calendly as the answer to its first question, so he reads it before the call.",
@@ -330,7 +336,7 @@ export const mentorWebsite: CaseStudy = {
       id: "gaps",
       n: "07",
       heading: "Gaps closed before launch",
-      standfirst: "A new page must not break what the old one did. These are the details that make the switch safe.",
+      standfirst: "A new page must not break what the old one did. These details keep the old links and features working.",
       blocks: [
         {
           kind: "points",
@@ -338,7 +344,7 @@ export const mentorWebsite: CaseStudy = {
             "<b>His LinkedIn profile.</b> The footer link now opens his profile, not linkedin.com.",
             "<b>Old addresses still work.</b> /o-mnie/, /dla-twojego-biznesu/, and /kontakt/ redirect to the matching section, so search results and bookmarks keep working.",
             "<b>The privacy policy moved with the site.</b> It had lived on a WordPress page that the switch removes.",
-            "<b>English until his translation is ready.</b> EN opens the page in Google Translate. In the translated page, booking opens Calendly directly, because the translator blocks form fields.",
+            "<b>English until his translation is ready.</b> EN opens the page in Google Translate. Google Translate blocks form fields. So in the translated page, booking opens Calendly directly.",
             "<b>Fonts from his own server.</b> Visitors' IP addresses no longer go to Google Fonts.",
             "<b>Basics.</b> One H1, alternative text on every photograph, contrast of 4.5:1 or more, and touch targets of 44 px.",
           ],
@@ -379,7 +385,7 @@ export const mentorWebsite: CaseStudy = {
           question: "What would make the next rebuild faster and easier to judge?",
           answers: [
             "Measure the old site first. I have no booking numbers from before, so I cannot show a change in bookings.",
-            "Agree the host on day one. The hosting question came at the end and added a handover step.",
+            "Agree on the hosting at the start. The hosting question came at the end and added a handover step.",
             "Ask for the text corrections as edits in a shared document, not as a list of changes.",
           ],
         },
