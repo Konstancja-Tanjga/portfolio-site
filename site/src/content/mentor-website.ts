@@ -395,10 +395,14 @@ export const mentorWebsite: CaseStudy = {
         {
           kind: "set",
           size: "phone",
+          pairs: true,
           items: [
-            { src: "/work/mentor-website/new-phone-cta.jpg", caption: "The contact section on a phone." },
-            { src: "/work/mentor-website/new-phone-lang.jpg", caption: "English, from the phone menu." },
+            { src: "/work/mentor-website/old-phone-footer.jpg", caption: "The footer, before: “linkedin” opens linkedin.com." },
+            { src: "/work/mentor-website/new-phone-footer.jpg", caption: "The footer, after: “LinkedIn” opens his profile." },
+            { src: "/work/mentor-website/old-phone-contact.jpg", caption: "Contact, before: a separate page with his email address and no booking." },
+            { src: "/work/mentor-website/new-phone-cta.jpg", caption: "Contact, after: the booking button, with phone and email to copy." },
           ],
+          caption: "Left pair: the LinkedIn link. Right pair: contact. Before and after, on a phone.",
         },
       ],
     },

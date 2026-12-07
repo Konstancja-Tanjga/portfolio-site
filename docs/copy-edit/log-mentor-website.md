@@ -29,7 +29,7 @@ do on the Polish page. File names below are in the site repository.
 | --- | --- |
 | Booking button 2 713 px down on a desktop, 4 109 px on a phone | Top of the “Start the conversation” link plus `scrollY`, on `/en/for-you/` |
 | 4.9 phone screens; “almost five screens down” | 4 109 px ÷ 844 px = 4.87 screens, shown to one decimal |
-| The button opens a contact page with his email address | `/en/contact/` and `/kontakt/`: no `form`, no `input`; the contact link is `mailto:kkwiecienhr@outlook.com` |
+| The button opens a contact page with his email address; the contact page has no booking (chapter 07, phone pair) | `/en/contact/` and `/kontakt/`: no `form`, no `input`; the contact link is `mailto:kkwiecienhr@outlook.com` |
 | No H1 and no H2; every heading is an H3 | `document.querySelectorAll('h1')` and `('h2')` return 0 |
 | Three equal blocks on the first screen | “For You!”, “For your business!”, and the photograph, in three columns of one row at 1440 px |
 | The two blocks swap places on a click | At 1440 px, “For You!” starts at x = 100 px on `/en/for-you/` and at x = 533 px on `/en/for-your-business/`; “For your business!” moves from 534 px to 100 px. The Polish pages behave the same |
