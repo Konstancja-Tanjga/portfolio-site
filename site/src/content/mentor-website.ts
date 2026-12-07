@@ -115,7 +115,7 @@ export const mentorWebsite: CaseStudy = {
       blocks: [
         {
           kind: "shot",
-          width: "column",
+          width: "wall",
           src: "/work/mentor-website/old-desk-hero.jpg",
           caption: "Before, on a desktop: three blocks compete, and no block tells the visitor what to do.",
           hotspots: [
