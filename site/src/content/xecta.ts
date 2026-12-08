@@ -35,7 +35,7 @@ export const xecta: CaseStudy = {
   title: "Xecta: product and website",
   what: "A production surveillance platform for upstream oil and gas, and the company website",
   lead:
-    "Two projects for Xecta, a Texas company that makes production surveillance and optimisation software for upstream oil and gas. The first is a web application with heavy data visualisation for operators who are not analysts. The second is the company website, xecta.com. I documented the product work in Confluence for a distributed US team.",
+    "Product screens and the company website for Xecta, a Texas company that makes production surveillance and optimisation software for upstream oil and gas.",
   leadAccent: { text: "production surveillance and optimisation software for upstream oil and gas", hex: "#e3d2ad" },
   status: { state: "live" },
   group: "product",

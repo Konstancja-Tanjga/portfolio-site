@@ -39,7 +39,7 @@ export const pzu: CaseStudy = {
   title: "MojePZU",
   what: "An insurer's customer portal, redesigned through three rounds of interviews",
   lead:
-    "The redesign of mojepzu.pl, the customer portal of the insurer PZU, before and after logging in. I was the only UI designer on the project. I took the portal through three prototypes, with a round of in-depth interviews feeding each one, and the result shipped to production.",
+    "The customer portal of the insurer PZU, redesigned through three prototypes, each fed by a round of in-depth interviews.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -90,7 +90,7 @@ export const pzu: CaseStudy = {
             {
               key: "My role",
               value:
-                "The only designer: the business workshops, co-designed and run by me, the competitor audit and benchmark, lo-fi mockups tested with users, the clickable prototype.",
+                "The only designer: the business workshops, co-designed and run by me, the competitor audit and benchmark, lo-fi mockups tested with users, and the clickable prototype.",
             },
             {
               key: "Decision 1",
@@ -113,7 +113,7 @@ export const pzu: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Shipped to production on mojepzu.pl after three prototypes. Usage, self-service rates, and support contacts were not measured after launch, so none is claimed.",
+                "Shipped. Usage, self-service rates, and support contacts were not measured after launch, so no result is claimed.",
             },
           ],
         },
