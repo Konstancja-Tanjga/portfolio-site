@@ -79,7 +79,7 @@ export const volvo: CaseStudy = {
   title: "Volvo Group ERP",
   what: "A legacy ERP redesign: partners, users, search, reports, and e-mail",
   lead:
-    "Baldo is an ERP application in the Volvo Group that handles user authorisation for more than 500 applications and works as a master-data hub. I researched how its key users work and redesigned its search, its reports, the e-mails sent to new users, and the Partner, User, and Unit screens.",
+    "I researched how Volvo Group administrators grant access to more than 500 applications, then redesigned the screens they do it on.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -102,7 +102,6 @@ export const volvo: CaseStudy = {
     { label: "Role", value: "Senior UX/UI Designer, contract" },
     { label: "Company", value: "Volvo Group, Baldo" },
     { label: "Team", value: "Four Angular developers, a business analyst, a product owner, a project manager, and me" },
-    { label: "Scope", value: "User authorisation and master data across the group" },
     { label: "Period", value: "August 2022 to August 2023" },
   ],
   chapters: [
@@ -117,12 +116,12 @@ export const volvo: CaseStudy = {
             {
               key: "What",
               value:
-                "Baldo, the internal Volvo Group platform that authorises users for more than 500 applications and feeds hundreds of subscribers as a master-data hub.",
+                "Baldo, the internal Volvo Group platform for user authorisation, and a master-data hub that feeds hundreds of subscribers.",
             },
             {
               key: "Problem",
               value:
-                "Administrators did it on dense tables under one row of tabs, and assembled reports field by field in long forms.",
+                "Administrators managed access on dense tables under one row of tabs and assembled reports field by field in long forms.",
             },
             {
               key: "My role",
@@ -150,7 +149,7 @@ export const volvo: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Before-and-after boards, prototypes, and Figma files with most frames Approved /Done. What was released, and when, is not on record, so no results figures.",
+                "Before-and-after boards, prototypes, and Figma files with most frames marked Approved or Done. What was released, and when, is not on record, so the study gives no results.",
             },
           ],
         },

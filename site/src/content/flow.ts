@@ -31,7 +31,7 @@ export const flow: CaseStudy = {
   title: "APplus Flow mode",
   what: "A new navigation, page layout, and FOX v2.5 components for an existing part of APplus ERP",
   lead:
-    "Flow mode is the board view of APplus ERP: work items sit in columns by status and move from one column to the next. It shipped in APplus 8 in October 2023, before I joined. My part came later: a new navigation, a new Page details layout, the move to FOX v2.5, and the components that move needed.",
+    "A board view that worked but had no navigation model. I gave it one, along with a new details layout and a move to FOX v2.5.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -46,7 +46,7 @@ export const flow: CaseStudy = {
   meta: [
     { label: "Role", value: "Lead Designer, UX Engineer" },
     { label: "Company", value: "Asseco Solutions" },
-    { label: "Product", value: "APplus ERP, Flow mode, in the product since APplus 8 (October 2023)" },
+    { label: "Product", value: "APplus ERP, Flow mode" },
     {
       label: "Design system",
       value: "FOX, Asseco's design system, which I lead; Flow mode's screens migrated to v2.5. The link opens the public v1 Storybook",
@@ -67,7 +67,7 @@ export const flow: CaseStudy = {
           rows: [
             {
               key: "What",
-              value: "The board view of APplus ERP: columns by status, one card per item. In the product since APplus 8, before I joined.",
+              value: "The board view of APplus ERP: columns by status, one card per item. It shipped in APplus 8 in October 2023, before I joined.",
             },
             {
               key: "Problem",
@@ -98,7 +98,7 @@ export const flow: CaseStudy = {
             },
             {
               key: "Period and team",
-              value: "2023. The developers and QA of Flow mode, and me.",
+              value: "The developers and QA of Flow mode, and me.",
             },
           ],
         },
