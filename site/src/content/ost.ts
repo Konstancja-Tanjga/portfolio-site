@@ -280,6 +280,26 @@ export const ost: CaseStudy = {
       standfirst: "The concept deck became a brand book: the palette and the type on the surface, the versions and the rule pages folded.",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Card and pencil", mark: "", glyph: "✎", what: "the mark, drawn by hand" },
+              { name: "Figma", mark: "figma", what: "the concepts, the brand book, print, and social" },
+              { name: "Claude Design", mark: "claude", what: "the two generators" },
+            ],
+            stations: [
+              { tool: "Card and pencil", mark: "", file: "the mark", title: "Drawn by hand", body: "A joined bar against a bar with a gap; the gap was chosen.", image: { src: `${S}/concept-forall-drawing.webp`, alt: "The joined bar against the bar with a gap" } },
+              { tool: "Figma", mark: "figma", file: "concept deck", title: "Three directions", body: "Each with a risk table; the programme chose ∀∃.", image: { src: `${S}/concept-forall.webp`, alt: "The concept ∀∃, for every student there exists a talent" } },
+              { tool: "Figma", mark: "figma", file: "brand book 1.0", title: "The rules, page by page", body: "Clear space, construction, proportions, contrast, and errors, in 33 pages.", image: { src: `${S}/book-clearspace.webp`, alt: "Brand book page: the clear space around the mark" } },
+              { tool: "Claude Design", mark: "claude", file: "generators", title: "Built for the browser", body: "An ambassador puts a photo in the ∃; the photo never leaves the device.", image: { src: `${D}/generator-ambassador-1600.webp`, alt: "The ambassador generator with a photo inside the ∃" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on Ogólnopolska Strefa Talentu"],
+              ["Drawn for", "One identity, from a pencil sketch to the generators the ambassadors use"],
+            ],
+          },
+        },
+        {
           kind: "palette",
           standfirst: "Four colours, plus plain white and black; shares for the whole set.",
           items: [

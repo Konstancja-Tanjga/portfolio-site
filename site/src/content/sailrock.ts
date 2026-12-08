@@ -306,6 +306,27 @@ export const sailrock: CaseStudy = {
       standfirst: "Where the numbers came from, how they were checked, and what is still unchecked.",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Claude", mark: "claude", what: "Claude Code: the interface, the code, and the tests" },
+              { name: "Big Hat", mark: "", glyph: "BH", what: "my design system, underneath" },
+              { name: "GitHub", mark: "github", what: "the source, public" },
+              { name: "Vercel", mark: "", glyph: "▲", what: "live, installable on a phone" },
+            ],
+            stations: [
+              { tool: "Paper", mark: "", file: "two tables", title: "Transcribed from scans", body: "The planner shows the row it read under every answer.", image: { src: `${S}/09-deco-stops.webp`, alt: "The four stops, with the table row the planner read under them" } },
+              { tool: "Claude Code", mark: "claude", file: "Big Hat", title: "The answer first", body: "Three figures set large, the table detail under them.", image: { src: `${S}/02-no-deco-result.webp`, alt: "A no-decompression result: margin, maximum time, and pressure group" } },
+              { drawing: "merge", tool: "GitHub", mark: "github", file: "tests", title: "Checked before every deploy", body: "The published worked examples are tests; a failing test blocks the deploy.", lines: ["79 tests pass", "9 worked examples reproduced", "deploy to Vercel"] },
+              { tool: "Vercel", mark: "", file: "live", title: "Ends on a slate", body: "The whole day in large type, to copy by hand.", image: { src: `${S}/07-slate.webp`, alt: "The slate view for a day of two dives" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on SailRock"],
+              ["Drawn for", "A dive planner, from two paper tables to a phone"],
+            ],
+          },
+        },
+        {
           kind: "stats",
           items: [
             { value: "79", label: "tests, run before every deploy" },

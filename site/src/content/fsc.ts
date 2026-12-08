@@ -138,6 +138,26 @@ export const fsc: CaseStudy = {
       maxim: "Built from the kit, not drawn to look like it.",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Figma", mark: "figma", what: "the screens, from the SLDS 2 community kits" },
+              { name: "Dev Mode", mark: "figma", what: "66 annotations and a spec per screen" },
+              { name: "Prototype", mark: "", glyph: "</>", what: "the five screens, clickable" },
+            ],
+            stations: [
+              { tool: "Figma", mark: "figma", file: "SLDS 2 kits", title: "Built from the kit", body: "Standard Lightning components first; a custom one only where FSC has none.", image: { src: `${D}/client-1600.webp`, alt: "Client 360 record page" } },
+              { tool: "Figma", mark: "figma", file: "Dev Mode", title: "Documented above every screen", body: "Purpose, sources, and acceptance criteria, then 66 annotations.", image: { src: `${S}/doc-agentforce.webp`, alt: "The documentation block above the Agentforce screen, with its acceptance criteria" } },
+              { tool: "Prototype", mark: "", file: "coded", title: "The path, clickable", body: "The five screens and the Agentforce answers.", image: { src: `${D}/agentforce-brief-1600.webp`, alt: "The Agentforce brief in the panel beside the record" } },
+              { tool: "Figma", mark: "figma", file: "data and actions", title: "A board for the developer", body: "Objects and fields per card, and the three Agentforce actions as Given, When, Then.", image: { src: `${S}/handoff-data-actions.webp`, alt: "The data and actions board: objects per screen and the Agentforce actions" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on the FSC concept"],
+              ["Drawn for", "Five screens, from the SLDS 2 kits to a handoff a Salesforce developer can build from"],
+            ],
+          },
+        },
+        {
           kind: "points",
           items: [
             "<strong>1219 of the 1349 component instances on the five screens come from the SLDS 2 kits</strong>: global header, navigation, page header, cards, data table cells, progress bars, badges, avatars, and the Agentforce panel.",
