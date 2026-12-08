@@ -20,7 +20,7 @@ export const bighat: CaseStudy = {
   title: "Big Hat design system",
   what: "My own design system, in code and in Figma, and the site you are reading is built on it",
   lead:
-    "A design system I built from nothing: a React package with its Storybook, and a Figma library generated from the same tokens. Accessibility is held by the build, and Figma and code are kept in step by variables and Code Connect rather than by hand.",
+    "A design system I built from nothing, in which the build holds accessibility and variables keep Figma and code in step.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -96,7 +96,7 @@ export const bighat: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Version 6.0, October 2026: 46 components in Storybook and in Figma, 233 variables, 124 contrast assertions, 300+ tests in CI. Nothing measured with users.",
+                "Released as version 6.0, with every component in both Storybook and Figma. Nothing was measured with users.",
             },
           ],
         },

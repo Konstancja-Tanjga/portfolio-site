@@ -40,7 +40,7 @@ export const ost: CaseStudy = {
   title: "Ogólnopolska Strefa Talentu",
   what: "A visual identity that reads as a formula: ∀∃, for every student there exists a talent",
   lead:
-    "Ogólnopolska Strefa Talentu is a national programme of Stowarzyszenie Talent that brings Prof. Ryszard Szubartowski's method into Polish schools. I wrote its idea as two symbols from logic, ∀∃: for every student there exists a talent. Then I drew the mark, wrote the brand book, designed every application from the letterhead to the roll-up, and built two generators for the programme's ambassadors.",
+    "The identity of a national programme that brings Prof. Ryszard Szubartowski's method into Polish schools, from the idea to the generators its ambassadors use.",
   /* coral on the page ground #0F0F0E: 6.2:1. The brand book allows coral text on navy for headings and highlights (C1, page 18); the page ground is darker than navy, so the same use holds */
   leadAccent: { text: "Prof. Ryszard Szubartowski's method", hex: "#FF5A36" },
   status: { state: "live" },
@@ -86,7 +86,7 @@ export const ost: CaseStudy = {
             {
               key: "What",
               value:
-                "The identity of a national programme that brings Prof. Szubartowski's method into Polish schools: mark, brand book, print, social, two generators.",
+                "Ogólnopolska Strefa Talentu, a programme of Stowarzyszenie Talent: its mark, brand book, print, social graphics, and two generators.",
             },
             {
               key: "Problem",
@@ -96,7 +96,7 @@ export const ost: CaseStudy = {
             {
               key: "My role",
               value:
-                "Everything, alone: three concepts, the mark, the brand book, print and social, two browser generators.",
+                "Everything, alone: three concepts, the mark, the brand book, print and social graphics, and two browser generators.",
             },
             {
               key: "Decision 1",
@@ -119,7 +119,7 @@ export const ost: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Adopted by the programme and live on www.ost.edu.pl; recruitment opened on 13 October 2026, so no result is stated yet.",
+                "Adopted by the programme. Recruitment opened on 13 October 2026, so no result is stated yet.",
             },
           ],
         },

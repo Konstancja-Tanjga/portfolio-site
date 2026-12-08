@@ -32,7 +32,7 @@ export const dms: CaseStudy = {
   title: "APplus Documents",
   what: "Document management for the same platform, designed from zero",
   lead:
-    "Versioning, metadata, search, permissions, and retention over documents that lived in network drives and mail threads, under German commercial retention law, where a deleted document is not gone.",
+    "Document management inside APplus ERP, under German commercial retention law, where a deleted document is not gone.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -59,7 +59,7 @@ export const dms: CaseStudy = {
     { label: "Product", value: "APplus ERP, Documents" },
     {
       label: "Design system",
-      value: "FOX, Asseco's design system, which I lead: tokens, component API and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
+      value: "FOX, Asseco's design system, which I lead: tokens, component API, and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
       href: "https://design-system-v1.assecosolutions.com/?path=/docs/intro--docs",
     },
     {
@@ -81,12 +81,12 @@ export const dms: CaseStudy = {
             {
               key: "What",
               value:
-                "The document management module inside APplus ERP: versions, metadata, search, permissions, and retention over the documents an ERP produces and receives.",
+                "Versions, metadata, search, permissions, and retention for the documents an ERP produces and receives.",
             },
             {
               key: "Problem",
               value:
-                "Documents lived in network drives and mail threads, and the module had to satisfy German retention law, where a deleted document is not gone.",
+                "Documents lived in network drives and mail threads, outside the ERP that produced them.",
             },
             {
               key: "My role",

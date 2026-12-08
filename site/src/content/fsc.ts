@@ -25,7 +25,7 @@ export const fsc: CaseStudy = {
   title: "Client 360 for wealth advisors",
   what: "A Salesforce Financial Services Cloud concept in SLDS 2, with Agentforce and a coded prototype",
   lead:
-    "Five Lightning screens that get a wealth advisor ready for a client review: the advisor’s home page, the client, the household, a financial account, and an Agentforce brief grounded in the record. A self-initiated concept, designed in Figma from the SLDS 2 kits and built as a clickable prototype.",
+    "Five Lightning screens that get a wealth advisor ready for a client review: home, client, household, financial account, and an Agentforce brief grounded in the record.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -90,7 +90,7 @@ export const fsc: CaseStudy = {
               shot: { src: `${D}/action-plan-1600.webp`, alt: "Action plan preview before saving", to: "#use-cases", frame: "macbook" },
             },
             { key: "Outcome", value: "Not measured, as no advisor has tested it; delivered five desktop and three mobile screens, docs, annotations, and a prototype." },
-            { key: "Period and team", value: "November 2026, alone." },
+            { key: "Period and team", value: "Alone." },
           ],
         },
       ],

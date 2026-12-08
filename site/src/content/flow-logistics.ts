@@ -36,7 +36,7 @@ export const flowLogistics: CaseStudy = {
     shot: { src: `${W}/00-cover.png` },
   },
   meta: [
-    { label: "Role", value: "Product Designer: brief, user flow, wireframes, screens, prototype, handoff spec" },
+    { label: "Role", value: "Product Designer, the only designer on the project" },
     { label: "Company", value: "APplus" },
     { label: "Users", value: "Shop-floor and warehouse workers, on a company phone or an industrial terminal, often in gloves" },
     { label: "Method", value: "Requirements from market practice and IATF 16949, hypotheses with fallbacks, a hard scope budget, one test with a fresh person" },
@@ -93,7 +93,7 @@ export const flowLogistics: CaseStudy = {
             },
             {
               key: "Period and team",
-              value: "June 2026. One designer, with seven questions open to the client's product owner.",
+              value: "One designer, with seven questions open to the client's product owner.",
             },
           ],
         },
@@ -389,7 +389,6 @@ export const flowLogistics: CaseStudy = {
       id: "use-cases",
       n: "07",
       heading: "Two use cases",
-      maxim: "The worker never types what the ERP knows and never decides what Quality owns.",
       standfirst: "One per flow. Open a tile and the use case unfolds to the right.",
       blocks: [
         {
@@ -444,7 +443,7 @@ export const flowLogistics: CaseStudy = {
               id: "uc-move",
               n: "02",
               title: "Move a product to another warehouse",
-              maxim: "A new flow enters through an existing screen, or it does not enter v1.",
+              maxim: "The move starts from the same scan.",
               standfirst: "Goal: move the scanned container to another hall and see the move logged.",
               cover: { src: `${W}/brief/move-product.webp` },
               blocks: [
@@ -500,10 +499,10 @@ export const flowLogistics: CaseStudy = {
         {
           kind: "points",
           items: [
-            "<strong>Thirteen acceptance criteria, AC1.1 to AC6.1,</strong> on the Documentation block at the top of the Screens page: scan entry and manual fallback, context from the ERP, the form budget, anonymous reporting, follow-through, offline-first, the move, and ergonomics. Each traces to a requirement or a hypothesis.",
+            "<strong>Thirteen acceptance criteria, AC1.1 to AC6.1,</strong> on the Documentation block at the top of the Screens page. They cover the scan and its manual fallback, context from the ERP, the form budget, anonymous reporting, follow-through, offline-first, the move, and ergonomics. Each traces to a requirement or a hypothesis.",
             "<strong>A handoff spec beside the screens,</strong> in nine sections: overview, layout, tokens, components, states and interactions, responsive behaviour, edge cases, motion, accessibility. Written from the file's variables and instances, not from memory.",
-            "<strong>Ten edge cases the screens do not show:</strong> an unknown code, the ERP unreachable, a quantity that differs by more than ten percent, an assistant that times out, no camera permission, a duplicate submit, a product with no photo.",
-            "<strong>Accessibility measured, not asserted:</strong> every control at 56 dp, text on the surface at 15 to 1, the warn and ok chips at 4.6 and 4.7 to 1, a focus order for terminals that send scans as keyboard input.",
+            "<strong>Ten edge cases the screens do not show.</strong> Among them: an unknown code, the ERP unreachable, a quantity off by more than ten percent, an assistant that times out, no camera permission, a duplicate submit, and a product with no photo.",
+            "<strong>Accessibility measured, not asserted.</strong> Every control is 56 dp. Text on the surface has a contrast of 15 to 1; the warn and ok chips, 4.6 and 4.7 to 1. Terminals that send scans as keyboard input get a focus order.",
           ],
         },
         {

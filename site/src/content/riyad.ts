@@ -14,7 +14,7 @@ export const riyad: CaseStudy = {
   title: "Digital Insights - app for Riyad Bank",
   what: "A financial-education product designed from scratch, shipped to both stores",
   lead:
-    "A mobile financial-education app for Riyad Bank, Saudi Arabia: banking and finance topics as text, video, and podcast, reached through an interactive 3D navigation.",
+    "A financial-education app for Riyad Bank, with an interactive 3D navigation through banking and finance topics.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -44,12 +44,12 @@ export const riyad: CaseStudy = {
             {
               key: "What",
               value:
-                "A financial-education app for Riyad Bank: banking and finance topics as text, video, and podcast, in one mobile app for both stores.",
+                "Banking and finance topics as text, video, and podcast, in one mobile app.",
             },
             {
               key: "Problem",
               value:
-                "Nothing existed. Three content forms had to become one app, designed from scratch and shipped to the App Store and Google Play.",
+                "Nothing existed. Three content forms had to become one app, designed from scratch.",
             },
             {
               key: "My role",
@@ -68,7 +68,7 @@ export const riyad: CaseStudy = {
             },
             {
               key: "Outcome",
-              value: "Shipped to the App Store and Google Play.",
+              value: "Shipped.",
             },
           ],
         },
