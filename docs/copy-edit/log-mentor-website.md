@@ -138,3 +138,12 @@ team” row word for word, and the launch date appeared three times. The
 strip now holds short facts (Role, Client, Made with, Live, Before,
 Screens, Period), as on SailRock; the sentences, the team, and the launch
 date stay in “In short”.
+
+## EN button, 8 December 2026
+
+At Konstancja's request, the EN button no longer opens a panel that says the
+English version is in preparation. It opens the page in Google Translate at
+once (site commit `80c04c6`, live on krzysztofkwiecien.com the same day).
+The “English” tab in chapter 07 now shows the live page in Google
+Translate, with the Google toolbar and the PL button, taken on 8 December
+2026 at 1440 by 900, at 2x.
