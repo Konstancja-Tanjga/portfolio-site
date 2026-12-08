@@ -32,7 +32,7 @@ export const fox: CaseStudy = {
   title: "FOX design system",
   what: "Around 80 components, six consuming products, and the rules agents build by",
   lead:
-    "A design system in code, read by people and by agents. I built it from nothing and led its migration to v3 across the platform's product lines, across Angular, React, and web components.",
+    "A design system in code, read by people and by agents. I built it from nothing and led its migration to v3.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -66,7 +66,7 @@ export const fox: CaseStudy = {
             {
               key: "What",
               value:
-                "FOX, the design system of APplus ERP at Asseco Solutions: around 80 components, consumed by six products across Angular, React, and web components.",
+                "FOX, the design system behind every APplus ERP product.",
             },
             {
               key: "Problem",
@@ -96,11 +96,11 @@ export const fox: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Around 80 components and six products on one system, migrated to v3, with handoff specs generated from the design and pulled into Jira.",
+                "Six products on one system, migrated to v3, with handoff specs generated from the design and pulled into Jira.",
             },
             {
               key: "Period and team",
-              value: "November 2023 to present. I lead the system and review component changes with engineering.",
+              value: "I lead the system and review component changes with engineering.",
             },
           ],
         },

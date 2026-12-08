@@ -18,7 +18,7 @@ export const futures: CaseStudy = {
   title: "Futures Thinking",
   what: "A foresight workshop framework I designed and facilitated",
   lead:
-    "Flow Hub needed a navigation model, and the team had two arguments it could not close by discussion. I designed and facilitated a three-stage foresight programme, two online sessions and a one-day off-site, that turned those arguments into a decision with an owner on every step.",
+    "A foresight programme that turned two arguments the team could not close into a decision with an owner on every step.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -51,7 +51,7 @@ export const futures: CaseStudy = {
             {
               key: "What",
               value:
-                "A three-stage foresight programme, two online sessions and a one-day off-site, run for the Flow Hub navigation work in APplus ERP.",
+                "A foresight programme for the Flow Hub navigation work in APplus ERP.",
             },
             {
               key: "Problem",
@@ -61,7 +61,7 @@ export const futures: CaseStudy = {
             {
               key: "My role",
               value:
-                "Designed the programme, prepared every board in advance, and facilitated every session; the method is the Institute for the Future's.",
+                "Designed the programme, prepared every board in advance, and facilitated every session.",
             },
             {
               key: "Decision 1",

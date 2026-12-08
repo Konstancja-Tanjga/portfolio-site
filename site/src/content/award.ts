@@ -5,7 +5,7 @@ export const award: CaseStudy = {
   title: "ERP System of the Year, 2025 and 2026",
   what: "APplus, Gold in the User Experience category two years running",
   lead:
-    "APplus won Gold in the User Experience category at ERP-System des Jahres in 2025 and again in 2026, awarded by the Center for Enterprise Research (University of Potsdam) and GITO Events. The second year covers the work on this site: Analytics, Documents, Elly, and the Best Practice Hub.",
+    "APplus won Gold for user experience two years running. The second year covers the work on this site: Analytics, Documents, Elly, and the Best Practice Hub.",
   status: { state: "live" },
   group: "recognition",
   cover: {
@@ -30,7 +30,7 @@ export const award: CaseStudy = {
       n: "01",
       heading: "2025",
       standfirst:
-        "The first Gold. The jury of the Center for Enterprise Research at the University of Potsdam named APplus ERP System of the Year in the User Experience category, citing the Flow mode operating concept and an interface that is ergonomic, visual, and learnable without long training.",
+        "The first Gold. The jury of the Center for Enterprise Research at the University of Potsdam named APplus ERP System of the Year in the User Experience category. It cited the Flow mode operating concept and an interface that is ergonomic, visual, and learnable without long training.",
       blocks: [
         {
           kind: "shot",
