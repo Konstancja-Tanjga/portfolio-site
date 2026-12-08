@@ -48,10 +48,10 @@ export const bi: CaseStudy = {
     { label: "Product", value: "APplus ERP, Analytics" },
     {
       label: "Design system",
-      value: "FOX, Asseco's design system, which I lead: tokens, component API and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
+      value: "FOX, Asseco's design system, which I lead: tokens, component API, and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
       href: "https://design-system-v1.assecosolutions.com/?path=/docs/intro--docs",
     },
-    { label: "Team", value: "Seven: three developers, a requirements engineer, QA, a PM and me" },
+    { label: "Team", value: "Seven: three developers, a requirements engineer, QA, a PM, and me" },
     { label: "Period", value: "January to September 2026" },
     { label: "Launch", value: "Presented at Vision Days on 22 September 2026; generally available from October 2026" },
     { label: "Product context", value: "APplus: ERP-System des Jahres, Gold in the User Experience category, 2025 and 2026" },
@@ -68,17 +68,17 @@ export const bi: CaseStudy = {
             {
               key: "What",
               value:
-                "The in-house replacement for the third-party BI tool APplus customers used: a data warehouse, and the application on top of it.",
+                "Dashboards, queries, data models, and an AI analyst on one data foundation, for key users, controllers, production leads, and managing directors.",
             },
             {
               key: "Problem",
               value:
-                "The PM's Lovable prototype proved the product could be built. Open: how people find, trust and share a number.",
+                "The PM's Lovable prototype proved that the product could be built. It left open how people find, trust, and share a number.",
             },
             {
               key: "My role",
               value:
-                "The only designer. The audit, the information architecture, the nine surface rules, sign-off against every requirement, the design review of every pull request; eight validation sessions, run by me.",
+                "The only designer: the audit, the information architecture, the nine surface rules, sign-off against every requirement, design review of every pull request, and eight validation sessions.",
             },
             {
               key: "Decision 1",
@@ -95,13 +95,13 @@ export const bi: CaseStudy = {
             {
               key: "Decision 3",
               value:
-                "Reach, authorship and join type are printed on the object itself. Nobody has to open a dialog to learn who can see a query.",
+                "Reach, authorship, and join type are printed on the object itself. Nobody opens a dialog to learn who can see a query.",
               shot: { frame: "macbook", src: `${D}/models-relationship-1600.webp`, alt: "A join stated on the model canvas", to: "#use-cases" },
             },
             {
               key: "Outcome",
               value:
-                "Shipped. 7 of 7 audit questions answered by a rule; every app-bar action and render panel checked against them. Vision Days, 22 September 2026; generally available from October.",
+                "Shipped. Each of the seven audit questions is answered by a rule, and every app-bar action and render panel was checked against the rules.",
             },
           ],
         },
@@ -125,7 +125,7 @@ export const bi: CaseStudy = {
             { src: `${D}/dashboard-open-2400.webp`, frame: "macbook", title: "A dashboard", body: "Two widgets from saved analyses, and the view toolbar with Edit." },
             { src: `${D}/analyst-chat-2400.webp`, frame: "macbook", title: "AI Data Analyst", body: "An answer that names its cause, and where the number came from, down to Show SQL." },
             { src: `${D}/analyst-thread-2400.webp`, frame: "macbook", title: "Detail thread", body: "One fragment questioned beside the analysis; Apply or Discard." },
-            { src: `${D}/queries-card-2400.webp`, frame: "macbook", title: "A query", body: "Access, owner and eligible roles on the query itself, the SQL and a preview below." },
+            { src: `${D}/queries-card-2400.webp`, frame: "macbook", title: "A query", body: "Access, owner, and eligible roles on the query itself; the SQL and a preview below." },
             { src: `${D}/models-relationship-2400.webp`, frame: "macbook", title: "Data models", body: "The join states its direction and type on the canvas." },
             { src: `${D}/settings-2400.webp`, frame: "macbook", title: "Settings", body: "Master data sources, and the admin spine: translations, data sources, AI, users, system." },
           ],
@@ -204,7 +204,7 @@ export const bi: CaseStudy = {
           kind: "points",
           items: [
             "<strong>Audited screen by screen</strong>, in Figma, against market practice for BI and against what APplus users already know.",
-            "<strong>Validated in eight sessions</strong>: subject-matter experts, the PM and the requirements engineer each walked a flow on questions from their own work.",
+            "<strong>Validated in eight sessions</strong>: subject-matter experts, the PM, and the requirements engineer each walked a flow on questions from their own work.",
           ],
         },
         {
@@ -262,7 +262,7 @@ export const bi: CaseStudy = {
             },
             {
               key: "What is the correct path, and where does “Visualisierung” come from?",
-              value: "Graph, pivot and table as views of one analysis, switched in its toolbar.",
+              value: "Graph, pivot, and table as views of one analysis, switched in its toolbar.",
             },
             {
               key: "Two searches on one shell",
@@ -270,7 +270,7 @@ export const bi: CaseStudy = {
             },
             {
               key: "What should be shown instead of an error?",
-              value: "Empty, loading, error and no permission as four states, checked in design QA.",
+              value: "Empty, loading, error, and no permission as four states, checked in design QA.",
             },
             {
               key: "Third-party or in-house for the designer surface, like Board Designer?",
@@ -336,7 +336,7 @@ export const bi: CaseStudy = {
             stations: [
               { tool: "Lovable", mark: "", file: "the PM's prototype", title: "Audited, screen by screen", body: "Seven questions pinned where they arose; each became a rule.", image: { src: "/work/applus-analytics/screens/audit-1.png", alt: "The PM's Lovable prototype imported into Figma, with purple question notes pinned to the screens" } },
               { tool: "Codex, Claude", mark: "openai", file: "AGENTS.md, FOX skills", title: "A prototype within hours", body: "Generated on the FOX package, walked with the SMEs.", image: { src: "/work/applus-analytics/screens/prototype.png", alt: "A generated prototype of the application, built on FOX components" } },
-              { drawing: "figma", tool: "Figma", mark: "figma", file: "REQ-1735 · Review", title: "Redrawn, tied to its requirement", body: "Every frame carries its REQ number, date and sign-off." },
+              { drawing: "figma", tool: "Figma", mark: "figma", file: "REQ-1735 · Review", title: "Redrawn, tied to its requirement", body: "Every frame carries its REQ number, date, and sign-off." },
               { drawing: "storybook", tool: "Storybook", mark: "storybook", file: "FOX v3.0", title: "The library as code", body: "Authored and versioned in Storybook; the API and the tokens are my responsibility." },
               { drawing: "nexus", tool: "Nexus", mark: "sonatype", file: "package", title: "Six products move a version", body: "A component changes where it runs." },
               { drawing: "merge", lines: ["Storybook", "Design QA against the REQ", "Reviewed on the build, by me"], tool: "GitHub", mark: "github", file: "pull request", title: "Reviewed on the running build", body: "Every pull request that changes a screen." },
@@ -376,7 +376,7 @@ export const bi: CaseStudy = {
                 {
                   version: "v3.0",
                   claim: "The code is the system",
-                  sourceOfTruth: "Storybook: the library authored, reviewed and versioned as code, published through Nexus.",
+                  sourceOfTruth: "Storybook: the library authored, reviewed, and versioned as code, published through Nexus.",
                   ships: "A component changed where it runs; products move a version, not a frame.",
                   costs: "No file to lean on: reviewing the system means reading a story.",
                   moved: "What moved: the authority, from the file that describes the system to the code that is it.",
@@ -392,7 +392,7 @@ export const bi: CaseStudy = {
       n: "07",
       heading: "Design and sign-off",
       standfirst:
-        "Every frame carries its REQ number, a date and a status, then sign-off; REQ-1735 was signed off on 3 June 2026. Two screens that set the layout rules and two flows, one per tab.",
+        "Every frame carries its REQ number, a date, and a status, then sign-off; REQ-1735 was signed off on 3 June 2026. Two screens that set the layout rules and two flows, one per tab.",
       blocks: [
         {
           kind: "tabs",
@@ -472,7 +472,7 @@ export const bi: CaseStudy = {
               title: "AI Data Analyst",
               maxim: "A follow-up question is a branch, not a turn.",
               standfirst:
-                "Goal: question a fragment of an analysis without derailing the analysis. The branch is anchored to the fragment that provoked it and ends in exactly one of two ways, applied or discarded.",
+                "The branch is anchored to the fragment that provoked it and ends in one of two ways: applied or discarded.",
               blocks: [
                 {
                   kind: "shot",
@@ -496,7 +496,7 @@ export const bi: CaseStudy = {
                       note: "The trigger is doubt, not a task.",
                     },
                     precondition: {
-                      body: "An analysis exists in the main thread as a live preview: chart, measure, grouping and filters visible before anything is saved.",
+                      body: "An analysis exists in the main thread as a live preview: chart, measure, grouping, and filters visible before anything is saved.",
                     },
                     flow: [
                       { n: "1", text: "Select the fragment inside the answer." },
@@ -517,7 +517,7 @@ export const bi: CaseStudy = {
                       },
                       {
                         n: "6",
-                        text: "An evidence card carries Q3 against Q4 aligned, 2.05 to 2.11 million euro, plus 3.1 per cent, and the answer can be verified: Show SQL · Open as pivot · Copy.",
+                        text: "An evidence card aligns Q3 against Q4: 2.05 to 2.11 million euro, plus 3.1 per cent. Show SQL, Open as pivot, and Copy verify the answer.",
                         note: "A controller will be asked where the number came from. “The assistant said so” cannot be repeated to an auditor.",
                       },
                     ],
@@ -543,7 +543,7 @@ export const bi: CaseStudy = {
               title: "Data models",
               maxim: "Anything that changes the number a model produces is stated on the canvas, in words, before it is committed.",
               standfirst:
-                "Goal: build a model other people's numbers can rest on. The same two queries joined two different ways produce two different numbers, and in a settings dialog that difference stays hidden until two people bring incompatible figures to the same meeting.",
+                "Goal: build a model that other people's numbers can rest on. The same two queries joined two ways produce two numbers. In a settings dialog, the difference stays hidden until two people bring incompatible figures to one meeting.",
               blocks: [
                 {
                   kind: "duo",
@@ -552,7 +552,7 @@ export const bi: CaseStudy = {
                       src: `${D}/models-empty-2400.webp`,
                   frame: "macbook",
                       caption:
-                        "The empty canvas says what it expects: one validated query, then relationships, then validation. It offers exactly one action, so there is no second path into the flow.",
+                        "The empty canvas says what it expects: one validated query, then relationships, then validation. It offers exactly one action, so the flow has one way in.",
                     },
                   ],
                 },
@@ -638,7 +638,7 @@ export const bi: CaseStudy = {
           kind: "flow",
           stages: [
             { title: "Accessibility", body: "WCAG AA from the start, not a review step." },
-            { title: "Colour modes", body: "Light, dark and high contrast in tokens, never per screen." },
+            { title: "Colour modes", body: "Light, dark, and high contrast in tokens, never per screen." },
             { title: "Language", body: "German default, English second; layouts tested against German compound words. The screens here: English." },
           ],
         },
