@@ -33,8 +33,7 @@ do on the Polish page. File names below are in the site repository.
 | No H1 and no H2; every heading is an H3 | `document.querySelectorAll('h1')` and `('h2')` return 0 |
 | Three equal blocks on the first screen | “For You!”, “For your business!”, and the photograph, in three columns of one row at 1440 px |
 | The two blocks swap places on a click | At 1440 px, “For You!” starts at x = 100 px on `/en/for-you/` and at x = 533 px on `/en/for-your-business/`; “For your business!” moves from 534 px to 100 px. The Polish pages behave the same |
-| Eight exclamation marks on the page | Count of `!` in `document.body.innerText` on `/en/for-you/`, at 1440 and 390 px |
-| Three exclamation marks in the navy block on a phone | “For your business!”, “Be the magnet for best leaders!”, “Unleash their potential!” |
+| Two sub-pages, one for each audience, with the same blocks in a different order | `/en/for-you/` and `/en/for-your-business/`; see the row above |
 | Montserrat, Playfair Display, and italic quotes | Computed `font-family` of headings, paragraphs, and quotes |
 | Green appears once, on one word | One green word in the benefits heading; no other green text or fill on the page |
 | Credentials at the bottom | The last content block before the footer lists the ICF and Hogan credentials |
@@ -42,7 +41,7 @@ do on the Polish page. File names below are in the site repository.
 | “linkedin” opens linkedin.com | `href` of the footer link: `https://linkedin.com/`, in both languages |
 | In the Polish version, “strona główna” opens the About page | `href` of that footer link: `https://krzysztofkwiecien.com/o-mnie/`. In English, “main page” is correct |
 | 18 of 21 links and buttons under 44 px on a phone | Visible `a` and `button` elements at 390 by 844 with a width or height under 44 px |
-| Green unexplained; no priority between slogans, offer, and credentials | Konstancja's reading of the page as a first-time visitor, 7 December 2026; stated as her experience, not as a measurement |
+| Green unexplained; no priority between slogans, offer, and credentials; “I did not know where to start”, “what to read first”, “I lost track” | Konstancja's reading of the page as a first-time visitor, 7 December 2026; stated as her experience, not as a measurement |
 | No alternative text on either photograph; no meta description | Both `img` elements have an empty `alt`; `meta[name=description]` is absent |
 
 ### The new site
@@ -96,3 +95,14 @@ three overstated claims, two untranslated Polish strings, and four idioms.
 - No “there is”, “screenshot of”, hedges, or marketing adjectives.
 - `npm run check` and `npm run build` pass. No horizontal scroll at 1440,
   1024, and 390. Every chapter id resolves.
+
+## Tone pass, 8 December 2026
+
+At Konstancja's request, before the client reads the study: it shows how
+she works, not a judgement of the old site or of the agency that built it.
+Added the “Approach” row; “Problem” became “Starting point”, in the first
+person; chapter 01 reads as a first visit; findings renamed without blame
+(“Broken links” to “Links that lead elsewhere”, “Missing basics” to “Basics
+to add”, “A colour from nowhere” to “An orange the logo does not explain”);
+the exclamation-mark count left out; the lesson about text corrections no
+longer points at the client.

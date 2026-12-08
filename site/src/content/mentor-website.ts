@@ -27,13 +27,13 @@ export const mentorWebsite: CaseStudy = {
   title: "A mentor's website",
   what: "The website of a career mentor for senior leaders, rebuilt from WordPress as one light page with booking in a real calendar",
   lead:
-    "Krzysztof Kwiecień mentors senior leaders. His WordPress site hid the offer and the booking. I audited it, built a visual system from his logo, and designed one page that ends in his calendar. He accepted the design and corrected only the copy.",
+    "Krzysztof Kwiecień mentors senior leaders. I looked at his WordPress site as a first-time visitor would, wrote down what I noticed, and proposed changes. Then I built a visual system from his logo and designed one page that ends in his calendar. He accepted the design and corrected only the copy.",
   status: { state: "live" },
   group: "practice",
   cover: {
     kicker: "PRACTICE · WEBSITE REBUILD",
     headline: ["A mentor's", "website"],
-    subline: "from a WordPress template to one page that ends in a calendar",
+    subline: "from a first visit to one page that ends in a calendar",
     stamp: "UX AUDIT · VISUAL SYSTEM · ONE PAGE · CALENDLY · MOBILE",
     credit: "Audit, design and direction · Built with Claude · 2026",
     org: "Krzysztof Kwiecień",
@@ -65,9 +65,14 @@ export const mentorWebsite: CaseStudy = {
                 "The website of a career mentor for senior leaders, rebuilt from a WordPress template as one page.",
             },
             {
-              key: "Problem",
+              key: "Approach",
               value:
-                "Visitors had to search for the offer, and booking led to a contact page. On a phone, the only booking button sat almost five screens down.",
+                "This study shows how I work. I look at a site as a first-time visitor, I write down what I notice, and I explain each decision. The notes describe the page, not the people who made it.",
+            },
+            {
+              key: "Starting point",
+              value:
+                "On a first visit, I had to search for the offer, and booking led to a contact page. On a phone, the only booking button sat almost five screens down.",
             },
             {
               key: "My role",
@@ -110,23 +115,23 @@ export const mentorWebsite: CaseStudy = {
     {
       id: "old-site",
       n: "01",
-      heading: "Before: the site I started from",
+      heading: "Before: the site on a first visit",
       maxim: "A visitor must see in five seconds who this is and what to do next.",
-      standfirst: "Everything in this chapter is the old WordPress site, as I found it, before my work. Point at a note to read it.",
+      standfirst: "This chapter shows the old WordPress site before my work. The notes record what I noticed as a first-time visitor and the questions it raised for me. Point at a note to read it.",
       blocks: [
         {
           kind: "shot",
           width: "wall",
           src: "/work/mentor-website/old-desk-hero.jpg",
-          caption: "Before, on a desktop: three blocks compete, and no block tells the visitor what to do.",
+          caption: "Before, on a desktop: three blocks of equal weight. As a first-time visitor, I did not know where to start.",
           hotspots: [
             { x: 12, y: 10, text: "The name sits on the left, and the logo repeats it in the centre. The brand appears twice." },
             { x: 49, y: 12, text: "A green triangle in the logo, and later one green word on the page. Nothing explains the green. I saw that it came from the logo only after some time." },
             { x: 6, y: 28, text: "Three equal blocks. None of them is a heading: the page has no H1." },
-            { x: 33, y: 52, text: "The two blocks swap places on a click. On the business page, “For your business!” moves to the left and “For You!” to the right. The visitor loses track of which is which." },
+            { x: 33, y: 52, text: "The two blocks swap places on a click. On the business page, “For your business!” moves to the left and “For You!” to the right. I lost track of which was which." },
             { x: 46, y: 32, text: "Orange carries the text and the lines, but the logo is navy and green." },
-            { x: 64, y: 78, text: "Three type styles with no system: a serif, a bold sans serif, and italics. Eight exclamation marks on the page." },
-            { x: 8, y: 88, text: "No priority. Slogans, the offer, and his credentials all get the same weight, so nothing says what matters first." },
+            { x: 64, y: 78, text: "Three type styles on one screen: a serif, a bold sans serif, and italics." },
+            { x: 8, y: 88, text: "Slogans, the offer, and his credentials all get the same weight. As a visitor, I did not know what to read first." },
           ],
         },
         {
@@ -138,7 +143,7 @@ export const mentorWebsite: CaseStudy = {
               caption: "Before, on a phone: two slogans fill the screen. No photograph and no button.",
               hotspots: [
                 { x: 45, y: 21, text: "A slogan, not an offer." },
-                { x: 50, y: 50, text: "Orange on navy, in bold, with three exclamation marks." },
+                { x: 50, y: 50, text: "Orange on navy, in bold type." },
               ],
             },
             {
@@ -167,14 +172,14 @@ export const mentorWebsite: CaseStudy = {
       id: "audit",
       n: "02",
       heading: "What the audit found",
-      standfirst: "I measured the English home page of the old site in a browser, at 1440 and 390 px.",
+      standfirst: "I measured the English home page of the old site in a browser, at 1440 and 390 px. The numbers are my starting points for the design, not a grade.",
       blocks: [
         {
           kind: "stats",
           items: [
             { value: "4.9", label: "phone screens of scrolling to the first booking button" },
             { value: "0", label: "H1 headings: every heading is an H3" },
-            { value: "8", label: "exclamation marks on the home page" },
+            { value: "2", label: "sub-pages, one for each audience, with the same blocks in a different order" },
             { value: "18", label: "of 21 links and buttons smaller than 44 px on a phone" },
             { value: "3", label: "type styles on one screen" },
             { value: "0", label: "links to his LinkedIn profile" },
@@ -191,14 +196,14 @@ export const mentorWebsite: CaseStudy = {
                 "<b>No booking on the first screen.</b> The only button, “Start the conversation”, sits 2 713 px down on a desktop and 4 109 px down on a phone. It opens a contact page.",
                 "<b>No outline.</b> The page has no H1 and no H2. Every heading is an H3.",
                 "<b>Blocks that swap places.</b> “For You!” and “For your business!” change sides on a click.",
-                "<b>No priority.</b> Slogans, the offer, and his credentials get the same weight.",
+                "<b>One weight for everything.</b> Slogans, the offer, and his credentials get the same weight.",
                 "<b>Three type styles on one screen.</b> Montserrat in bold, Playfair Display, and italic quotes.",
-                "<b>A colour from nowhere.</b> Orange leads the page, but the logo is navy and green.",
+                "<b>An orange the logo does not explain.</b> Orange leads the page, but the logo is navy and green.",
                 "<b>Slogans before facts.</b> His credentials sit at the bottom of the page.",
                 "<b>Recommendations cut short.</b> Each quote stops in the middle of a sentence, behind “See more”.",
-                "<b>Broken links.</b> “linkedin” opens linkedin.com. In the Polish version, “strona główna” (home page) opens the About page.",
+                "<b>Links that lead elsewhere.</b> “linkedin” opens linkedin.com. In the Polish version, “strona główna” (home page) opens the About page.",
                 "<b>Small targets on a phone.</b> 18 of 21 links and buttons are smaller than 44 px.",
-                "<b>Missing basics.</b> No meta description, and no alternative text on either photograph.",
+                "<b>Basics to add.</b> No meta description, and no alternative text on either photograph.",
               ],
             },
           ],
@@ -419,7 +424,7 @@ export const mentorWebsite: CaseStudy = {
           answers: [
             "Measure the old site first. I have no booking numbers from before, so I cannot show a change in bookings.",
             "Agree on the hosting at the start. The hosting question came at the end and added a handover step.",
-            "Ask for the text corrections as edits in a shared document, not as a list of changes.",
+            "Set up one shared document for the text at the start, so each correction sits next to its sentence.",
           ],
         },
       ],
