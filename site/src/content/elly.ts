@@ -66,7 +66,7 @@ export const elly: CaseStudy = {
             {
               key: "What",
               value:
-                "Elly Smart Help, the first AI assistant in APplus ERP: answers from the product documentation, on desktop and mobile, with voice input.",
+                "Elly Smart Help, the first AI assistant in APplus ERP, on desktop and mobile, with voice input.",
             },
             {
               key: "Problem",
@@ -99,7 +99,7 @@ export const elly: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Shipped with APplus 9 in April 2025. In the study, 13 of 13 found Elly unprompted and 12 of 13 would use it again; trust scored lowest.",
+                "Shipped. In the study, 13 of 13 people found Elly unprompted, and 12 of 13 would use it again. Trust scored lowest.",
             },
           ],
         },
