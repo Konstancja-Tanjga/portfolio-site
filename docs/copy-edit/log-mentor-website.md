@@ -106,3 +106,12 @@ person; chapter 01 reads as a first visit; findings renamed without blame
 to add”, “A colour from nowhere” to “An orange the logo does not explain”);
 the exclamation-mark count left out; the lesson about text corrections no
 longer points at the client.
+
+## EN button, 8 December 2026
+
+At the client's request, the EN button no longer opens a panel that says the
+English version is in preparation. It opens the page in Google Translate at
+once (site commit `80c04c6`, live on krzysztofkwiecien.com the same day).
+The “English” tab in chapter 07 now shows the live page in Google
+Translate, with the Google toolbar and the PL button, taken on 8 December
+2026 at 1440 by 900, at 2x.

@@ -393,7 +393,7 @@ export const mentorWebsite: CaseStudy = {
             },
             {
               label: "English",
-              blocks: [{ kind: "shot", width: "wall", src: "/work/mentor-website/new-desk-lang.jpg", caption: "EN: the English version is in preparation, and the page can open in automatic translation." }],
+              blocks: [{ kind: "shot", width: "wall", src: "/work/mentor-website/new-desk-lang.jpg", caption: "EN: the page opens in Google Translate until his English text is ready. PL returns to the Polish page." }],
             },
           ],
         },
