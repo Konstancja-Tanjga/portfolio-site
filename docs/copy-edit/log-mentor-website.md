@@ -68,7 +68,20 @@ do on the Polish page. File names below are in the site repository.
 | --- | --- |
 | November to December 2026 | First commit 3 November 2026; handover package `f563bad`, 3 December 2026 |
 | The client accepted the design and sent only text corrections | His messages to Konstancja: the decision to go ahead with the proposed direction and a document of text corrections (November 2026, applied in `e5222f3`), and “Mój polski tekst na stronę jest OK … Idziemy w kierunku publikacji tej wersji strony” (December 2026) |
-| “I sent the handover files to the client in December 2026” | The package from `f563bad`, rebuilt after `c41a20c`, sent by Konstancja through a Google Drive link in December 2026. The upload by his administrator is not confirmed |
+| “I sent the handover files to the client in December 2026” (earlier wording, replaced by the launch on 8 December 2026) | The package from `f563bad`, rebuilt after `c41a20c`, sent by Konstancja through a Google Drive link in December 2026. The upload by his administrator is not confirmed |
+
+### The launch (chapter 08)
+
+| Statement | Source |
+| --- | --- |
+| Launched on his hosting on 8 December 2026 | MyDevil SSH terminal, 8 December 2026, about 17:37: `public_html` renamed to `public_html_wordpress_stary`, the package unpacked into `public_html`. Recorded in the README of the site repository, `98f702e` |
+| 7 105 files and folders, 13 database tables | `tar -tzf … \| wc -l` returned 7105; `grep -c "CREATE TABLE"` on the dump returned 13; the dump ends with “Dump completed on 2026-12-08 17:23:36” |
+| Both copies checked on her laptop, byte for byte | `ls -l` on the Mac: 70 442 184 and 2 134 083 bytes, the same as on the server; the same line count and table count |
+| One command to go back | The rollback in the site README: two `mv` in one line |
+| No changes to the domain and email | Nothing was changed at home.pl or in the DNS zone; MX stays `mail76.mydevil.net`. His email is on Outlook |
+| Checks after the switch | `curl` from Konstancja's Mac, 8 December 2026: 200 on `/` and `/polityka-prywatnosci/`; 301 on the three sub-pages, the blog, `/test-3/`, `/tag/…`, and `/author/…`; 302 on `/en/`; 404 on `/wp-admin/` and `/wp-login.php`; http to https 301; certificate for krzysztofkwiecien.com valid to 10 February 2027; `index.html` and `assets/app.js` identical to the repository. Calendly checked by Konstancja in a browser |
+| “Finding it took most of a day” | The search for the hosting login on 8 December 2026: the agency, MyDevil support, and the client, from the morning until about 17:00 |
+| Screens | Crops of the MyDevil SSH terminal; the account login and the database name pixelated |
 
 ## Claims left out on purpose
 
@@ -78,7 +91,8 @@ do on the Polish page. File names below are in the site repository.
 - The questions in the hero as “the questions he asks”. They are written
   in his voice and he accepted them; the page says “questions of the kind
   he asks”.
-- That his administrator received or uploaded the files.
+- That his administrator received or uploaded the files. Konstancja did
+  the upload herself on 8 December 2026.
 
 ## Review, 7 December 2026
 
@@ -106,3 +120,10 @@ person; chapter 01 reads as a first visit; findings renamed without blame
 to add”, “A colour from nowhere” to “An orange the logo does not explain”);
 the exclamation-mark count left out; the lesson about text corrections no
 longer points at the client.
+
+## Launch chapter, 8 December 2026
+
+Added chapter 08, “Launch on his hosting”, and renumbered “What I would do
+differently” to 09. The Outcome row, the Role and My role rows, and the
+Live and Before rows now say the site is live on krzysztofkwiecien.com.
+The hosting lesson now names the late search for the login.

@@ -20,6 +20,11 @@ import type { CaseStudy } from "./types";
  * docs/copy-edit/log-mentor-website.md. Nothing about use was measured, so
  * the Outcome row says what was delivered and accepted, and that use is
  * not measured.
+ *
+ * Chapter 08 shows the launch on his MyDevil hosting on 8 December 2026.
+ * Its two images are crops of the hosting's own SSH terminal, taken by
+ * Konstancja that day; the account login and the database name are
+ * pixelated, nothing else is changed.
  */
 
 export const mentorWebsite: CaseStudy = {
@@ -41,11 +46,11 @@ export const mentorWebsite: CaseStudy = {
     shot: { src: "/work/mentor-website/00-cover.jpg" },
   },
   meta: [
-    { label: "Role", value: "UX audit, visual system, page design, and direction. Code written with Claude" },
+    { label: "Role", value: "UX audit, visual system, page design, direction, and launch. Code written with Claude" },
     { label: "Client", value: "Krzysztof Kwiecień, career mentor, ICF coach, and Hogan assessor" },
     { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. Calendly for booking" },
-    { label: "Live", value: "The accepted version", href: "https://krzysztofkwiecien.vercel.app" },
-    { label: "Before", value: "The WordPress site", href: "https://krzysztofkwiecien.com" },
+    { label: "Live", value: "krzysztofkwiecien.com, since 8 December 2026", href: "https://krzysztofkwiecien.com" },
+    { label: "Before", value: "The WordPress site, replaced on 8 December 2026. Its screens are in chapter 01" },
     { label: "Screens", value: "The old site in its own English version. The new site in Google Translate, until his English text is ready" },
     { label: "Period and team", value: "November to December 2026. Me and the client, with Claude" },
   ],
@@ -77,7 +82,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "My role",
               value:
-                "I audited the old site, set the visual system, designed the page, and directed the build. Claude wrote the code with me.",
+                "I audited the old site, set the visual system, designed the page, directed the build, and launched it. Claude wrote the code with me.",
             },
             {
               key: "Decision 1",
@@ -100,7 +105,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "The client accepted the design and sent only text corrections. I sent the handover files to the client in December 2026. Use is not measured yet.",
+                "The client accepted the design and sent only text corrections. I launched the site on his hosting on 8 December 2026. Use is not measured yet.",
             },
             {
               key: "Period and team",
@@ -414,8 +419,60 @@ export const mentorWebsite: CaseStudy = {
 
     /* ---------------------------------------------------------------- 08 */
     {
-      id: "differently",
+      id: "launch",
       n: "08",
+      heading: "Launch on his hosting",
+      maxim: "A switch is safe when the way back is one command.",
+      standfirst: "I moved the site onto his hosting myself. Each of the four steps could be undone, and the domain and email stayed as they were.",
+      blocks: [
+        {
+          kind: "flow",
+          stages: [
+            { title: "Back up", body: "I copied every file of the old site and its database. Then I checked both copies on my laptop, byte for byte." },
+            { title: "Unpack beside the site", body: "The new files went into a separate folder. The live site did not change." },
+            { title: "Switch", body: "Two renames put the new site in place. The old WordPress stays beside it, out of public view." },
+            { title: "Check", body: "I checked the certificate, the www address, the old addresses, and booking in Calendly." },
+          ],
+          note: "The way back is one command that swaps the two folders again. DNS and email were not touched.",
+        },
+        {
+          kind: "stats",
+          items: [
+            { value: "7 105", label: "files and folders in the backup, with 13 database tables" },
+            { value: "1", label: "command to go back to the old site" },
+            { value: "0", label: "changes to the domain and email" },
+          ],
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/launch-backup.png",
+          caption: "The backup on the server: the database dump and the file archive. The last line confirms that the dump is complete. The login and the database name are blurred.",
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/launch-switch.png",
+          caption: "The switch: the old WordPress folder renamed, and the new site in its place. The login is blurred.",
+        },
+        {
+          kind: "points",
+          fold: "What I checked after the switch",
+          items: [
+            "<b>Certificate.</b> HTTPS works with and without www, and http redirects to https.",
+            "<b>Old addresses.</b> The three sub-pages, the template blog, and /en/ redirect as planned.",
+            "<b>WordPress out of view.</b> /wp-admin and /wp-login.php return 404.",
+            "<b>The accepted version.</b> The page and its script on the server match the repository byte for byte.",
+            "<b>Booking.</b> After a topic is chosen, his Calendly calendar opens.",
+          ],
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 09 */
+    {
+      id: "differently",
+      n: "09",
       heading: "What I would do differently",
       blocks: [
         {
@@ -423,7 +480,7 @@ export const mentorWebsite: CaseStudy = {
           question: "What would make the next rebuild faster and easier to judge?",
           answers: [
             "Measure the old site first. I have no booking numbers from before, so I cannot show a change in bookings.",
-            "Agree on the hosting at the start. The hosting question came at the end and added a handover step.",
+            "Ask for the hosting login at the start. Finding it took most of a day at the end of the project.",
             "Set up one shared document for the text at the start, so each correction sits next to its sentence.",
           ],
         },
