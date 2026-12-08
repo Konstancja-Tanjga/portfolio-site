@@ -49,10 +49,10 @@ export const mentorWebsite: CaseStudy = {
     { label: "Role", value: "UX audit, visual system, page design, direction, and launch. Code written with Claude" },
     { label: "Client", value: "Krzysztof Kwiecień, career mentor, ICF coach, and Hogan assessor" },
     { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. Calendly for booking" },
-    { label: "Live", value: "krzysztofkwiecien.com, since 8 December 2026", href: "https://krzysztofkwiecien.com" },
-    { label: "Before", value: "The WordPress site, replaced on 8 December 2026. Its screens are in chapter 01" },
+    { label: "Live", value: "krzysztofkwiecien.com", href: "https://krzysztofkwiecien.com" },
+    { label: "Before", value: "The WordPress site. Its screens are in chapter 01" },
     { label: "Screens", value: "The old site in its own English version. The new site in Google Translate, until his English text is ready" },
-    { label: "Period and team", value: "November to December 2026. Me and the client, with Claude" },
+    { label: "Period", value: "November to December 2026" },
   ],
   chapters: [
     /* ---------------------------------------------------------------- 00 */

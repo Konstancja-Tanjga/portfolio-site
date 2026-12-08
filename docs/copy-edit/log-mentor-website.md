@@ -132,3 +132,9 @@ Checklist pass (docs/STYLE.md, section 6) on chapter 08: idioms replaced
 for readers whose first language is not English (“beside the site”, “out
 of public view”, “byte for byte”, “dump”); captions and the booking item
 given a concrete subject and an active verb.
+
+Metadata strip against “In short”: the strip had repeated the “Period and
+team” row word for word, and the launch date appeared three times. The
+strip now holds short facts (Role, Client, Made with, Live, Before,
+Screens, Period), as on SailRock; the sentences, the team, and the launch
+date stay in “In short”.
