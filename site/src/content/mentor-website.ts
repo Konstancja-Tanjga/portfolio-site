@@ -428,9 +428,9 @@ export const mentorWebsite: CaseStudy = {
         {
           kind: "flow",
           stages: [
-            { title: "Back up", body: "I copied every file of the old site and its database. Then I checked both copies on my laptop, byte for byte." },
-            { title: "Unpack beside the site", body: "The new files went into a separate folder. The live site did not change." },
-            { title: "Switch", body: "Two renames put the new site in place. The old WordPress stays beside it, out of public view." },
+            { title: "Back up", body: "I copied every file of the old site and its database. Then I downloaded both copies and checked that they match the server." },
+            { title: "Unpack in a separate folder", body: "The new files went into a separate folder. The live site did not change." },
+            { title: "Switch", body: "Two renames put the new site in place. The old WordPress stays on the server, but visitors cannot open it." },
             { title: "Check", body: "I checked the certificate, the www address, the old addresses, and booking in Calendly." },
           ],
           note: "The way back is one command that swaps the two folders again. DNS and email were not touched.",
@@ -447,13 +447,13 @@ export const mentorWebsite: CaseStudy = {
           kind: "shot",
           width: "wall",
           src: "/work/mentor-website/launch-backup.png",
-          caption: "The backup on the server: the database dump and the file archive. The last line confirms that the dump is complete. The login and the database name are blurred.",
+          caption: "The backup on the server: a copy of the database and an archive of the files. The last line shows that the database copy is complete. The login and the database name are blurred.",
         },
         {
           kind: "shot",
           width: "wall",
           src: "/work/mentor-website/launch-switch.png",
-          caption: "The switch: the old WordPress folder renamed, and the new site in its place. The login is blurred.",
+          caption: "The switch: I renamed the old WordPress folder and put the new site in its place. The login is blurred.",
         },
         {
           kind: "points",
@@ -461,9 +461,9 @@ export const mentorWebsite: CaseStudy = {
           items: [
             "<b>Certificate.</b> HTTPS works with and without www, and http redirects to https.",
             "<b>Old addresses.</b> The three sub-pages, the template blog, and /en/ redirect as planned.",
-            "<b>WordPress out of view.</b> /wp-admin and /wp-login.php return 404.",
-            "<b>The accepted version.</b> The page and its script on the server match the repository byte for byte.",
-            "<b>Booking.</b> After a topic is chosen, his Calendly calendar opens.",
+            "<b>The old WordPress is closed.</b> /wp-admin and /wp-login.php return 404.",
+            "<b>The accepted version.</b> The page and its script on the server are identical to the repository.",
+            "<b>Booking.</b> After a visitor chooses a topic, his Calendly calendar opens.",
           ],
         },
       ],

@@ -76,7 +76,7 @@ do on the Polish page. File names below are in the site repository.
 | --- | --- |
 | Launched on his hosting on 8 December 2026 | MyDevil SSH terminal, 8 December 2026, about 17:37: `public_html` renamed to `public_html_wordpress_stary`, the package unpacked into `public_html`. Recorded in the README of the site repository, `98f702e` |
 | 7 105 files and folders, 13 database tables | `tar -tzf … \| wc -l` returned 7105; `grep -c "CREATE TABLE"` on the dump returned 13; the dump ends with “Dump completed on 2026-12-08 17:23:36” |
-| Both copies checked on her laptop, byte for byte | `ls -l` on the Mac: 70 442 184 and 2 134 083 bytes, the same as on the server; the same line count and table count |
+| Both copies downloaded and checked against the server | `ls -l` on the Mac: 70 442 184 and 2 134 083 bytes, the same as on the server; the same line count and table count |
 | One command to go back | The rollback in the site README: two `mv` in one line |
 | No changes to the domain and email | Nothing was changed at home.pl or in the DNS zone; MX stays `mail76.mydevil.net`. His email is on Outlook |
 | Checks after the switch | `curl` from Konstancja's Mac, 8 December 2026: 200 on `/` and `/polityka-prywatnosci/`; 301 on the three sub-pages, the blog, `/test-3/`, `/tag/…`, and `/author/…`; 302 on `/en/`; 404 on `/wp-admin/` and `/wp-login.php`; http to https 301; certificate for krzysztofkwiecien.com valid to 10 February 2027; `index.html` and `assets/app.js` identical to the repository. Calendly checked by Konstancja in a browser |
@@ -127,3 +127,8 @@ Added chapter 08, “Launch on his hosting”, and renumbered “What I would do
 differently” to 09. The Outcome row, the Role and My role rows, and the
 Live and Before rows now say the site is live on krzysztofkwiecien.com.
 The hosting lesson now names the late search for the login.
+
+Checklist pass (docs/STYLE.md, section 6) on chapter 08: idioms replaced
+for readers whose first language is not English (“beside the site”, “out
+of public view”, “byte for byte”, “dump”); captions and the booking item
+given a concrete subject and an active verb.
