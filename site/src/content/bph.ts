@@ -24,7 +24,7 @@ export const bph: CaseStudy = {
   title: "APplus Best Practice Hub",
   what: "A library of process templates, moved out of a modal and onto cards",
   lead:
-    "Over 50 field-tested Flowboard templates that customers install into a running ERP. The old Hub was a table in a modal dialog with a version dropdown on every row: nothing searchable, nothing filterable, and status as an unlabelled dot. I rebuilt it as a catalogue you can narrow, judge, and install without leaving the screen.",
+    "I rebuilt a modal table of process templates as a catalogue that customers narrow, judge, and install without leaving the screen.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -41,7 +41,7 @@ export const bph: CaseStudy = {
     { label: "Product", value: "APplus ERP, Best Practice Hub" },
     {
       label: "Design system",
-      value: "FOX, Asseco's design system, which I lead: tokens, component API and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
+      value: "FOX, Asseco's design system, which I lead: tokens, component API, and the review gate. The migration from v2.3 to v3.0 with one other designer. The link opens the public v1 Storybook",
       href: "https://design-system-v1.assecosolutions.com/?path=/docs/intro--docs",
     },
     {
@@ -77,7 +77,7 @@ export const bph: CaseStudy = {
             {
               key: "My role",
               value:
-                "The only designer. The audit of the old modal, the benchmark, the entry point, the card and list concepts, the signed-off user stories, the Hub's FOX components.",
+                "The only designer: the audit of the old modal, the benchmark, the entry point, the card and list concepts, the signed-off user stories, and the Hub's FOX components.",
             },
             {
               key: "Decision 1",
@@ -88,7 +88,7 @@ export const bph: CaseStudy = {
               key: "Decision 2",
               value:
                 "The card carries the decision: version, its state against the system, documentation per version. Installed boards with an update available sort first.",
-              shot: { frame: "macbook", src: `${D}/detail-1600.webp`, alt: "A template with its versions, their state and documentation per version", to: "#concept" },
+              shot: { frame: "macbook", src: `${D}/detail-1600.webp`, alt: "A template with its versions, their state, and documentation per version", to: "#concept" },
             },
             {
               key: "Decision 3",
@@ -98,7 +98,7 @@ export const bph: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Shipped inside APplus ERP. Evidence before release: the annotated audit, the benchmark, reviews with the PM and subject-matter experts. Use after release not measured.",
+                "Shipped. Before release: the annotated audit, the benchmark, and reviews with the PM and subject-matter experts. Use after release is not measured.",
             },
           ],
         },
@@ -223,7 +223,7 @@ export const bph: CaseStudy = {
       n: "05",
       heading: "Design system",
       standfirst:
-        "The screen in its pieces, then how I worked on this product, drawn: one template card through the tools it passed. The project started on FOX 2.3 and moved to FOX 3.0 part-way through; I lead FOX, so on this product I was both a consumer of the system and the person changing it.",
+        "The screen in its pieces, then how I worked on this product, drawn: one template card through the tools it passed. The project started on FOX 2.3 and moved to FOX 3.0 part-way through. I lead FOX, so here I both used the system and changed it.",
       blocks: [
         { kind: "exploded", screen: hubExploded },
         {
@@ -267,7 +267,7 @@ export const bph: CaseStudy = {
                 {
                   version: "v3.0",
                   claim: "The code is the system",
-                  sourceOfTruth: "Storybook: the library authored, reviewed and versioned as code, published through Nexus.",
+                  sourceOfTruth: "Storybook: the library authored, reviewed, and versioned as code, published through Nexus.",
                   ships: "A component changed where it runs; products move a version, not a frame.",
                   costs: "No file to lean on: reviewing the system means reading a story.",
                   moved: "What moved: the authority, from the file that describes the system to the code that is it. The Hub's three pieces were published in 3.0 before the product used them.",
@@ -338,8 +338,8 @@ export const bph: CaseStudy = {
               id: "uc-search",
               n: "01",
               title: "Search and filter",
-              maxim: "Multiple tags resolve the same way everywhere.",
-              standfirst: "Goal: narrow the catalogue to the templates that fit, with words and chips that combine into one list.",
+              maxim: "However the catalogue is narrowed, the result is one list.",
+              standfirst: "Words and chips combine into one result list.",
               cover: { src: `${D}/grid-2400.webp`, frame: "macbook" },
               blocks: [
                 {
@@ -351,7 +351,7 @@ export const bph: CaseStudy = {
                       name: "The installer",
                       body: "A consultant or a customer administrator looking for a template for one process area.",
                     },
-                    trigger: { body: "A process needs setting up; a template may already exist for it." },
+                    trigger: { body: "A process needs setting up, and the user looks for a template before drawing it." },
                     precondition: {
                       body: "The Hub open from the side drawer, showing the templates for the customer's APplus version.",
                     },
@@ -372,8 +372,8 @@ export const bph: CaseStudy = {
               id: "uc-install",
               n: "02",
               title: "Install and import",
-              maxim: "A redesign must not add a step to the primary action.",
-              standfirst: "Goal: install a template, or a specific older version, with no more steps than the old modal took.",
+              maxim: "The version and the install button sit side by side.",
+              standfirst: "No more steps than the old modal took, including for an older version.",
               cover: { src: `${D}/detail-2400.webp`, frame: "macbook" },
               blocks: [
                 {
