@@ -110,6 +110,25 @@ export const futures: CaseStudy = {
       heading: "How it ran",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "FigJam", mark: "figma", what: "every board, prepared before each session" },
+              { name: "Off-site", mark: "", glyph: "◎", what: "one day in Munich" },
+            ],
+            stations: [
+              { tool: "FigJam", mark: "figma", file: "stage 1", title: "Opened half-built", body: "The STEEP chain drawn, the user groups listed, one worked matrix.", image: { src: `${B}/ch03.png`, alt: "The first online session, with the board prepared in advance" } },
+              { tool: "FigJam", mark: "figma", file: "stage 2", title: "Six matrices, one chosen", body: "All 24 quadrants written before choosing.", image: { src: `${B}/ch06.png`, alt: "The matrix that decided it, four quadrants as four cost structures" } },
+              { tool: "FigJam", mark: "figma", file: "jobs", title: "A verdict on every need", body: "Yes, no, or open, with the reason and the person who said it.", image: { src: `${B}/ch07.png`, alt: "Job stories with their verdicts" } },
+              { tool: "Off-site", mark: "", file: "Munich", title: "Owners and dates", body: "One day, where the material became a scope with a name on every step.", image: { src: `${B}/ch08.png`, alt: "The off-site board in Munich" } },
+            ],
+            block: [
+              ["Sheet", "How I ran Futures Thinking"],
+              ["Drawn for", "Three stages, from a board prepared in advance to a scope with owners"],
+            ],
+          },
+        },
+        {
           kind: "flow",
           stages: [
             { title: "Stage 1, online: framing", body: "Vision, constraints, user groups; the STEEP trends; the central challenge; the 2×2 matrix on a worked example. 220 minutes." },

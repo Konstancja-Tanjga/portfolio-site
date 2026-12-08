@@ -228,6 +228,26 @@ export const flowLogistics: CaseStudy = {
       standfirst: "Main path on top, branches below: a code the camera cannot read, and a hall without network. The second flow, added after v1, runs along the bottom.",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Figma", mark: "figma", what: "the flow, wireframes, screens, prototype, and spec, in one file" },
+              { name: "Claude", mark: "claude", what: "Claude Code: quick prototypes" },
+              { name: "Storybook", mark: "storybook", what: "the design system" },
+            ],
+            stations: [
+              { tool: "Figma", mark: "figma", file: "user flow", title: "The taps counted", body: "Five taps on the main path; the photo does not count.", image: { src: `${B}/user-flow.webp`, alt: "The user flow board, with the taps counted" } },
+              { tool: "Figma", mark: "figma", file: "wireframes", title: "One element per screen", body: "Nine wireframes, one primary element each.", image: { src: `${B}/wireframes.webp`, alt: "The nine wireframes" } },
+              { tool: "Figma", mark: "figma", file: "foundations", title: "A local foundation", body: "Variables, text styles, and five components for a gloved hand.", image: { src: `${B}/foundations.webp`, alt: "The foundations page: icons, buttons, and status chips" } },
+              { tool: "Figma", mark: "figma", file: "screens", title: "Nine screens, handed off", body: "Thirteen acceptance criteria on the Documentation block above them.", image: { src: `${S}/05-review-submit.webp`, alt: "The review screen, with the AI suggestion chip" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on Flow Logistics"],
+              ["Drawn for", "One shop-floor app, from a counted flow to a handoff with acceptance criteria"],
+            ],
+          },
+        },
+        {
           kind: "shot",
           width: "wall",
           src: `${B}/user-flow.webp`,

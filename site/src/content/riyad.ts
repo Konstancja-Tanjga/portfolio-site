@@ -128,6 +128,26 @@ export const riyad: CaseStudy = {
       heading: "Shipped",
       blocks: [
         {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Paper", mark: "", glyph: "✎", what: "the 3D navigation, sketched" },
+              { name: "Figma", mark: "figma", what: "the screens and the illustrations" },
+              { name: "Lottie", mark: "", glyph: "L", what: "the motion" },
+            ],
+            stations: [
+              { tool: "Paper", mark: "", file: "3D navigation", title: "Sketched first", body: "Four stages, each note written where it arose.", image: { src: `${R}/03.png`, alt: "The 3D navigation on paper, in four stages" } },
+              { tool: "Figma", mark: "figma", file: "screens", title: "Every screen designed", body: "Home, a topic, favourites, and the players.", image: { src: `${R}/07.png`, alt: "A topic, with its CEO interview, report, and case study" } },
+              { tool: "Lottie", mark: "", file: "motion", title: "The motion, animated", body: "From home into a topic.", image: { src: `${R}/11.png`, alt: "The transition from home to a topic" } },
+              { tool: "App stores", mark: "", file: "shipped", title: "Shipped", body: "To the App Store and Google Play.", image: { src: `${R}/23.png`, alt: "The store listing: the podcast list" } },
+            ],
+            block: [
+              ["Sheet", "How I worked for Riyad Bank"],
+              ["Drawn for", "One app, from a paper sketch to the two app stores"],
+            ],
+          },
+        },
+        {
           kind: "set",
           size: "wide",
           caption: "The store listing as shipped to the App Store and Google Play: the podcast list and the video player.",
