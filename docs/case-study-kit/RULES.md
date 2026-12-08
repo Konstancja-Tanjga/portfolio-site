@@ -47,6 +47,22 @@ put in it; a chapter is never reordered and never renamed to sound bigger.
 Chapter numbers keep the Figma numbering. A sub-chapter gets a letter
 (`06a`), never a new number, so the numbers on the wall match the file.
 
+### Lead, metadata, and "In short" say different things
+
+The top of a case page stacks three summaries: the lead under the title,
+the metadata strip, and "In short". Each fact lives in one of them.
+
+- **Lead:** one or two sentences that make the reader want the rest. No
+  dates, team, or tools.
+- **Metadata strip:** facts as short labels: role, company, team, period,
+  launch, stack. No sentences about decisions.
+- **In short:** the sixty-second page. It does not repeat the lead or a
+  value from the strip. The Outcome row says what happened, not when; the
+  date is in the strip.
+
+A use case's maxim does not repeat its rule, and a dossier standfirst does
+not restate the use-case title as a "Goal".
+
 ### Scroll, tabs, folds
 
 The study is one scroll, read in order, and the chapters never become
