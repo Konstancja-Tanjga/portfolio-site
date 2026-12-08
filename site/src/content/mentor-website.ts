@@ -82,7 +82,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "My role",
               value:
-                "I audited the old site, set the visual system, designed the page, directed the build, and launched it. Claude wrote the code with me.",
+                "I audited the old site, set the visual system, designed the page, and directed the build. Then I replaced the old site with the new one on his hosting. Claude wrote the code with me.",
             },
             {
               key: "Decision 1",
