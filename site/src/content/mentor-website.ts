@@ -20,6 +20,11 @@ import type { CaseStudy } from "./types";
  * docs/copy-edit/log-mentor-website.md. Nothing about use was measured, so
  * the Outcome row says what was delivered and accepted, and that use is
  * not measured.
+ *
+ * Chapter 08 shows the launch on his MyDevil hosting on 8 December 2026.
+ * Its two images are crops of the hosting's own SSH terminal, taken by
+ * Konstancja that day; the account login and the database name are
+ * pixelated, nothing else is changed.
  */
 
 export const mentorWebsite: CaseStudy = {
@@ -41,13 +46,13 @@ export const mentorWebsite: CaseStudy = {
     shot: { src: "/work/mentor-website/00-cover.jpg" },
   },
   meta: [
-    { label: "Role", value: "UX audit, visual system, page design, and direction. Code written with Claude" },
+    { label: "Role", value: "UX audit, visual system, page design, direction, and launch. Code written with Claude" },
     { label: "Client", value: "Krzysztof Kwiecień, career mentor, ICF coach, and Hogan assessor" },
     { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. Calendly for booking" },
-    { label: "Live", value: "The accepted version", href: "https://krzysztofkwiecien.vercel.app" },
-    { label: "Before", value: "The WordPress site", href: "https://krzysztofkwiecien.com" },
+    { label: "Live", value: "krzysztofkwiecien.com", href: "https://krzysztofkwiecien.com" },
+    { label: "Before", value: "The WordPress site. Its screens are in chapter 01" },
     { label: "Screens", value: "The old site in its own English version. The new site in Google Translate, until his English text is ready" },
-    { label: "Period and team", value: "November to December 2026. Me and the client, with Claude" },
+    { label: "Period", value: "November to December 2026" },
   ],
   chapters: [
     /* ---------------------------------------------------------------- 00 */
@@ -77,7 +82,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "My role",
               value:
-                "I audited the old site, set the visual system, designed the page, and directed the build. Claude wrote the code with me.",
+                "I audited the old site, set the visual system, designed the page, and directed the build. Then I replaced the old site with the new one on his hosting. Claude wrote the code with me.",
             },
             {
               key: "Decision 1",
@@ -100,7 +105,7 @@ export const mentorWebsite: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "The client accepted the design and sent only text corrections. I sent the handover files to the client in December 2026. Use is not measured yet.",
+                "The client accepted the design and sent only text corrections. I launched the site on his hosting on 8 December 2026. Use is not measured yet.",
             },
             {
               key: "Period and team",
@@ -276,7 +281,30 @@ export const mentorWebsite: CaseStudy = {
       n: "04",
       heading: "A visual system from the logo",
       maxim: "Every colour on the page comes from the logo, and each one has one job.",
+      standfirst: "How I worked on his site, drawn first: one page through the tools it passed, from a first visit to the launch. Then the system itself.",
       blocks: [
+        {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Claude", mark: "claude", what: "Claude Code: the page, the visual system, the screenshots" },
+              { name: "GitHub", mark: "github", what: "every change a commit" },
+              { name: "Vercel", mark: "", glyph: "▲", what: "the preview he reviewed" },
+              { name: "Calendly", mark: "", glyph: "C", what: "his calendar, inside the page" },
+              { name: "MyDevil", mark: "", glyph: "SSH", what: "his hosting, the launch" },
+            ],
+            stations: [
+              { tool: "Browser", mark: "", file: "krzysztofkwiecien.com", title: "A first visit, noted", body: "The old site as a visitor sees it, each note pinned where it arose.", image: { src: "/work/mentor-website/old-desk-hero.jpg", alt: "The old first screen, with three blocks of equal weight" } },
+              { tool: "Claude Code", mark: "claude", file: "brand.html", title: "A system from the logo", body: "Colours, type, and contrast, checked against WCAG before a page was laid out.", image: { src: "/work/mentor-website/brand.jpg", alt: "The visual system page: the logo, the palette with its contrast ratios, and the type" } },
+              { tool: "Vercel", mark: "", file: "preview", title: "Reviewed on a live page", body: "He read the page, not a mock-up, and corrected only the copy. Booking opens his Calendly calendar.", image: { src: "/work/mentor-website/new-desk-hero.jpg", alt: "The new first screen: a question, his photograph, and the booking button" } },
+              { tool: "MyDevil", mark: "", file: "public_html", title: "Launched with a way back", body: "Backup, switch, and check; the old site kept on the server.", image: { src: "/work/mentor-website/launch-switch.png", alt: "The terminal after the switch: the old WordPress folder renamed and the new site in its place" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on his website"],
+              ["Drawn for", "One page, from a first visit to the launch on his hosting"],
+            ],
+          },
+        },
         {
           kind: "palette",
           standfirst: "I set three constraints: a light page with space, no serif type, and no heavy bold. The palette takes the two colours of his logo and derives the greys from the navy.",
@@ -289,11 +317,18 @@ export const mentorWebsite: CaseStudy = {
           ],
         },
         {
+          kind: "stats",
+          items: [
+            { value: "1", label: "typeface, Hanken Grotesk, at weights 300, 400, and 500" },
+            { value: "1.25", label: "type scale, from 18 px" },
+            { value: "96–168", label: "px between sections" },
+            { value: "13.1:1", label: "contrast of the navy text on white" },
+          ],
+        },
+        {
           kind: "points",
           items: [
-            "<b>One typeface.</b> Hanken Grotesk at weights 300, 400, and 500, on a scale of 1.25 from 18 px.",
             "<b>Green only as a mark.</b> The triangle from the logo marks a list item, the active tab, and the edge of each photograph. It never fills a button.",
-            "<b>Space.</b> Sections are 96 to 168 px apart. The header keeps a margin from the top edge.",
           ],
         },
       ],
@@ -414,8 +449,60 @@ export const mentorWebsite: CaseStudy = {
 
     /* ---------------------------------------------------------------- 08 */
     {
-      id: "differently",
+      id: "launch",
       n: "08",
+      heading: "Launch on his hosting",
+      maxim: "A switch is safe when the way back is one command.",
+      standfirst: "I moved the site onto his hosting myself. Each of the four steps could be undone, and the domain and email stayed as they were.",
+      blocks: [
+        {
+          kind: "flow",
+          stages: [
+            { title: "Back up", body: "I copied every file of the old site and its database. Then I downloaded both copies and checked that they match the server." },
+            { title: "Unpack in a separate folder", body: "The new files went into a separate folder. The live site did not change." },
+            { title: "Switch", body: "Two renames put the new site in place. The old WordPress stays on the server, but visitors cannot open it." },
+            { title: "Check", body: "I checked the certificate, the www address, the old addresses, and booking in Calendly." },
+          ],
+          note: "The way back is one command that swaps the two folders again. DNS and email were not touched.",
+        },
+        {
+          kind: "stats",
+          items: [
+            { value: "7 105", label: "files and folders in the backup, with 13 database tables" },
+            { value: "1", label: "command to go back to the old site" },
+            { value: "0", label: "changes to the domain and email" },
+          ],
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/launch-backup.png",
+          caption: "The backup on the server: a copy of the database and an archive of the files. The last line shows that the database copy is complete. The login and the database name are blurred.",
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: "/work/mentor-website/launch-switch.png",
+          caption: "The switch: I renamed the old WordPress folder and put the new site in its place. The login is blurred.",
+        },
+        {
+          kind: "points",
+          fold: "What I checked after the switch",
+          items: [
+            "<b>Certificate.</b> HTTPS works with and without www, and http redirects to https.",
+            "<b>Old addresses.</b> The three sub-pages, the template blog, and /en/ redirect as planned.",
+            "<b>The old WordPress is closed.</b> /wp-admin and /wp-login.php return 404.",
+            "<b>The accepted version.</b> The page and its script on the server are identical to the repository.",
+            "<b>Booking.</b> After a visitor chooses a topic, his Calendly calendar opens.",
+          ],
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 09 */
+    {
+      id: "differently",
+      n: "09",
       heading: "What I would do differently",
       blocks: [
         {
@@ -423,7 +510,7 @@ export const mentorWebsite: CaseStudy = {
           question: "What would make the next rebuild faster and easier to judge?",
           answers: [
             "Measure the old site first. I have no booking numbers from before, so I cannot show a change in bookings.",
-            "Agree on the hosting at the start. The hosting question came at the end and added a handover step.",
+            "Ask for the hosting login at the start. Finding it took most of a day at the end of the project.",
             "Set up one shared document for the text at the start, so each correction sits next to its sentence.",
           ],
         },
