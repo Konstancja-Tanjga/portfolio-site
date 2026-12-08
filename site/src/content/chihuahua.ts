@@ -71,7 +71,7 @@ export const chihuahua: CaseStudy = {
             },
             {
               key: "My role",
-              value: "Everything, alone: research, personas, journeys, blueprint, the Canine Interface Guidelines, the token pipeline, the PWA.",
+              value: "Everything, alone: research, personas, journeys, blueprint, the Canine Interface Guidelines, the token pipeline, and the PWA.",
             },
             {
               key: "Decision 1",

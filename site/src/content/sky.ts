@@ -37,7 +37,7 @@ export const sky: CaseStudy = {
   title: "World of Raptors",
   what: "World of Raptors redesigned with Claude: birds drawn from numbers, a sky that follows the sun, and motion that teaches identification",
   lead:
-    "The first version of my course on birds of prey worked, and it was plain. The redesign keeps to one principle: every piece of motion has to teach something about the birds. I wrote the course and directed the work; Claude, Anthropic's AI model, designed, animated, and built it with me.",
+    "The first version of my course on birds of prey worked, and it was plain. This is the redesign.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -110,7 +110,7 @@ export const sky: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Live on Vercel, source public: 45 species drawn from numbers, 502 flashcards scheduled by FSRS, 609 photographs from 364 people and institutions, Big Hat underneath.",
+                "Live on Vercel, source public: 45 species drawn from numbers, 502 flashcards scheduled by FSRS, and 609 photographs from 364 people and institutions.",
             },
           ],
         },

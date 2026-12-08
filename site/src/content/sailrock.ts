@@ -32,7 +32,7 @@ export const sailrock: CaseStudy = {
   title: "SailRock",
   what: "A dive planner for the phone that reads the printed tables as a diver does: next greater depth, next longer time, no interpolation",
   lead:
-    "I plan dives from paper: the PADI Recreational Dive Planner and the Bühlmann-Hahn ascent table. SailRock puts both on a phone and keeps their rules. I set the brief and directed the design; Claude, Anthropic's AI model, built it with me in Claude Code, on my own design system.",
+    "I plan dives from two paper tables. SailRock puts them on a phone and keeps their rules.",
   status: { state: "live" },
   group: "practice",
   cover: {
@@ -102,7 +102,7 @@ export const sailrock: CaseStudy = {
             },
             {
               key: "Period and team",
-              value: "Three days, 14 to 16 November 2026. Two of us: Claude and I.",
+              value: "Three days. Two of us: Claude and I.",
             },
           ],
         },
