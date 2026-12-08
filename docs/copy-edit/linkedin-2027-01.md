@@ -10,12 +10,12 @@ at, and work, and the people I make them for are glad of them.
 
 ## Before the first post
 
-- [ ] Krzysztof has accepted the case study, and it is visible in the
-      portfolio (restore `mentorWebsite` in `site/src/content/index.ts`).
-- [ ] Krzysztof agrees to be named and tagged.
-- [ ] Krzysztof agrees to the quotes from his email of 8 December 2026
-      (posts 1 and 4). Without his consent, use the versions marked
-      "without the quote".
+- [x] Krzysztof has accepted the case study. It is visible in the
+      portfolio once pull request #111 is merged.
+- [x] Krzysztof agrees to be named and tagged. Tag him as @Krzysztof
+      Kwiecień in every post.
+- [x] Krzysztof agrees to the quotes from his email of 8 December 2026
+      (posts 1 and 4).
 - [ ] No post judges the old site or the agency that built it. He asked
       for this, and the posts describe my work, not theirs.
 
@@ -37,7 +37,7 @@ comment on the first day.
 
 In December I rebuilt the website of someone I owe a lot to.
 
-Krzysztof Kwiecień was my boss at Deloitte. Today he mentors senior
+@Krzysztof Kwiecień was my boss at Deloitte. Today he mentors senior
 leaders through career decisions. His site needed to say that in one
 screen, and to let a visitor book a call without writing an email.
 
@@ -53,8 +53,6 @@ looks right, and works is how I say thank you.
 
 krzysztofkwiecien.com
 
-**Without the quote:** replace the fourth paragraph with "When it went
-live, he called it a gift."
 
 ---
 
@@ -78,8 +76,7 @@ One booking button that stays in view, and his calendar inside the page.
 The notes describe the page, never the people who made it. That is how a
 first visit turns into a proposal someone is glad to receive.
 
-The full case study, with the notes and the screens: [link to the case
-study]
+The full case study, with the notes and the screens: https://konstancja-tanjga.github.io/portfolio-site/work/mentor-website
 
 ---
 
@@ -124,10 +121,6 @@ helps them every day.
 
 Thank you, Krzysztof, for the trust, then and now.
 
-**Without the quote:** "After the launch, Krzysztof wrote to me about what
-surprised him. None of it was about pixels. It was about quick notes,
-initiative, competence, speed, and patience." Then continue from "I keep
-that list" as "I keep that email."
 
 ---
 
