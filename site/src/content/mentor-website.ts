@@ -281,7 +281,30 @@ export const mentorWebsite: CaseStudy = {
       n: "04",
       heading: "A visual system from the logo",
       maxim: "Every colour on the page comes from the logo, and each one has one job.",
+      standfirst: "How I worked on his site, drawn first: one page through the tools it passed, from a first visit to the launch. Then the system itself.",
       blocks: [
+        {
+          kind: "sheet",
+          sheet: {
+            tools: [
+              { name: "Claude", mark: "claude", what: "Claude Code: the page, the visual system, the screenshots" },
+              { name: "GitHub", mark: "github", what: "every change a commit" },
+              { name: "Vercel", mark: "", glyph: "▲", what: "the preview he reviewed" },
+              { name: "Calendly", mark: "", glyph: "C", what: "his calendar, inside the page" },
+              { name: "MyDevil", mark: "", glyph: "SSH", what: "his hosting, the launch" },
+            ],
+            stations: [
+              { tool: "Browser", mark: "", file: "krzysztofkwiecien.com", title: "A first visit, noted", body: "The old site as a visitor sees it, each note pinned where it arose.", image: { src: "/work/mentor-website/old-desk-hero.jpg", alt: "The old first screen, with three blocks of equal weight" } },
+              { tool: "Claude Code", mark: "claude", file: "brand.html", title: "A system from the logo", body: "Colours, type, and contrast, checked against WCAG before a page was laid out.", image: { src: "/work/mentor-website/brand.jpg", alt: "The visual system page: the logo, the palette with its contrast ratios, and the type" } },
+              { tool: "Vercel", mark: "", file: "preview", title: "Reviewed on a live page", body: "He read the page, not a mock-up, and corrected only the copy. Booking opens his Calendly calendar.", image: { src: "/work/mentor-website/new-desk-hero.jpg", alt: "The new first screen: a question, his photograph, and the booking button" } },
+              { tool: "MyDevil", mark: "", file: "public_html", title: "Launched with a way back", body: "Backup, switch, and check; the old site kept on the server.", image: { src: "/work/mentor-website/launch-switch.png", alt: "The terminal after the switch: the old WordPress folder renamed and the new site in its place" } },
+            ],
+            block: [
+              ["Sheet", "How I worked on his website"],
+              ["Drawn for", "One page, from a first visit to the launch on his hosting"],
+            ],
+          },
+        },
         {
           kind: "palette",
           standfirst: "I set three constraints: a light page with space, no serif type, and no heavy bold. The palette takes the two colours of his logo and derives the greys from the navy.",
@@ -294,11 +317,18 @@ export const mentorWebsite: CaseStudy = {
           ],
         },
         {
+          kind: "stats",
+          items: [
+            { value: "1", label: "typeface, Hanken Grotesk, at weights 300, 400, and 500" },
+            { value: "1.25", label: "type scale, from 18 px" },
+            { value: "96–168", label: "px between sections" },
+            { value: "13.1:1", label: "contrast of the navy text on white" },
+          ],
+        },
+        {
           kind: "points",
           items: [
-            "<b>One typeface.</b> Hanken Grotesk at weights 300, 400, and 500, on a scale of 1.25 from 18 px.",
             "<b>Green only as a mark.</b> The triangle from the logo marks a list item, the active tab, and the edge of each photograph. It never fills a button.",
-            "<b>Space.</b> Sections are 96 to 168 px apart. The header keeps a margin from the top edge.",
           ],
         },
       ],
