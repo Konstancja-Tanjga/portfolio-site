@@ -49,6 +49,8 @@ export const bighat: CaseStudy = {
     { label: "Version", value: "6.0, October 2026, with its own logo" },
     { label: "Enforced", value: "124 contrast assertions, 300+ tests in CI" },
     { label: "Licence", value: "MIT; Storybook and source are public" },
+    { label: "Source", value: "Public on GitHub: React", href: "https://github.com/Konstancja-Tanjga/bighat-design-system" },
+    { label: "Source, Angular", value: "Public on GitHub", href: "https://github.com/Konstancja-Tanjga/bighat-design-system-angular" },
     { label: "Period", value: "2025 to 2026" },
   ],
   chapters: [

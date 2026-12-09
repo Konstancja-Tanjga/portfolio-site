@@ -48,7 +48,8 @@ export const chihuahua: CaseStudy = {
     { label: "Role", value: "Everything: research, guidelines, design system, and build" },
     { label: "Users", value: "Karmel, 5, and Auri, 12, his mother, plus one human matchmaker" },
     { label: "Scope", value: "Nine screens in two scales, 34 interface laws, a token pipeline, a working PWA" },
-    { label: "Live", value: "PWA on GitHub Pages; source public with guidelines and tokens", href: "https://konstancja-tanjga.github.io/Tinder-for-chihuahua/" },
+    { label: "Live", value: "PWA on GitHub Pages", href: "https://konstancja-tanjga.github.io/Tinder-for-chihuahua/" },
+    { label: "Source", value: "Public on GitHub, with the guidelines and tokens", href: "https://github.com/Konstancja-Tanjga/Tinder-for-chihuahua" },
     { label: "Period", value: "September 2026" },
   ],
   chapters: [

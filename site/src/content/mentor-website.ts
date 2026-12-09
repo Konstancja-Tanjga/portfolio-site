@@ -2,8 +2,9 @@ import type { CaseStudy } from "./types";
 
 /**
  * The rebuild of krzysztofkwiecien.com, the site of a career mentor for
- * senior leaders. It sits in `practice` because it is a freelance job for one
- * client, run end to end from November to December 2026.
+ * senior leaders. It sits in `product`, with the shipped work, because it is a
+ * commercial job for a real client, live on his domain since 8 December 2026.
+ * At Konstancja's request of 9 December 2026 it moved there from `practice`.
  *
  * The audit, the visual system, and the design direction are mine; Claude,
  * Anthropic's AI model, wrote the code with me in Claude Code. The cover
@@ -34,9 +35,9 @@ export const mentorWebsite: CaseStudy = {
   lead:
     "Krzysztof Kwiecień mentors senior leaders. I looked at his WordPress site as a first-time visitor would, wrote down what I noticed, and proposed changes. Then I built a visual system from his logo and designed one page that ends in his calendar. He accepted the design and corrected only the copy.",
   status: { state: "live" },
-  group: "practice",
+  group: "product",
   cover: {
-    kicker: "PRACTICE · WEBSITE REBUILD",
+    kicker: "CLIENT WORK · WEBSITE REBUILD",
     headline: ["A mentor's", "website"],
     subline: "from a first visit to one page that ends in a calendar",
     stamp: "UX AUDIT · VISUAL SYSTEM · ONE PAGE · CALENDLY · MOBILE",
@@ -52,6 +53,7 @@ export const mentorWebsite: CaseStudy = {
     { label: "Live", value: "krzysztofkwiecien.com", href: "https://krzysztofkwiecien.com" },
     { label: "Before", value: "The WordPress site. Its screens are in chapter 01" },
     { label: "Screens", value: "The old site in its own English version. The new site in Google Translate, until his English text is ready" },
+    { label: "Source", value: "Public on GitHub: the code, the redirects, and the README", href: "https://github.com/Konstancja-Tanjga/krzysztofkwiecien.com" },
     { label: "Period", value: "November to December 2026" },
   ],
   chapters: [

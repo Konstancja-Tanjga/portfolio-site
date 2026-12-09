@@ -50,6 +50,7 @@ export const fsc: CaseStudy = {
     { label: "Platform", value: "Salesforce Financial Services Cloud, Lightning Experience, desktop at 1440 px" },
     { label: "Design system", value: "SLDS 2: Components for Web and Agentic Experiences community kits" },
     { label: "Prototype", value: "fsc-wealth-prototype.vercel.app", href: "https://fsc-wealth-prototype.vercel.app" },
+    { label: "Source", value: "Public on GitHub", href: "https://github.com/Konstancja-Tanjga/fsc-wealth-prototype" },
     { label: "Period", value: "November 2026" },
     { label: "Product context", value: "Concept only: fictional client and data, not a Salesforce product" },
   ],
