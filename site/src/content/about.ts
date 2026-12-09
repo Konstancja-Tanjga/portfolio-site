@@ -319,6 +319,11 @@ export const aboutChapters: Chapter[] = [
               "Figma: design systems, variants, variables and tokens, advanced prototyping, developer handoff; interaction and motion, data visualisation, UX writing, HTML and CSS",
           },
           {
+            key: "Salesforce",
+            value:
+              "SLDS and SLDS 2 · Lightning Experience · Agentforce · Financial Services Cloud · Trailhead",
+          },
+          {
             key: "Design system stack",
             value:
               "Storybook · Chromatic · Nexus · Git, pull requests, VS Code",
@@ -336,7 +341,7 @@ export const aboutChapters: Chapter[] = [
           {
             key: "Domains",
             value:
-              "Enterprise ERP · banking and payments · insurance and healthcare · legal and regulatory · industrial energy",
+              "Enterprise ERP · CRM and Salesforce · banking and payments · insurance and healthcare · legal and regulatory · industrial energy",
           },
         ],
       },
