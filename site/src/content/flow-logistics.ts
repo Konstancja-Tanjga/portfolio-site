@@ -158,25 +158,13 @@ export const flowLogistics: CaseStudy = {
       heading: "The brief before the pixels",
       maxim: "Vendor content is market practice, not a standard; the brief says which is which.",
       standfirst:
-        "The client's brief was a roadmap and the phrase AI Virtual Assistant. The first deliverable was a brief that turned it into requirements, hypotheses, questions, and a budget.",
+        "The client sent a roadmap and the phrase AI Virtual Assistant. I sent back a brief first.",
       blocks: [
         {
-          kind: "points",
-          items: [
-            "<strong>Eight requirements from market practice.</strong> Offline-first, low-friction input, AI as an input assistant, anonymous reporting, visible follow-through, glove-sized targets, one scan for the full context, and batch traceability. The EHS vendors are cited as practice; IATF 16949 clauses 8.5.2.1 and 8.7 as the standard still to verify in the text.",
-            "<strong>Five hypotheses, each with a fallback.</strong> Labels carry a scannable code, the ERP returns the batch context, the worker proposes a hold and Quality decides, the device is a company phone or a terminal. If the product owner says otherwise, one word on a button changes.",
-            "<strong>Seven questions to the product owner, each with a working assumption.</strong> What AI Virtual Assistant means to the client is question one; the prototype assumes an input assistant and nothing more.",
-            "<strong>A hard budget.</strong> One flow, six screens and one state, at most five fields on the form, at most five taps and sixty seconds per report.",
-          ],
-        },
-        {
-          kind: "stats",
-          items: [
-            { value: "8", label: "requirements, each with its reason and source" },
-            { value: "5", label: "hypotheses, each with a fallback if wrong" },
-            { value: "7", label: "questions to the product owner, each with an assumption" },
-            { value: "1", label: "flow in the v1 budget; a second one was added later" },
-          ],
+          kind: "shot",
+          width: "wall",
+          src: `${W}/brief/brief-map.webp`,
+          caption: "The brief on one board. Drawn from brief.md, sections 4 to 7.",
         },
         {
           kind: "fold",
@@ -194,24 +182,6 @@ export const flowLogistics: CaseStudy = {
                 { key: "R6 Shop-floor ergonomics", value: "Targets of 56 dp for gloves, high contrast, worker language, no spinner after a scan." },
                 { key: "R7 One scan, full context", value: "Part, supplier, batch, location, and quantity from the ERP; nothing retyped, so fewer errors and fewer taps." },
                 { key: "R8 Automotive traceability", value: "A quality report is tied to the batch and may propose a hold. It feeds the quality process; it does not replace it." },
-              ],
-            },
-          ],
-        },
-        {
-          kind: "fold",
-          title: "What v1 deliberately leaves out",
-          hint: "Six cuts",
-          blocks: [
-            {
-              kind: "points",
-              items: [
-                "<strong>The shift leader's panel.</strong> A different user on a desktop; a separate iteration.",
-                "<strong>Checklists and multi-step audits.</strong> Longer flows with many states; not the path from scan to action.",
-                "<strong>Status meetings.</strong> A meeting, not a shop-floor task.",
-                "<strong>Report-type configuration per location.</strong> Admin work, not the worker's.",
-                "<strong>AI beyond the input assistant.</strong> Chat, analytics, recommendations: the client has not said what the assistant should do, so the prototype does not guess.",
-                "<strong>Technical ERP integration.</strong> The prototype shows what the ERP returns after a scan, not how.",
               ],
             },
           ],
@@ -273,14 +243,6 @@ export const flowLogistics: CaseStudy = {
       heading: "Wireframes: one primary element per screen",
       standfirst: "Grey boxes, no colour, no icons: layout, hierarchy, and the tap count. Each screen carries a note on its primary element and the taps so far.",
       blocks: [
-        {
-          kind: "points",
-          items: [
-            "<strong>One primary element per screen.</strong> The scan button, the viewfinder, the two large fields, the photo tile, the submit button, the report number. Everything else is secondary by size.",
-            "<strong>The scan error is a bottom sheet, not a screen.</strong> The worker types the number without leaving the scanner. The no-network state is a screen of its own, because it verifies R1.",
-            "<strong>The budget held.</strong> Four fields and the anonymity toggle on the review screen; five taps to the confirmation.",
-          ],
-        },
         {
           kind: "shot",
           width: "wall",
@@ -514,15 +476,15 @@ export const flowLogistics: CaseStudy = {
       n: "08",
       heading: "Handoff: acceptance criteria and a spec in the file",
       maxim: "A prototype without acceptance criteria is a picture.",
-      standfirst: "What development receives: the Documentation block over the screens, a handoff spec beside them, and variables that read as code.",
+      standfirst: "What development receives, in the Figma file.",
       blocks: [
         {
-          kind: "points",
+          kind: "stats",
           items: [
-            "<strong>Thirteen acceptance criteria, AC1.1 to AC6.1,</strong> on the Documentation block at the top of the Screens page. They cover the scan and its manual fallback, context from the ERP, the form budget, anonymous reporting, follow-through, offline-first, the move, and ergonomics. Each traces to a requirement or a hypothesis.",
-            "<strong>A handoff spec beside the screens,</strong> in nine sections: overview, layout, tokens, components, states and interactions, responsive behaviour, edge cases, motion, accessibility. Written from the file's variables and instances, not from memory.",
-            "<strong>Ten edge cases the screens do not show.</strong> Among them: an unknown code, the ERP unreachable, a quantity off by more than ten percent, an assistant that times out, no camera permission, a duplicate submit, and a product with no photo.",
-            "<strong>Accessibility measured, not asserted.</strong> Every control is 56 dp. Text on the surface has a contrast of 15 to 1; the warn and ok chips, 4.6 and 4.7 to 1. Terminals that send scans as keyboard input get a focus order.",
+            { value: "13", label: "acceptance criteria, each traced to a requirement" },
+            { value: "9", label: "sections in the handoff spec" },
+            { value: "10", label: "edge cases the screens do not show" },
+            { value: "56 dp", label: "every control; text contrast 15 to 1" },
           ],
         },
         {
