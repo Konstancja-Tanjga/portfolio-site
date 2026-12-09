@@ -350,27 +350,8 @@ export const sailrock: CaseStudy = {
 
     /* ---------------------------------------------------------------- 07 */
     {
-      id: "system",
-      n: "07",
-      heading: "What it asked of the design system",
-      maxim: "The first phone product on Big Hat found what a desktop system had not needed.",
-      blocks: [
-        {
-          kind: "points",
-          items: [
-            "<strong>Every screen is Big Hat:</strong> its components and its semantic tokens, with no second styling layer and no colour of the app's own.",
-            "<strong>Six gaps, each with what was hand-rolled in its place:</strong> a figure set large, a number field with plus and minus buttons, a toast that carries an action, an inline caution, layout help for a form with its result, and three tokens.",
-            "<strong>The gaps are written up for the system's gaps file,</strong> in its own format, with a plan of seven steps to close them.",
-            "<strong>One of them was a bug in waiting.</strong> The hand-rolled undo kept a stale copy of the plan while it was edited further; a component would have been right once.",
-          ],
-        },
-      ],
-    },
-
-    /* ---------------------------------------------------------------- 08 */
-    {
       id: "credits",
-      n: "08",
+      n: "07",
       heading: "How it was made, and by whom",
       maxim: "Made by two of us, and this page says which part is whose.",
       blocks: [
@@ -394,10 +375,10 @@ export const sailrock: CaseStudy = {
       ],
     },
 
-    /* ---------------------------------------------------------------- 09 */
+    /* ---------------------------------------------------------------- 08 */
     {
       id: "next",
-      n: "09",
+      n: "08",
       heading: "What I would do next",
       blocks: [
         {
