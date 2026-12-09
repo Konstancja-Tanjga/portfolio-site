@@ -854,3 +854,6 @@
 .sh-win__bar span:first-child { display: inline-flex; align-items: center; gap: 6px; }
 .sh-win__bar .mark { color: var(--kt-ink-2); transition: color 400ms; }
 .sh-station.is-lit .sh-win__bar .mark { color: var(--kt-sand); }
+
+/* The projects bar over the work: the tiles are anchors, so a jump has to clear the bar. */
+.hm-tile { scroll-margin-top: calc(var(--bh-space-8) + var(--bh-space-2)); }
