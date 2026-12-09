@@ -1,4 +1,5 @@
 import type { Chapter } from "./types";
+import { sheet } from "../home/story";
 
 /**
  * The About wall, as data, on the same model as every project page.
@@ -47,78 +48,14 @@ export const aboutChapters: Chapter[] = [
     maxim:
       "A screenshot is not a specification, and a designer who hands one over has already lost the parity argument.",
     standfirst:
-      "The shape is the design-to-code workflow documented in the Claude Code Ultimate Guide: Figma as the source of truth, read through the Figma MCP server, implemented by Claude Code against a written specification. I run it with four additions the guide does not cover: Storybook as the acceptance contract, Chromatic for visual regression, my own merge as the review gate, and Nexus for storing and versioning the design system as a package.",
+      "One component, from the first option to the shipped screen, and the tool at every stop.",
     blocks: [
+      { kind: "sheet", sheet },
       {
-        kind: "process",
-        process: {
-          label: "Idea to published prototype",
-          count: "Eight stages",
-          stages: [
-            {
-              n: "01",
-              title: "The idea",
-              kicker: "Requirements engineer and PM",
-              body: "The starting point, talked through with the requirements engineer and the PM.",
-            },
-            {
-              n: "02",
-              title: "Ideation in Claude Design",
-              kicker: "Several options, iterated",
-              body: "I iterate in Claude Design and put up several options rather than one.",
-              note: {
-                label: "Alongside",
-                body: "Architecture and security discussed with our specialists.",
-              },
-            },
-            {
-              n: "03",
-              title: "One candidate chosen",
-              kicker: "From the options I made",
-              body: "We pick one of the several options, and the rest are set aside.",
-            },
-            {
-              n: "04",
-              title: "Redrawn in Figma",
-              kicker: "On design components",
-              body: "The work moves to Figma, where the chosen solution is redrawn on design components.",
-            },
-            {
-              n: "05",
-              title: "Published through Figma MCP",
-              kicker: "And Code Connect",
-              body: "The element goes to the repository and to the hub through Figma MCP and Code Connect.",
-            },
-            {
-              n: "06",
-              title: "Specs and walkthrough",
-              kicker: "Stakeholders and AI Harvester",
-              body: "Specs and a walkthrough travel with the element, for the stakeholders and for the AI Harvester.",
-            },
-            {
-              n: "07",
-              title: "A clickable prototype",
-              kicker: "As code",
-              body: "Several elements assembled into a clickable prototype, built on design system components, in code.",
-            },
-            {
-              n: "08",
-              title: "Published to GitHub",
-              kicker: "Where the process ends",
-              body: "The prototype is published to GitHub.",
-            },
-          ],
-          underneath: {
-            label: "Running underneath",
-            kicker: "Updated once a quarter",
-            chips: [
-              "bighat-design-system skill",
-              "handoff-readiness skill",
-            ],
-            body: "Two skills: one lives with the design system and states the rules a type-checking, lint-passing component can still break; the other lives in its own repository and runs them as ten gates over a branch, one verdict each, with the evidence. Both are built on Anthropic\u2019s skill-creator and updated once a quarter, so the stages above are governed by something written down, not by whoever is at the keyboard.",
-          },
-        },
-      },
+        kind: "fold",
+        title: "The seven rules behind the stops",
+        hint: "Stage by stage",
+        blocks: [
       {
         kind: "steps",
         items: [
@@ -306,55 +243,11 @@ export const aboutChapters: Chapter[] = [
           },
         ],
       },
-      {
-        kind: "stack",
-        caption:
-          "The stack, stage by stage. The four marked stages are not in the documented workflow; I added them.",
-        rows: [
-          {
-            key: "Source of truth",
-            value: "Figma: variables, styles, Auto Layout, Code Connect",
-          },
-          {
-            key: "Token model",
-            value: "Three tiers: base, composite, semantic",
-          },
-          { key: "Read path", value: "Figma MCP server, Dev Mode, read-only" },
-          {
-            key: "Implementation",
-            value:
-              "Claude Code, under authored skills and a project constitution",
-          },
-          {
-            key: "Contract",
-            value:
-              "Storybook: every variant and state as a story, accessibility checks on the set",
-            mine: true,
-          },
-          {
-            key: "Visual regression",
-            value: "Chromatic, diffed on every pull request",
-            mine: true,
-          },
-          {
-            key: "Review gate",
-            value: "My merge: Angular, React, web components",
-            mine: true,
-          },
-          {
-            key: "Storage and versioning",
-            value: "Nexus, semver packages",
-            mine: true,
-          },
-          {
-            key: "Adoption",
-            value: "Six products, each on the version it chooses",
-          },
         ],
       },
       {
         kind: "passage",
-        html: '<p>The shape comes from <a href="https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/workflows/design-to-code.md">design-to-code with Figma MCP</a>, in Florian Bruniaux&rsquo;s Claude Code Ultimate Guide. Mine adds the specification layer, the Storybook contract, the Chromatic diff, the merge gate, and the Nexus versioning.</p>',
+        html: '<p>The shape comes from <a href="https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/workflows/design-to-code.md">design-to-code with Figma MCP</a>, in Florian Bruniaux&rsquo;s Claude Code Ultimate Guide. I added the specification, Storybook, Chromatic, the merge gate, and Nexus.</p>',
       },
     ],
   },
@@ -456,14 +349,10 @@ export const aboutChapters: Chapter[] = [
     heading: "Recognition and education",
     blocks: [
       {
-        kind: "points",
-        items: [
-          "<strong>ERP-System des Jahres</strong>, Gold in the User Experience category, 2025 and 2026, for APplus.",
-          "<strong>WUD Silesia 10.5</strong> speculative design competition, distinction for <em>Possible Reality</em>.",
-          "<strong>Bydgoszcz Design Challenge 2022</strong>, distinction.",
-          "<strong>HR Dream Team</strong>, Deloitte.",
-          "<strong>MA English Philology, BA Management of Organisations</strong>, University of Białystok. Interaction Design (UC San Diego), Creativity and AI (Parsons), Google UX Design, Graphic Design and UI/UX Design (CalArts).",
-        ],
+        kind: "shot",
+        width: "wall",
+        src: "/about/recognition.webp",
+        caption: "Gold for APplus twice, two competition distinctions, Deloitte's HR Dream Team, two degrees, and five courses.",
       },
     ],
   },
