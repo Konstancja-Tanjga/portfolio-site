@@ -12,6 +12,7 @@ import { asset } from "../system/asset";
 import { offScreen, sheet } from "../home/story";
 import { Sheet } from "../home/Sheet";
 import { QuickNav } from "../components/QuickNav";
+import { JumpBar } from "../components/JumpBar";
 import { Exploded } from "../system/Exploded";
 import { analyticsExploded } from "../home/exploded";
 
@@ -32,6 +33,13 @@ export function Home() {
   const identity = byGroup("identity");
   const websites = byGroup("website");
   const award = findCase("erp-of-the-year");
+  // The bar over the work: every tile on this page, in the order shown, so a
+  // reader can jump between projects without scrolling back to the top.
+  const onPage = [...products, ...identity, ...websites, ...practice].map((c, i) => ({
+    id: tileId(c),
+    n: String(i + 1).padStart(2, "0"),
+    heading: c.title,
+  }));
 
   return (
     <div className="hm">
@@ -103,6 +111,9 @@ export function Home() {
         </div>
       </div>
 
+      {/* The wrapper bounds the sticky bar: it shows while the work is on screen, and leaves with it. */}
+      <div className="hm-workwrap">
+      <JumpBar title="Projects" chapters={onPage} back={null} label="Projects" tuck={false} />
       <section id="stop-work" className="page hm-work" aria-labelledby="work-heading">
         <h2 id="work-heading" className="hm-h2">Selected work</h2>
         <p className="hm-note">Shipped products. Each page is the reasoning, the screens and the numbers.</p>
@@ -149,6 +160,7 @@ export function Home() {
 
         <Numbers />
       </section>
+      </div>
 
       <section id="stop-how" className="page hm-how" aria-labelledby="about-heading">
         <div className="hm-how__head">
@@ -260,6 +272,9 @@ function useCoverTransition(to: string, cover: RefObject<HTMLElement>) {
  * the same. On hover the cover drifts under the cursor and a "View" pill
  * follows it; keyboard focus shows the same pill, pinned.
  */
+/** The element id of a project's tile on Home, which the projects bar links to. */
+const tileId = (c: CaseStudy) => `p-${c.slug}`;
+
 function Tile({ study, index = 0, compact }: { study: CaseStudy; index?: number; compact?: boolean }) {
   const year = study.cover.credit.match(/\d{4}(?:[–-]\d{4})?/)?.[0];
   const { ref, shown } = useReveal<HTMLAnchorElement>();
@@ -279,6 +294,7 @@ function Tile({ study, index = 0, compact }: { study: CaseStudy; index?: number;
     <Link
       ref={ref}
       to={`/work/${study.slug}`}
+      id={tileId(study)}
       className={`hm-tile${shape}${shown ? " is-shown" : ""}`}
       style={{ transitionDelay: `${(index % 2) * 120}ms` }}
       onMouseMove={follow}

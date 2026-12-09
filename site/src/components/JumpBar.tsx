@@ -27,10 +27,18 @@ export function JumpBar({
   title,
   chapters,
   back = { to: "/", label: "Work" },
+  label = "Chapters",
+  tuck = true,
 }: {
   title: string;
-  chapters: Chapter[];
-  back?: { to: string; label: string };
+  /** Anything with an element id on the page: chapters, or the project tiles on Home. */
+  chapters: Pick<Chapter, "id" | "n" | "heading">[];
+  /** null leaves the back link out, on the page it would point to. */
+  back?: { to: string; label: string } | null;
+  /** The name of the nav landmark. */
+  label?: string;
+  /** Hide while scrolling down. Off where the bar is the way around the page. */
+  tuck?: boolean;
 }) {
   const { direction } = useScroll();
   const location = useLocation();
@@ -145,16 +153,18 @@ export function JumpBar({
   }, [active]);
 
   return (
-    <div className={direction === "down" ? "jump is-tucked" : "jump"}>
+    <div className={tuck && direction === "down" ? "jump is-tucked" : "jump"}>
       <div className="jump__inner">
         {/* Always present, sticky, first in the tab order after the masthead:
             a project page is long, and browser Back is not an interface. */}
-        <Link to={back.to} className="jump__back">
-          <span aria-hidden="true">←</span> {back.label}
-        </Link>
+        {back && (
+          <Link to={back.to} className="jump__back">
+            <span aria-hidden="true">←</span> {back.label}
+          </Link>
+        )}
         <span className="jump__title">{title}</span>
         {named.length > 0 && (
-        <nav ref={nav} className="jump__nav" aria-label="Chapters">
+        <nav ref={nav} className="jump__nav" aria-label={label}>
           {named.map((c) => (
             <a
               key={c.id}
