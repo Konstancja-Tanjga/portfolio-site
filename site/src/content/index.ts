@@ -32,12 +32,11 @@ import type { CaseStudy, Group, Process } from "./types";
  * Konstancja set on 19 November 2026: the Salesforce FSC concept, World of
  * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. SailRock,
  * merged on 16 November, follows the FSC concept. The mentor website led
- * this band from 7 December 2026; on 9 December it moved to `product`, at
- * her request, because it is client work.
+ * this band from 7 December 2026; on 9 December it moved to its own band,
+ * `website`, at her request, because it is client work.
  */
 export const cases: CaseStudy[] = [
   // product: newest first, by the end of each period on its strip.
-  mentorWebsite, // November to December 2026, client work
   // Riyad Bank has no period on record; its screens date it to 2022.
   bi, // January to October 2026
   dms, // October 2025 to August 2026
@@ -51,6 +50,8 @@ export const cases: CaseStudy[] = [
   pzu, // 2019
   // identity
   ost,
+  // website: client sites, newest first
+  mentorWebsite, // November to December 2026
   // practice
   fsc,
   sailrock,
@@ -105,7 +106,7 @@ export const listingFor = (study?: CaseStudy): { to: string; label: string; all:
  * Previous and next, for the foot of a wall. Stays inside the band when the
  * band has two or more walls, so a product case study never hands the reader
  * a competition entry. A band of one, such as `identity`, draws from the walls
- * on the same listing instead (product and identity share Work), so the
+ * on the same listing instead (product, identity, and website share Work), so the
  * reader is never moved from Work to Practice.
  */
 export function neighbours(slug: string) {
