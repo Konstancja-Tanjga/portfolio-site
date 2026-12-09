@@ -2,9 +2,9 @@ import type { CaseStudy } from "./types";
 
 /**
  * The rebuild of krzysztofkwiecien.com, the site of a career mentor for
- * senior leaders. It sits in `product`, with the shipped work, because it is a
- * commercial job for a real client, live on his domain since 8 December 2026.
- * At Konstancja's request of 9 December 2026 it moved there from `practice`.
+ * senior leaders. It sits in `website`, the band for client sites, because it
+ * is a commercial job, live on his domain since 8 December 2026. At
+ * Konstancja's request of 9 December 2026 it moved there from `practice`.
  *
  * The audit, the visual system, and the design direction are mine; Claude,
  * Anthropic's AI model, wrote the code with me in Claude Code. The cover
@@ -35,7 +35,7 @@ export const mentorWebsite: CaseStudy = {
   lead:
     "Krzysztof Kwiecień mentors senior leaders. I looked at his WordPress site as a first-time visitor would, wrote down what I noticed, and proposed changes. Then I built a visual system from his logo and designed one page that ends in his calendar. He accepted the design and corrected only the copy.",
   status: { state: "live" },
-  group: "product",
+  group: "website",
   cover: {
     kicker: "CLIENT WORK · WEBSITE REBUILD",
     headline: ["A mentor's", "website"],

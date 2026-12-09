@@ -30,6 +30,7 @@ export function Home() {
   // the heading.
   const practice = byGroup("practice").filter((c) => c.slug !== "tinder-for-chihuahua" && c.slug !== "futures-thinking");
   const identity = byGroup("identity");
+  const websites = byGroup("website");
   const award = findCase("erp-of-the-year");
 
   return (
@@ -117,6 +118,18 @@ export function Home() {
             <p className="hm-note">A mark, its brand book, and everything printed and posted with it.</p>
             <div className="hm-tiles">
               {identity.map((c, i) => (
+                <Tile key={c.slug} study={c} index={i} />
+              ))}
+            </div>
+          </>
+        )}
+
+        {websites.length > 0 && (
+          <>
+            <h2 className="hm-h2" style={{ marginTop: "var(--bh-space-8)" }}>Websites</h2>
+            <p className="hm-note">Sites for clients, from the audit to the launch on their own hosting.</p>
+            <div className="hm-tiles">
+              {websites.map((c, i) => (
                 <Tile key={c.slug} study={c} index={i} />
               ))}
             </div>

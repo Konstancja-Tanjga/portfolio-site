@@ -551,7 +551,7 @@ export type Status =
   { state: "live" } | { state: "held"; until: string; why: string };
 
 /**
- * Which band a wall sits in, and so which listing: product and identity are
+ * Which band a wall sits in, and so which listing: product, identity, and website are
  * listed on the home (Work) page, practice as compact tiles on Home and in
  * full at /practice, and recognition has no band (Home links the ERP award
  * from its opening text). Back links follow `listingFor`.
@@ -561,8 +561,10 @@ export type Status =
  * recognition  — awards and competition entries. Short, not case studies.
  * identity     — visual identities: a mark, its brand book and its applications.
  *                Listed on the home (Work) page under its own heading.
+ * website      — websites made for clients, from the audit to the launch.
+ *                Listed on the home (Work) page under its own heading, after identity.
  */
-export type Group = "product" | "practice" | "recognition" | "identity";
+export type Group = "product" | "practice" | "recognition" | "identity" | "website";
 
 /**
  * One phrase of the lead set in the project's own accent colour, when the
