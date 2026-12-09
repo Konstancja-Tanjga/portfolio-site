@@ -152,7 +152,7 @@ function ShotFrame({ src, slot, caption, frame, hotspots }: ShotData) {
         {hotspots.map((h, i) => (
           <span
             key={i}
-            className={`pin${h.x > 60 ? " pin--left" : ""}`}
+            className={`pin pin--${h.side ?? (h.x > 60 ? "left" : "right")}`}
             style={{ left: `${h.x}%`, top: `${h.y}%`, transitionDelay: `${i * 60}ms` }}
           >
             <span className="pin__dot" />

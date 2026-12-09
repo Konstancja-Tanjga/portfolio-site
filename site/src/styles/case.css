@@ -948,6 +948,10 @@
   transition-delay: inherit;
 }
 .pin--left .pin__bubble { left: auto; right: 20px; border-radius: 12px 12px 3px 12px; transform: translate(6px, -50%) scale(0.96); }
+.pin--above .pin__bubble { left: 50%; top: auto; bottom: 20px; border-radius: 12px; transform: translate(-50%, 6px) scale(0.96); }
+.pin--below .pin__bubble { left: 50%; top: 20px; border-radius: 12px; transform: translate(-50%, -6px) scale(0.96); }
+.pins.is-live .pin--above .pin__bubble,
+.pins.is-live .pin--below .pin__bubble { transform: translate(-50%, 0) scale(1); }
 .pins.is-live .pin__dot { opacity: 1; transform: scale(1); animation: pin-pulse 2s ease-out infinite; }
 .pins.is-live .pin__bubble { opacity: 1; transform: translate(0, -50%) scale(1); }
 @keyframes pin-pulse {
