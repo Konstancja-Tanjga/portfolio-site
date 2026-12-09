@@ -12,7 +12,7 @@ export const career: { years: string; org: string; role: string; what: string }[
     years: "2023 –",
     org: "Asseco Solutions DACH",
     role: "Lead Designer, UX Engineer",
-    what: "APplus ERP. Team of two senior designers. Design system as code, four products from zero, the platform's first AI assistant. ERP-System des Jahres, Gold in the User Experience category, 2025 and 2026.",
+    what: "APplus ERP. Team of two senior designers. Design system as code, four products from zero, the platform's first AI assistant. Interfaces designed on SLDS and Lightning Experience patterns. ERP-System des Jahres, Gold in the User Experience category, 2025 and 2026.",
   },
   {
     years: "2022 – 2023",
@@ -42,7 +42,7 @@ export const career: { years: string; org: string; role: string; what: string }[
     years: "2017 – 2021",
     org: "Deloitte",
     role: "Project Manager, CoE Regional Coordinator",
-    what: "Centre of Expertise coordination for Central Europe; an employee wellbeing platform awarded HR Dream Team.",
+    what: "Centre of Expertise coordination for Central Europe; CRM projects; an employee wellbeing platform awarded HR Dream Team.",
   },
   {
     years: "2018 –",

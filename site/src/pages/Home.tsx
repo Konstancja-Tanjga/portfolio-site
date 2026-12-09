@@ -76,7 +76,8 @@ export function Home() {
           <p className="hm-hero__lead">
             I am Konstancja, Lead Designer and UX Engineer for APplus ERP at Asseco
             Solutions. I lead a team of two, own a design system that six products
-            install as code, and run the research myself.
+            install as code, and run the research myself. I design for Salesforce
+            too: SLDS, Lightning Experience, and Agentforce.
           </p>
           <ul className="hm-chips">
             <li className="hm-chip">
@@ -93,6 +94,13 @@ export function Home() {
               <strong>Eight years</strong>
               <span>in data-dense, regulated software</span>
             </li>
+            <li className="hm-chip">
+              <strong>Salesforce</strong>
+              <span>
+                SLDS and Lightning Experience behind APplus;{" "}
+                <Link to="/work/fsc-wealth-management">a Financial Services Cloud concept with Agentforce</Link>
+              </span>
+            </li>
           </ul>
         </div>
       </section>
@@ -103,7 +111,7 @@ export function Home() {
         <div className="hm-marquee__track">
           {[0, 1].map((k) => (
             <span key={k} className="hm-marquee__run">
-              {["Enterprise software", "Design systems in code", "AI products", "Research every release", "Watercolour", "Birds of prey", "Botanical illustration"].map((w) => (
+              {["Enterprise software", "Design systems in code", "Salesforce Lightning", "AI products", "Research every release", "Watercolour", "Birds of prey", "Botanical illustration"].map((w) => (
                 <span key={w} className="hm-marquee__item">{w}</span>
               ))}
             </span>
