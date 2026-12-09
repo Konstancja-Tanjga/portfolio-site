@@ -197,10 +197,10 @@ export const bph: CaseStudy = {
           width: "wall",
           src: `${S}/old-modal.webp`,
           hotspots: [
-            { x: 32, y: 19, text: "No entry point of its own: the Hub sits behind an import action in the Board Designer." },
-            { x: 43, y: 26, text: "Nothing searchable, nothing filterable: one table, read row by row." },
-            { x: 54, y: 30, text: "Status as a coloured dot with no label. What does yellow mean?" },
-            { x: 62, y: 30, text: "A version dropdown on every row, with documentation tied to none of them." },
+            { x: 32, y: 19, side: "left", text: "No entry point of its own: the Hub sits behind an import action in the Board Designer." },
+            { x: 46, y: 26, side: "above", text: "Nothing searchable, nothing filterable: one table, read row by row." },
+            { x: 54.5, y: 50, side: "left", text: "Status as a coloured dot with no label. What does yellow mean?" },
+            { x: 61, y: 75, side: "right", text: "A version dropdown on every row, with documentation tied to none of them." },
           ],
           caption:
             "The starting point, “Board aus Best Practices Hub importieren”: one table in a modal, a version dropdown on every row, and status as a coloured dot with no label.",

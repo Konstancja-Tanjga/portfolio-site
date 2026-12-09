@@ -45,8 +45,12 @@ export type Shot = {
    * Notes pinned to places on the image, as a percentage of its width and
    * height. They surface as speech bubbles while the cursor is over the
    * image, and as a list under it for keyboard and touch.
+   *
+   * `side` says where the bubble opens. Without it, the bubble opens to the
+   * right, or to the left past 60 % of the width. Set it when pins sit close
+   * together, so their bubbles do not cover each other.
    */
-  hotspots?: { x: number; y: number; text: string }[];
+  hotspots?: { x: number; y: number; text: string; side?: "left" | "right" | "above" | "below" }[];
 };
 
 /* ---------- the repeating content components ---------- */
