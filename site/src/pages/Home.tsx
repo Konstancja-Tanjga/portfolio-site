@@ -68,7 +68,8 @@ export function Home() {
           <p className="hm-hero__lead">
             I am Konstancja, Lead Designer and UX Engineer for APplus ERP at Asseco
             Solutions. I lead a team of two, own a design system that six products
-            install as code, and run the research myself.
+            install as code, and run the research myself. I design for Salesforce
+            too: SLDS, Lightning Experience, and Agentforce.
           </p>
           <ul className="hm-chips">
             <li className="hm-chip">
