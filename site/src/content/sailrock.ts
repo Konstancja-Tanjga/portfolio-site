@@ -345,12 +345,6 @@ export const sailrock: CaseStudy = {
             "<strong>What is not done:</strong> a cell-by-cell comparison with the printed cards. The app says so the first time it opens and in a note under every plan.",
           ],
         },
-        {
-          kind: "shot",
-          width: "column",
-          src: `${S}/01-first-run.webp`,
-          caption: "The first screen a new user sees: the tables were transcribed from scans, so compare each plan with the paper table.",
-        },
       ],
     },
 
