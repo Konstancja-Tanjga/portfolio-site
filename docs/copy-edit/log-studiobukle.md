@@ -1,0 +1,60 @@
+# Edit log: An upholstery studio (`site/src/content/studiobukle.ts`)
+
+Written 12 December 2026 against `docs/STYLE.md` and
+`docs/case-study-kit/RULES.md`, with `mentor-website.ts` as the reference for
+a client site built with Claude. A new study, so no before and after table.
+This log records where each number and claim comes from.
+
+Written for readers whose first language is not English: one idea per
+sentence, common words, active voice, and Polish interface text translated
+in parentheses on first use. The client's feedback is quoted in English
+translation, with her consent of 11 December 2026.
+
+## Sources
+
+The old site is https://nadlesnym.pl (WordPress with the Kubio theme),
+measured on 12 December 2026 with Playwright and Chromium at 1440 by 900 and
+390 by 844, at 2x. The new site is the prototype in the private repository
+`Konstancja-Tanjga/nadlesnym` at commit `909f8df`, served locally at the
+same sizes, and deployed at https://studiobukle.vercel.app. The fabric clip
+is a screen recording of the same page, cut to 19 seconds.
+
+### The old site
+
+| Statement | Source |
+| --- | --- |
+| 13 font families declared | `[...document.fonts]`, distinct `family`: Aboreto, Actor, Cardo, Cormorant, Cormorant Garamond, Inter, Lato, Manrope, Noto Serif, Open Sans, PT Serif, Poppins, Geist |
+| Seven of them load | The same list filtered by `status === 'loaded'` |
+| 12.7 MB video | `content-length: 12726145` of `wp-content/uploads/2026/11/Untitled-design-2.mp4`, the only `video` source, on desktop and phone |
+| Grey bands at the sides of the video | The 1440 by 900 screenshot; the video is 1440 by 1440 with white bars in its vertical shots |
+| 6 H1 headings | `document.querySelectorAll('h1')`: the name, Nasze usługi, Przykłady, O mnie, Realizacje, Porozmawiajmy o Twoim projekcie |
+| 22 of 33 images with alternative text from a file name | `document.images`, `alt` matching a UUID fragment, a long number, or “Default Image” |
+| Contact repeats Services | The text of `/contact/` and `/services/` is identical; only the titles differ |
+| Title “Home - …”, description cut off | `document.title`; `meta[name=description]` ends in the middle of a sentence |
+| Only button “Zadzwoń” | The first screen at 1440 by 900 and 390 by 844 |
+| +34 in the phone field | The contact form, at both sizes |
+| Broken image in the first example | The “Przykłady” section, first card |
+| The client disliked the old name and style | The client's brief of 7 December 2026 |
+
+### The new site and the identity
+
+| Statement | Source |
+| --- | --- |
+| Four rounds, contents of each | `kierunki.html`, `kierunki-2.html`, `kierunki-3.html`, `kierunki-4.html`, and the decision notes of 7 to 8 December 2026 |
+| Feedback quotes and what changed | The decision notes after each round; palette of round 2 has seven colours (linen, paper, graphite, chalk, jute, green, brass), round 3 has five |
+| Full height chosen | Decision note of 8 December 2026 |
+| Names tried, bukle chosen, bukle.pl taken | `nazwy.html`; WHOIS of bukle.pl on 9 December 2026; decision of 10 December 2026 |
+| Brand book of 20 pages | `ksiega-znaku.html`, 20 `section.sheet` elements |
+| Price tag 60 by 100 mm, three on A4; woven label 50 by 20 mm | `etykiety.html`; `assets/brand/metka-tkana-70x20mm.svg` (the label on 70 mm tape) |
+| Contrast 14.5:1, 11.3:1, 5.5:1 | WCAG 2.1 relative luminance of #24231F, #1F3B2E, and #3F6694 against #F7F6F2 |
+| 22 swatches, pattern repeat of about 55 cm | `prototyp-bukle.html`: 22 `.sw` buttons; `chairTexture`, default repeat `.55` m |
+| Phone layout changed after the client's feedback | Decision note of 9 December 2026 |
+| The form that said “sent” | Review before PR #1 of the repository, fixed in commit `5d33c6f` |
+| Photographs of finished work are stand-ins | `realizacje.html` and the carousel use photographs from Pexels until the client sends her own |
+
+## Checklist
+
+Run against `docs/STYLE.md` section 6 and `RULES.md` section 9: no em
+dashes, arrows, “screenshot of”, “there is”, or American spellings in the
+content file; captions end with a period; `npm run check` and
+`npm run build` pass; no horizontal scroll at 1440 and 390.

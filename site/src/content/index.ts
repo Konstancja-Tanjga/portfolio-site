@@ -18,6 +18,7 @@ import { pzu } from "./pzu";
 import { riyad } from "./riyad";
 import { sailrock } from "./sailrock";
 import { sky } from "./sky";
+import { studiobukle } from "./studiobukle";
 import { volvo } from "./volvo";
 import { xecta } from "./xecta";
 import type { CaseStudy, Group, Process } from "./types";
@@ -33,7 +34,8 @@ import type { CaseStudy, Group, Process } from "./types";
  * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. SailRock,
  * merged on 16 November, follows the FSC concept. The mentor website led
  * this band from 7 December 2026; on 9 December it moved to its own band,
- * `website`, at her request, because it is client work.
+ * `website`, at her request, because it is client work. studiobukle, added on
+ * 12 December 2026, leads that band as the newest client site.
  */
 export const cases: CaseStudy[] = [
   // product: newest first, by the end of each period on its strip.
@@ -51,6 +53,7 @@ export const cases: CaseStudy[] = [
   // identity
   ost,
   // website: client sites, newest first
+  studiobukle, // December 2026
   mentorWebsite, // November to December 2026
   // practice
   fsc,
