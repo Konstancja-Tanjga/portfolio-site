@@ -16,7 +16,8 @@ The old site is https://nadlesnym.pl (WordPress with the Kubio theme),
 measured on 12 December 2026 with Playwright and Chromium at 1440 by 900 and
 390 by 844, at 2x. The new site is the prototype in the private repository
 `Konstancja-Tanjga/nadlesnym` at commit `909f8df`, served locally at the
-same sizes, and deployed at https://studiobukle.vercel.app. The fabric clip
+same sizes, and deployed at https://studiobukle.vercel.app, now served at
+https://studiobukle.pl (DNS at OVH changed 12.12.2026). The fabric clip
 is a screen recording of the same page, cut to 19 seconds.
 
 ### The old site

@@ -50,7 +50,7 @@ export const studiobukle: CaseStudy = {
     { label: "Role", value: "Naming with the client, identity and brand book, page design, and direction. Code written with Claude" },
     { label: "Client", value: "Magda, an upholsterer trained in London, with a studio near Kwidzyn, Poland" },
     { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. three.js for the fabrics in 3D" },
-    { label: "Live", value: "studiobukle.vercel.app, moving to studiobukle.pl", href: "https://studiobukle.vercel.app" },
+    { label: "Live", value: "studiobukle.pl", href: "https://studiobukle.pl" },
     { label: "Before", value: "nadlesnym.pl, a WordPress site. Its screens are in chapter 01" },
     { label: "Screens", value: "In Polish, as on the site. Photographs of finished work are stand-ins until the client's own arrive" },
     { label: "Period", value: "December 2026" },
