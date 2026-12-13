@@ -1,9 +1,12 @@
 import type { CaseStudy } from "./types";
 
 /**
- * December 2026. A practice study for Konstancja's wordless picture book,
+ * December 2026. A study for Konstancja's wordless picture book,
  * Whispers of the Enchanted Tree, and the second part she is now drawing,
  * working title "Ziarnko do ziarnka..." ("Grain by grain...").
+ *
+ * It is the first wall in the `books` band, listed at /books, after
+ * Watercolours in the masthead, at her request on 13 December 2026.
  *
  * The stack from docs/case-study-kit/RULES.md is applied with the chapters
  * a picture book has facts for. No personas, no use cases, no handoff, and
@@ -27,7 +30,7 @@ export const whispers: CaseStudy = {
   lead:
     "A picture book with no words in it, so a child can tell the story their own way. Part two is on the drawing board.",
   status: { state: "live" },
-  group: "practice",
+  group: "books",
   cover: {
     kicker: "PERSONAL PROJECT · PICTURE BOOK",
     headline: ["Whispers of the", "Enchanted Tree"],
@@ -35,7 +38,7 @@ export const whispers: CaseStudy = {
     stamp: "WATERCOLOUR · INK · STORY · STORYBOARD · LAYOUT · MAZE",
     credit: "Author and illustrator · Personal project · 2024",
     org: "Personal project",
-    art: { src: "/work/whispers-of-the-enchanted-tree/cover-photo-2400.webp" },
+    art: { src: "/work/whispers-of-the-enchanted-tree/cover-book-2400.webp" },
     shot: { src: "/work/whispers-of-the-enchanted-tree/cover-photo-1600.webp" },
   },
   meta: [

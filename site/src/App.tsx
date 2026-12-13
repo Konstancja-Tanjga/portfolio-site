@@ -7,6 +7,7 @@ import { Case } from "./pages/Case";
 import { About } from "./pages/About";
 import { Watercolours } from "./pages/Watercolours";
 import { Practice } from "./pages/Practice";
+import { Books } from "./pages/Books";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/practice" element={<Practice />} />
         <Route path="/work/:slug" element={<Case />} />
         <Route path="/watercolours" element={<Watercolours />} />
+        <Route path="/books" element={<Books />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<Case />} />
       </Routes>

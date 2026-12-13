@@ -67,6 +67,11 @@ function pages(defaultDescription: string): Page[] {
       description: "Design systems, the methods I run, and personal projects that put my design system on a real brief.",
     },
     { path: "watercolours", title: `Watercolours — ${NAME}`, description: defaultDescription },
+    {
+      path: "books",
+      title: `Books — ${NAME}`,
+      description: "Picture books I wrote and illustrated, in watercolour and ink.",
+    },
     ...published.map((c) => ({
       path: `work/${c.slug}`,
       title: `${c.title} — ${NAME}`,

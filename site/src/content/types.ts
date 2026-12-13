@@ -567,8 +567,10 @@ export type Status =
  *                Listed on the home (Work) page under its own heading.
  * website      — websites made for clients, from the audit to the launch.
  *                Listed on the home (Work) page under its own heading, after identity.
+ * books        — picture books I wrote and illustrated. Listed at /books, after
+ *                Watercolours in the masthead.
  */
-export type Group = "product" | "practice" | "recognition" | "identity" | "website";
+export type Group = "product" | "practice" | "recognition" | "identity" | "website" | "books";
 
 /**
  * One phrase of the lead set in the project's own accent colour, when the

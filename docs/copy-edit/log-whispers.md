@@ -1,10 +1,10 @@
 # Edit log: Whispers of the Enchanted Tree (`site/src/content/whispers.ts`)
 
-A new practice study, 13 December 2026, written against `docs/STYLE.md`, `docs/case-study-kit/RULES.md`, and `docs/case-study-kit/CHECKLIST.md`. Konstancja asked for a separate case study, in English, that tells the story of part one and part two and shows the book in mockups.
+A new case study, 13 December 2026, written against `docs/STYLE.md`, `docs/case-study-kit/RULES.md`, and `docs/case-study-kit/CHECKLIST.md`. Konstancja asked for a separate case study, in English, that tells the story of part one and part two and shows the book in mockups.
 
 ## Structure
 
-The RULES stack is applied with the chapters a picture book has facts for: 00 In short, 01 Part one as a book, 02 The cover, 03 Part two the story, 04 From an idea to a storyboard, 05 Layout sketches, 06 How it was made and by whom. No personas, use cases, handoff, evidence, or reflection are on record, so none is written. Chapter numbers were written for this page. The study closes the `practice` band until Konstancja places it.
+The RULES stack is applied with the chapters a picture book has facts for: 00 In short, 01 Part one as a book, 02 The cover, 03 Part two the story, 04 From an idea to a storyboard, 05 Layout sketches, 06 How it was made and by whom. No personas, use cases, handoff, evidence, or reflection are on record, so none is written. Chapter numbers were written for this page. The study first closed the `practice` band; it now opens its own, below.
 
 ## Sources
 
@@ -31,3 +31,7 @@ No number appears on the page except the edition year and the spread numbers of 
 
 - `npm run check` and `npm run build` pass.
 - Grep for em dashes, arrows, "screenshot of", "there is", "e.g.", and American spellings: clean.
+
+## Moved to its own listing
+
+On 13 December 2026 Konstancja asked for a new section, Books, after Watercolours. The study moved from `practice` to a new group, `books`, listed at `/books` (`site/src/pages/Books.tsx`), with a masthead link after Watercolours, a back link to Books, and a link preview page. A book that is alone on its listing offers no "Next project", rather than a link to itself.
