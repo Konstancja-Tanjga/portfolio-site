@@ -23,7 +23,7 @@ No number appears on the page except the edition year and the spread numbers of 
 ## Images
 
 - `spread-01` to `spread-07`: her scans, cropped to the frame, set into an open-book mockup. `spread-01` pairs a typeset title page with the first painting; `spread-07` pairs the last painting with the author's text.
-- `cover-front`, `cover-back`, `cover-wrap`: typeset from cover.psd (colour, type, layout), with `ptaszek.psd` on the front and `lornetka.psd` on the back. The charcoal is the background of the binoculars file, #404040.
+- `cover-wrap`: front, spine, and back, typeset from cover.psd (colour, type, layout), with `ptaszek.psd` on the front and `lornetka.psd` on the back. The charcoal is the background of the binoculars file, #404040.
 - `cover-photo`: the composite of her own cover.psd mockup.
 - `sketch-*` and `storyboard-sheet-01`: pages of the part two layout sketches and storyboard PDF, in Polish, as working documents. The captions say what each one shows.
 
