@@ -100,6 +100,7 @@ function Sections({ current, talkRef }: { current: Current; talkRef?: Ref<HTMLAn
       <Link to="/" {...current("/")}>Work</Link>
       <Link to="/practice" {...current("/practice")}>Practice</Link>
       <Link to="/watercolours" {...current("/watercolours")}>Watercolours</Link>
+      <Link to="/books" {...current("/books")}>Books</Link>
       <Link to="/about" {...current("/about")}>About</Link>
       <a href="https://github.com/konstancja-tanjga">GitHub</a>
       <a href="https://linkedin.com/in/konstancja-tanjga">LinkedIn</a>

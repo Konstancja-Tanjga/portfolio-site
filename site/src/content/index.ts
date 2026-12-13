@@ -20,6 +20,7 @@ import { sailrock } from "./sailrock";
 import { sky } from "./sky";
 import { studiobukle } from "./studiobukle";
 import { volvo } from "./volvo";
+import { whispers } from "./whispers";
 import { xecta } from "./xecta";
 import type { CaseStudy, Group, Process } from "./types";
 
@@ -36,6 +37,8 @@ import type { CaseStudy, Group, Process } from "./types";
  * this band from 7 December 2026; on 9 December it moved to its own band,
  * `website`, at her request, because it is client work. studiobukle, added on
  * 12 December 2026, leads that band as the newest client site.
+ * Whispers of the Enchanted Tree, added on 13 December 2026, opens its own
+ * band, `books`, at her request: a listing at /books, after Watercolours.
  */
 export const cases: CaseStudy[] = [
   // product: newest first, by the end of each period on its strip.
@@ -63,6 +66,8 @@ export const cases: CaseStudy[] = [
   fox,
   bighat,
   futures,
+  // books
+  whispers, // 2024, part two in storyboard
   // recognition
   award,
   bydgoszcz,
@@ -95,15 +100,18 @@ export const findCase = (slug?: string): CaseStudy | undefined =>
   cases.find((c) => c.slug === slug);
 
 /**
- * The listing a wall belongs to: practice walls have their own page, and
- * everything else is listed on the home page. Back links and the masthead
- * read this, so a reader leaving a practice wall returns to Practice. An
+ * The listing a wall belongs to: practice walls and books have their own
+ * pages, and everything else is listed on the home page. Back links and the
+ * masthead read this, so a reader leaving a practice wall returns to Practice
+ * and a reader leaving a book returns to Books. An
  * unknown wall (undefined) belongs to Work.
  */
 export const listingFor = (study?: CaseStudy): { to: string; label: string; all: string } =>
   study?.group === "practice"
     ? { to: "/practice", label: "Practice", all: "All practice work" }
-    : { to: "/", label: "Work", all: "All work" };
+    : study?.group === "books"
+      ? { to: "/books", label: "Books", all: "All books" }
+      : { to: "/", label: "Work", all: "All work" };
 
 /**
  * Previous and next, for the foot of a wall. Stays inside the band when the
@@ -122,6 +130,8 @@ export function neighbours(slug: string) {
       : published.filter((c) => c.group !== "recognition" && listingFor(c).to === listingFor(current).to);
   const i = pool.findIndex((c) => c.slug === slug);
   if (i === -1) return { previous: undefined, next: pool[0] };
+  // the only wall on its listing, as the first book is: no next project to offer
+  if (pool.length === 1) return { previous: undefined, next: undefined };
   return {
     previous: pool[(i - 1 + pool.length) % pool.length],
     next: pool[(i + 1) % pool.length],
