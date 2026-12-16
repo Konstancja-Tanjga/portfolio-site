@@ -21,6 +21,7 @@ import {
   Points,
   Portrait,
   ProcessBoard,
+  Routes,
   Pull,
   Shot,
   ShotSet,
@@ -112,6 +113,8 @@ function BlockView({ block }: { block: Block }) {
       return <Tabs label={block.label} items={block.items} render={(b) => <BlockView block={b} />} />;
     case "fold":
       return <Fold title={block.title} hint={block.hint} render={(b) => <BlockView block={b} />} blocks={block.blocks} />;
+    case "routes":
+      return <Routes routes={block.routes} caption={block.caption} />;
     case "sheet":
       return (
         <Lane width="wall">

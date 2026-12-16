@@ -857,3 +857,121 @@
 
 /* The projects bar over the work: the tiles are anchors, so a jump has to clear the bar. */
 .hm-tile { scroll-margin-top: calc(var(--bh-space-8) + var(--bh-space-2)); }
+
+/* ---- two routes into code (system/Routes.tsx) ----
+   The sheet's paper and inks: grid ground, hairline windows, a sand
+   dimension line between them. The two Build windows share the sand
+   border, because both routes end there. */
+.routes-fig { margin: var(--bh-space-4) 0 0; }
+.routes {
+  position: relative;
+  display: grid;
+  gap: var(--bh-space-5);
+  padding: var(--bh-space-5) var(--bh-space-4);
+  border: 1px solid var(--kt-line);
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--kt-ink) 4%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--kt-ink) 4%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    color-mix(in srgb, var(--kt-ground-2) 55%, var(--kt-ground));
+}
+.routes::before, .routes::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--kt-ink-3); pointer-events: none; }
+.routes::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+.routes::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+
+.routes__route { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--bh-space-2) var(--bh-space-5); align-items: start; }
+.routes__route + .routes__route { padding-top: var(--bh-space-5); border-top: 1px dashed color-mix(in srgb, var(--kt-ink) 14%, transparent); }
+.routes__head { display: grid; gap: var(--bh-space-2); grid-row: span 3; }
+.routes__n { font: 500 11px/1 var(--bh-font-id); letter-spacing: 0.12em; color: var(--kt-sand); }
+.routes__name { margin: 0; font-family: var(--kt-font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--kt-ink); }
+.routes__when { margin: 0; font-size: var(--bh-size-small); line-height: 1.55; color: var(--kt-ink-2); }
+
+.routes__stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bh-space-5); }
+.routes__stop {
+  position: relative;
+  display: grid;
+  gap: var(--bh-space-2);
+  align-content: start;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--r) * 360ms + var(--i) * 160ms);
+}
+.routes.is-shown .routes__stop { opacity: 1; transform: none; }
+.routes__win {
+  position: relative;
+  display: grid;
+  gap: var(--bh-space-3);
+  padding: 10px 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--kt-ink) 22%, transparent);
+  background: var(--kt-ground);
+}
+.routes__stop:last-child .routes__win { border-color: color-mix(in srgb, var(--kt-sand) 60%, transparent); }
+/* the dimension line to the next window, with its arrowhead */
+.routes__stop:not(:last-child) .routes__win::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  width: calc(var(--bh-space-5) - 12px);
+  height: 1px;
+  background: var(--kt-sand);
+  opacity: 0.75;
+}
+.routes__stop:not(:last-child) .routes__win::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(100% + var(--bh-space-5) - 12px);
+  border: 4px solid transparent;
+  border-left: 6px solid var(--kt-sand);
+  border-right: 0;
+}
+.routes__tool { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--kt-line); font: 500 10px/1.4 var(--bh-font-id); letter-spacing: 0.08em; text-transform: uppercase; color: var(--kt-ink-3); }
+.routes__tool .mark { flex: none; color: var(--kt-ink); }
+.routes__title { font-family: var(--kt-font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.15; color: var(--kt-ink); }
+.routes__body { margin: 0; font-size: var(--bh-size-small); line-height: 1.55; color: var(--kt-ink-2); }
+
+/* the return line: from the Build window back to the first one */
+.routes__back { grid-column: 2; position: relative; margin: 0; padding-top: 16px; text-align: center; line-height: 0; }
+.routes__back-line {
+  position: absolute;
+  top: 0;
+  left: calc((100% - 2 * var(--bh-space-5)) / 6);
+  right: calc((100% - 2 * var(--bh-space-5)) / 6);
+  height: 16px;
+  border: 1px dashed color-mix(in srgb, var(--kt-sand) 75%, transparent);
+  border-top: 0;
+}
+.routes__back-line::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -2px;
+  border: 4px solid transparent;
+  border-bottom: 6px solid var(--kt-sand);
+  border-top: 0;
+}
+.routes__back-label { position: relative; top: -1px; line-height: 1.4; padding: 0 8px; background: color-mix(in srgb, var(--kt-ground-2) 55%, var(--kt-ground)); font: 500 10px/1.4 var(--bh-font-id); letter-spacing: 0.06em; color: var(--kt-sand); }
+.routes__seen { grid-column: 2; margin: 0; font-size: var(--bh-size-small); color: var(--kt-ink-2); }
+.routes__seen-label { font: 500 10px/1.4 var(--bh-font-id); letter-spacing: 0.12em; text-transform: uppercase; color: var(--kt-ink-3); margin-right: 6px; }
+.routes__caption { margin: var(--bh-space-3) 0 0; max-width: 62ch; font-size: var(--bh-size-small); line-height: 1.55; color: var(--kt-ink-3); }
+
+@media (max-width: 860px) {
+  .routes__route { grid-template-columns: minmax(0, 1fr); }
+  .routes__head { grid-row: auto; }
+  .routes__back, .routes__seen { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .routes__stops { grid-template-columns: minmax(0, 1fr); gap: var(--bh-space-4); }
+  .routes__stop:not(:last-child) .routes__win::after,
+  .routes__stop:not(:last-child) .routes__win::before { content: none; }
+  .routes__stop:not(:last-child)::after { content: "↓"; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--bh-space-4)); height: var(--bh-space-4); display: grid; place-items: center; font: 500 12px/1 var(--bh-font-id); color: var(--kt-sand); }
+  .routes__body { padding-bottom: var(--bh-space-1); }
+  .routes__back { padding-top: 0; text-align: left; line-height: 1.4; }
+  .routes__back-line { display: none; }
+  .routes__back-label { top: 0; padding: 0; background: none; }
+  .routes__back-label::before { content: "↺ "; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routes__stop { opacity: 1; transform: none; transition: none; }
+}
