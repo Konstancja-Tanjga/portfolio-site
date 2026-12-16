@@ -52,6 +52,39 @@ export const aboutChapters: Chapter[] = [
     blocks: [
       { kind: "sheet", sheet },
       {
+        kind: "routes",
+        routes: [
+          {
+            n: "01",
+            name: "Claude first",
+            when: "When the problem is still open and I need several directions to compare.",
+            stops: [
+              { mark: "claude", tool: "Claude Design", title: "Prompt v1", body: "Several options, iterated with the PM and the requirements engineer." },
+              { mark: "figma", tool: "Figma", title: "Polish", body: "The chosen option redrawn on library components and variables." },
+              { mark: "claude", tool: "Claude Code", title: "Build", body: "From the polished frame, not from the first prompt." },
+            ],
+            seen: [{ label: "APplus Analytics", to: "/work/applus-analytics" }],
+          },
+          {
+            n: "02",
+            name: "Figma first",
+            when: "When the design system already has the parts.",
+            stops: [
+              { mark: "figma", tool: "Figma", title: "Design first", body: "On library variables; every component bound to its code by Code Connect." },
+              { mark: "mcp", tool: "Figma MCP server", title: "Connect", body: "Claude Code reads the frame: spacing, variants, and variables." },
+              { mark: "claude", tool: "Claude Code", title: "Build", body: "Against the specification I write, and checked in Storybook." },
+            ],
+            back: "Written back over MCP: a change accepted in code returns to the frame.",
+            seen: [
+              { label: "FOX design system", to: "/work/fox-design-system" },
+              { label: "Big Hat design system", to: "/work/bighat-design-system" },
+            ],
+          },
+        ],
+        caption:
+          "Two routes into code. Either tool can go first, but both routes end the same way: Claude Code builds from a Figma frame, never from a screenshot.",
+      },
+      {
         kind: "fold",
         title: "The seven rules behind the stops",
         hint: "Stage by stage",

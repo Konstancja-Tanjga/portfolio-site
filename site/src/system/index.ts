@@ -22,6 +22,7 @@ export { Portrait } from "./Portrait";
 export { Personas } from "./Personas";
 export { Palette } from "./Palette";
 export { ProcessBoard } from "./Process";
+export { Routes } from "./Routes";
 export { Steps } from "./Steps";
 export { UseCase } from "./UseCase";
 export { Evolution } from "./Evolution";

@@ -430,7 +430,23 @@ export type Block =
    * conveyor line drawn by the scroll (home/Sheet.tsx). A station shows
    * either one of the sheet's drawings or a screenshot of the project.
    */
-  | { kind: "sheet"; sheet: SheetData };
+  | { kind: "sheet"; sheet: SheetData }
+  /**
+   * Two or more routes into code, each a row of tool windows that ends
+   * in the build (system/Routes.tsx). `mark` names a mark in
+   * home/marks.tsx, or "mcp" for the plug.
+   */
+  | { kind: "routes"; routes: Route[]; caption?: string };
+
+/** One route into code: the tools in the order they are used, and where the route was used. */
+export type Route = {
+  n: string;
+  name: string;
+  when: string;
+  stops: { mark: string; tool: string; title: string; body: string }[];
+  back?: string;
+  seen: { label: string; to: string }[];
+};
 
 /** One of the drawings home/Sheet.tsx can put in a tool window. */
 export type SheetDrawing = "options" | "figma" | "code" | "storybook" | "chromatic" | "merge" | "nexus" | "shipped";
