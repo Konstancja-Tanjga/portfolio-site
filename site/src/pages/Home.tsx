@@ -26,16 +26,14 @@ import { analyticsExploded } from "../home/exploded";
  */
 export function Home() {
   const products = byGroup("product");
-  // Home shows four practice tiles, one full row: Tinder for Chihuahua and
-  // Futures Thinking stay on the Practice page, reached from the link under
-  // the heading.
-  const practice = byGroup("practice").filter((c) => c.slug !== "tinder-for-chihuahua" && c.slug !== "futures-thinking");
+  // Practice is not on Home (Konstancja, 16 December 2026): it lives on
+  // /practice only, reached from the navigation.
   const identity = byGroup("identity");
   const websites = byGroup("website");
   const award = findCase("erp-of-the-year");
   // The bar over the work: every tile on this page, in the order shown, so a
   // reader can jump between projects without scrolling back to the top.
-  const onPage = [...products, ...identity, ...websites, ...practice].map((c, i) => ({
+  const onPage = [...products, ...identity, ...websites].map((c, i) => ({
     id: tileId(c),
     n: String(i + 1).padStart(2, "0"),
     heading: c.title,
@@ -154,17 +152,6 @@ export function Home() {
             </div>
           </>
         )}
-
-        <h2 className="hm-h2" style={{ marginTop: "var(--bh-space-8)" }}>Practice</h2>
-        <p className="hm-note">
-          The design systems, and the projects I build to put them on a real brief.{" "}
-          <Link className="hm-link" to="/practice">All practice work</Link>
-        </p>
-        <div className="hm-tiles hm-tiles--practice">
-          {practice.map((c, i) => (
-            <Tile key={c.slug} study={c} index={i} compact />
-          ))}
-        </div>
 
         <Numbers />
       </section>

@@ -253,28 +253,8 @@ export const aboutChapters: Chapter[] = [
   },
 
   {
-    id: "systems",
-    n: "02",
-    heading: "Two different design systems",
-    blocks: [
-      {
-        kind: "passage",
-        html: "<p>I work on <strong>two design systems that share no code</strong>.</p>",
-      },
-      {
-        kind: "points",
-        items: [
-          "<strong>FOX is Asseco's.</strong> I lead it there: the tokens, the component API, the review gate. The products I designed for that platform are built on it, and its artefacts stay inside the company.",
-          "<strong>Big Hat is mine.</strong> I built it from nothing for my own projects and published it under MIT, so the tokens, the contrast gate, the migration, and the source can all be read in full.",
-          "<strong>This site is built on Big Hat.</strong> The footer prints the installed version.",
-        ],
-      },
-    ],
-  },
-
-  {
     id: "research",
-    n: "03",
+    n: "02",
     heading: "Research",
     maxim:
       "The team has no dedicated researcher, so I field the research myself.",
@@ -297,7 +277,7 @@ export const aboutChapters: Chapter[] = [
 
   {
     id: "practice",
-    n: "04",
+    n: "03",
     heading: "Practice",
     blocks: [
       {
@@ -350,7 +330,7 @@ export const aboutChapters: Chapter[] = [
 
   {
     id: "recognition",
-    n: "05",
+    n: "04",
     heading: "Recognition and education",
     blocks: [
       {
