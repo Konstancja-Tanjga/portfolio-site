@@ -276,61 +276,8 @@ export const aboutChapters: Chapter[] = [
   },
 
   {
-    id: "practice",
-    n: "03",
-    heading: "Practice",
-    blocks: [
-      {
-        kind: "spec",
-        rows: [
-          {
-            key: "Research and discovery",
-            value:
-              "Interviews, contextual observation, usability testing, and survey and analytics synthesis",
-          },
-          {
-            key: "Structure and mapping",
-            value:
-              "Information architecture, navigation models, and taxonomy for large multi-module systems; journeys, personas",
-          },
-          {
-            key: "Craft",
-            value:
-              "Figma: design systems, variants, variables and tokens, advanced prototyping, developer handoff; interaction and motion, data visualisation, UX writing, HTML and CSS",
-          },
-          {
-            key: "Salesforce",
-            value:
-              "SLDS and SLDS 2 · Lightning Experience · Agentforce · Financial Services Cloud · Trailhead",
-          },
-          {
-            key: "Design system stack",
-            value:
-              "Storybook · Chromatic · Nexus · Git, pull requests, VS Code",
-          },
-          {
-            key: "AI tooling",
-            value:
-              "Claude, Claude Code · Codex · Cursor · Figma Make · v0 · Vercel · Builder.io",
-          },
-          {
-            key: "Accessibility",
-            value:
-              "Contrast tokens, component-level focus behaviour, WCAG AA as a standing review criterion",
-          },
-          {
-            key: "Domains",
-            value:
-              "Enterprise ERP · CRM and Salesforce · banking and payments · insurance and healthcare · legal and regulatory · industrial energy",
-          },
-        ],
-      },
-    ],
-  },
-
-  {
     id: "recognition",
-    n: "04",
+    n: "03",
     heading: "Recognition and education",
     blocks: [
       {
