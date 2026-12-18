@@ -17,12 +17,14 @@ import type { CaseStudy } from "./types";
  *
  * "Before" is https://nadlesnym.pl (WordPress and Kubio), measured and
  * captured on 12 December 2026 with Playwright at 1440 by 900 and 390 by
- * 844, at 2x. "After" is the site at commit 6d53d40 of the private
- * repository (18 December 2026, with the client's corrections of 17 December
- * applied), served locally, at the same sizes. The fabric clip, the sofa and
- * blind stills, contact, process, and the try-on tool are from the earlier
- * commit 909f8df, because those parts did not change. The photographs of
- * finished work are the client's own. Every number has its source in
+ * 844, at 2x. "After" is the site at commit 6d53d40 of
+ * Konstancja-Tanjga/studiobukle (18 December 2026, with the client's
+ * corrections of 17 December applied), served locally, at the same sizes.
+ * Contact, process, and the try-on tool are from commit 909f8df of the
+ * earlier private repository, Konstancja-Tanjga/studiobukle-prywatne,
+ * because those parts did not change. The fabric clip is from 909f8df too:
+ * it shows the earlier set of 22 swatches, and its caption names none of
+ * them. The photographs of finished work are the client's own. Every number has its source in
  * docs/copy-edit/log-studiobukle.md.
  * Nothing about use was measured, so the Outcome row says what was
  * delivered, and that use is not measured.
@@ -86,7 +88,7 @@ export const studiobukle: CaseStudy = {
             {
               key: "Decision 1",
               value: "The page is one scroll. The right half always shows the work that the visitor is reading about.",
-              shot: { src: `${C}/new-desk-areas.jpg`, alt: "Restoration on the left, a restored armchair on the right", to: "#full-height" },
+              shot: { src: `${C}/new-desk-areas.jpg`, alt: "Restoration on the left, a green upholstered bench from her finished work on the right", to: "#full-height" },
             },
             {
               key: "Decision 2",
@@ -305,7 +307,7 @@ export const studiobukle: CaseStudy = {
           src: `${C}/new-desk-areas.jpg`,
           caption: "After, on a desktop: the visitor reads about restoration, and the right half shows the studio's finished work.",
           hotspots: [
-            { x: 20, y: 57, text: "Three areas of work, one at a time: restoration, furniture to order, and window dressing. Each leads to a page of its own." },
+            { x: 20, y: 57, text: "Three areas of work, one at a time: restoration, furniture to order, and window and interior dressing. Each leads to a page of its own." },
             { x: 72, y: 45, text: "When the next area scrolls in, its picture rolls down like a Roman blind, with a brass line on the edge.", side: "left" },
           ],
         },
@@ -315,8 +317,8 @@ export const studiobukle: CaseStudy = {
           src: `${C}/new-desk-cases.jpg`,
           caption: "Finished work in the client's own photographs: five projects on the home page, one at a time.",
           hotspots: [
-            { x: 70, y: 50, text: "Her own photograph. The counter shows one of five.", side: "left" },
-            { x: 20, y: 70, text: "Each project names the scope and the fabric." },
+            { x: 52, y: 6, text: "Her own photograph. The counter shows one of five." },
+            { x: 20, y: 42, text: "Each project names the scope and the fabric." },
           ],
         },
         {
@@ -429,11 +431,11 @@ export const studiobukle: CaseStudy = {
         {
           kind: "points",
           items: [
-            "<b>Her own work.</b> 58 of her photographs became 36 projects, and the stand-ins went. The home page shows five of them.",
+            "<b>Her own work.</b> 58 of her photographs became 36 projects, and the stand-ins are gone. The home page shows five of them.",
             "<b>A page for each area.</b> Restoration, furniture to order, and window and interior dressing each got a page, with her categories and her photographs. Where she had no photographs yet, simple drawings show the shapes, and nothing pretends to be finished work.",
             "<b>Her words.</b> Her own text in About me, her portrait, and two reviews from her clients in place of the empty quotes. The scan of her diploma stays off the page.",
             "<b>Her fabrics.</b> Velour in place of velvet, and new kinds for wool and for abstract patterns. The swatches went from 22 to 76, and the new ones come from the collections of the producers she works with.",
-            "<b>No notes to fill in.</b> Every “to be completed” and “coming soon” went. An empty field is now hidden.",
+            "<b>No notes to fill in.</b> I removed every “to be completed” and “coming soon” note. An empty field is now hidden.",
             "<b>Two small fixes.</b> The loop under the logo now lies on the progress line, and the Roman blind in 3D lost a bracket that it does not have.",
           ],
         },
@@ -443,7 +445,7 @@ export const studiobukle: CaseStudy = {
           items: [
             { src: `${C}/new-desk-renovation.jpg`, caption: "Restoration: modern and mid-century furniture, in her photographs." },
             { src: `${C}/new-desk-to-order.jpg`, caption: "Furniture to order, one category after another." },
-            { src: `${C}/new-desk-decor.jpg`, caption: "Window dressing: five curtain headings, each drawn." },
+            { src: `${C}/new-desk-decor.jpg`, caption: "Window and interior dressing: five curtain headings, each drawn." },
           ],
           caption: "The three area pages added after her corrections, on a desktop.",
         },

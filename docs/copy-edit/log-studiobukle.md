@@ -18,7 +18,9 @@ measured on 12 December 2026 with Playwright and Chromium at 1440 by 900 and
 `Konstancja-Tanjga/nadlesnym` at commit `909f8df`, served locally at the
 same sizes, and deployed at https://studiobukle.vercel.app, now served at
 https://studiobukle.pl (DNS at OVH changed 12.12.2026). The fabric clip
-is a screen recording of the same page, cut to 19 seconds.
+is a screen recording of the same page, cut to 19 seconds. From 19 December
+2026 most "after" screens come from a later commit; see the update at the
+end.
 
 ### The old site
 
@@ -48,10 +50,10 @@ is a screen recording of the same page, cut to 19 seconds.
 | Brand book of 20 pages | `ksiega-znaku.html`, 20 `section.sheet` elements |
 | Price tag 60 by 100 mm, three on A4; woven label 50 by 20 mm | `etykiety.html`; `assets/brand/metka-tkana-70x20mm.svg` (the label on 70 mm tape) |
 | Contrast 14.5:1, 11.3:1, 5.5:1 | WCAG 2.1 relative luminance of #24231F, #1F3B2E, and #3F6694 against #F7F6F2 |
-| 22 swatches, pattern repeat of about 55 cm | `prototyp-bukle.html`: 22 `.sw` buttons; `chairTexture`, default repeat `.55` m |
+| 22 swatches (until 17 December; 76 since, see the update), pattern repeat of about 55 cm | `prototyp-bukle.html`: 22 `.sw` buttons; `chairTexture`, default repeat `.55` m |
 | Phone layout changed after the client's feedback | Decision note of 9 December 2026 |
 | The form that said “sent” | Review before PR #1 of the repository, fixed in commit `5d33c6f` |
-| Photographs of finished work are stand-ins | `realizacje.html` and the carousel use photographs from Pexels until the client sends her own |
+| Photographs of finished work are stand-ins (until 17 December; see the update) | `realizacje.html` and the carousel used photographs from Pexels until the client sent her own |
 
 ## Checklist
 
@@ -62,16 +64,23 @@ content file; captions end with a period; `npm run check` and
 
 ## Update, 19 December 2026: the client's corrections
 
-The client sent her photographs, texts, and corrections on 17 December 2026;
-they are PRs #1 to #11 of the private repository `Konstancja-Tanjga/studiobukle`,
-merged on 17 and 18 December. The "after" screens are retaken at commit
-`6d53d40`, served locally, with Playwright and Chromium (SwiftShader for
-WebGL) at 1440 by 900 and 390 by 844, at 2x: the cover, the areas, finished
-work on the home page, all finished work, the fabrics with a pattern chosen,
-the phone screens, the three new area pages on a desktop, and the reviews. The fabric clip,
-the sofa and blind stills, contact, process, and the try-on tool keep their
-captures from `909f8df`, because those parts did not change. The stamp says
-five pages: the home page, all finished work, and the three area pages.
+The client sent her photographs, texts, and corrections on 17 December
+2026. They are PRs #1 to #11 of `Konstancja-Tanjga/studiobukle`, merged on
+17 and 18 December. The "after" screens are retaken at commit `6d53d40`,
+served locally, with Playwright and Chromium (SwiftShader for WebGL) at
+1440 by 900 and 390 by 844, at 2x: the cover, the areas, finished work on
+the home page, all finished work, the fabrics on the armchair, the sofa,
+and the Roman blind, the phone screens except contact and the try-on tool,
+the three new area pages on a desktop, and the reviews.
+
+Kept from `909f8df` of `Konstancja-Tanjga/studiobukle-prywatne`: contact,
+process, and the try-on tool, which did not change, and the fabric clip,
+which shows the earlier set of 22 swatches. Its caption names no count and
+no swatch.
+
+The stamp says five pages: the home page, all finished work, and the three
+area pages. The sitemap also lists the try-on tool, which chapter 06 shows,
+and the privacy policy; they are not counted as content pages.
 
 | Statement | Source |
 | --- | --- |
@@ -85,5 +94,5 @@ five pages: the home page, all finished work, and the three area pages.
 | Velour, wool, abstract; 22 to 76 swatches from producers | PR #3; `prototyp-bukle.html`: 76 `[data-rodzaj]` swatches, "76 tkanin" |
 | No "to be completed" or "coming soon"; empty fields hidden | PR #8 |
 | Loop on the progress line; blind without a bracket | PR #2 |
-| Before and after off until pairs exist | PR #4: the sliders are disabled until there are pairs |
+| Before and after off until pairs exist | PR #4: the sliders are off, and the “Tylko przed i po” switch hides, until there are pairs |
 | Each project names the scope and the fabric | PR #8: the project dialog shows Scope, Fabric, and Interior; Project and Year went |
