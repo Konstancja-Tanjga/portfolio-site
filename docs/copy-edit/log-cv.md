@@ -27,3 +27,9 @@ Kept as the employer or the organiser writes them: "Senior UX/UI Designer"
 | Before | After | Rule |
 | --- | --- | --- |
 | "Riyad Bank, Saudi Arabia (via Intellias): a mobile financial-education product…" | "Riyad Bank, Saudi Arabia: a mobile financial-education product…" | fact: Riyad Bank was the client (Konstancja, 18 Oct); same change in the case study and the LinkedIn draft |
+
+## 16 December 2026: two routes into code
+
+| Before | After | Rule |
+| --- | --- | --- |
+| "Claude and Claude Code, Codex, Cursor, Figma Make, MCP with Figma; two published agent skills that encode the design system's rules" | "Claude Design and Claude Code, Claude first or Figma first; Codex, Cursor, Figma Make, the Figma MCP server; two published agent skills with the design system's rules" | the two routes shown on About (PR 128); tool named as Figma names it; the PDF stays at two pages |
