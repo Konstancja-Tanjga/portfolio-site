@@ -286,28 +286,8 @@ export const aboutChapters: Chapter[] = [
   },
 
   {
-    id: "systems",
-    n: "02",
-    heading: "Two different design systems",
-    blocks: [
-      {
-        kind: "passage",
-        html: "<p>I work on <strong>two design systems that share no code</strong>.</p>",
-      },
-      {
-        kind: "points",
-        items: [
-          "<strong>FOX is Asseco's.</strong> I lead it there: the tokens, the component API, the review gate. The products I designed for that platform are built on it, and its artefacts stay inside the company.",
-          "<strong>Big Hat is mine.</strong> I built it from nothing for my own projects and published it under MIT, so the tokens, the contrast gate, the migration, and the source can all be read in full.",
-          "<strong>This site is built on Big Hat.</strong> The footer prints the installed version.",
-        ],
-      },
-    ],
-  },
-
-  {
     id: "research",
-    n: "03",
+    n: "02",
     heading: "Research",
     maxim:
       "The team has no dedicated researcher, so I field the research myself.",
@@ -329,61 +309,8 @@ export const aboutChapters: Chapter[] = [
   },
 
   {
-    id: "practice",
-    n: "04",
-    heading: "Practice",
-    blocks: [
-      {
-        kind: "spec",
-        rows: [
-          {
-            key: "Research and discovery",
-            value:
-              "Interviews, contextual observation, usability testing, and survey and analytics synthesis",
-          },
-          {
-            key: "Structure and mapping",
-            value:
-              "Information architecture, navigation models, and taxonomy for large multi-module systems; journeys, personas",
-          },
-          {
-            key: "Craft",
-            value:
-              "Figma: design systems, variants, variables and tokens, advanced prototyping, developer handoff; interaction and motion, data visualisation, UX writing, HTML and CSS",
-          },
-          {
-            key: "Salesforce",
-            value:
-              "SLDS and SLDS 2 · Lightning Experience · Agentforce · Financial Services Cloud · Trailhead",
-          },
-          {
-            key: "Design system stack",
-            value:
-              "Storybook · Chromatic · Nexus · Git, pull requests, VS Code",
-          },
-          {
-            key: "AI tooling",
-            value:
-              "Claude, Claude Code · Codex · Cursor · Figma Make · v0 · Vercel · Builder.io",
-          },
-          {
-            key: "Accessibility",
-            value:
-              "Contrast tokens, component-level focus behaviour, WCAG AA as a standing review criterion",
-          },
-          {
-            key: "Domains",
-            value:
-              "Enterprise ERP · CRM and Salesforce · banking and payments · insurance and healthcare · legal and regulatory · industrial energy",
-          },
-        ],
-      },
-    ],
-  },
-
-  {
     id: "recognition",
-    n: "05",
+    n: "03",
     heading: "Recognition and education",
     blocks: [
       {

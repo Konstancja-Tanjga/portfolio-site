@@ -31,9 +31,9 @@ import type { CaseStudy, Group, Process } from "./types";
  * Documents and the Best Practice Hub, then Volvo, MojePZU and Flow mode,
  * with the two short pages, Xecta and Riyad Bank, at the end. `identity`
  * holds Ogólnopolska Strefa Talentu. `practice` follows the order
- * Konstancja set on 19 November 2026: the Salesforce FSC concept, World of
- * Raptors, Tinder for Chihuahua, FOX, Big Hat, Futures Thinking. SailRock,
- * merged on 16 November, follows the FSC concept. The mentor website led
+ * Konstancja set on 13 December 2026: World of Raptors first, at full width,
+ * then in pairs: Client 360 beside SailRock, Big Hat beside FOX, and Tinder
+ * for Chihuahua beside Futures Thinking. The mentor website led
  * this band from 7 December 2026; on 9 December it moved to its own band,
  * `website`, at her request, because it is client work. studiobukle, added on
  * 12 December 2026, leads that band as the newest client site.
@@ -58,13 +58,13 @@ export const cases: CaseStudy[] = [
   // website: client sites, newest first
   studiobukle, // December 2026
   mentorWebsite, // November to December 2026
-  // practice
+  // practice, in pairs on the two-column grid under World of Raptors
+  sky,
   fsc,
   sailrock,
-  sky,
-  chihuahua,
-  fox,
   bighat,
+  fox,
+  chihuahua,
   futures,
   // books
   whispers, // 2024, part two in storyboard
