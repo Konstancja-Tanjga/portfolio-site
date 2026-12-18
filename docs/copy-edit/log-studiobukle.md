@@ -59,3 +59,31 @@ Run against `docs/STYLE.md` section 6 and `RULES.md` section 9: no em
 dashes, arrows, “screenshot of”, “there is”, or American spellings in the
 content file; captions end with a period; `npm run check` and
 `npm run build` pass; no horizontal scroll at 1440 and 390.
+
+## Update, 19 December 2026: the client's corrections
+
+The client sent her photographs, texts, and corrections on 17 December 2026;
+they are PRs #1 to #11 of the private repository `Konstancja-Tanjga/studiobukle`,
+merged on 17 and 18 December. The "after" screens are retaken at commit
+`6d53d40`, served locally, with Playwright and Chromium (SwiftShader for
+WebGL) at 1440 by 900 and 390 by 844, at 2x: the cover, the areas, finished
+work on the home page, all finished work, the fabrics with a pattern chosen,
+the phone screens, the three new area pages on a desktop, and the reviews. The fabric clip,
+the sofa and blind stills, contact, process, and the try-on tool keep their
+captures from `909f8df`, because those parts did not change. The stamp says
+five pages: the home page, all finished work, and the three area pages.
+
+| Statement | Source |
+| --- | --- |
+| 58 photographs, 36 projects | PR #4 description; `realizacje.html` shows "36 realizacji" |
+| Five projects on the home page | PR #4; the home carousel counter "1 z 5" |
+| A page for each area | PRs #5, #6, #7: `renowacja.html`, `meble-na-zamowienie.html`, `dekoracje.html` |
+| Drawings where she had no photographs | PR #5 (materials), PR #6 (headboard shapes) |
+| Five curtain headings | PR #7; `dekoracje.html`, "Wykończenia zasłon" |
+| Her text, portrait, two reviews | PR #1 |
+| No diploma scan | PR #9 |
+| Velour, wool, abstract; 22 to 76 swatches from producers | PR #3; `prototyp-bukle.html`: 76 `[data-rodzaj]` swatches, "76 tkanin" |
+| No "to be completed" or "coming soon"; empty fields hidden | PR #8 |
+| Loop on the progress line; blind without a bracket | PR #2 |
+| Before and after off until pairs exist | PR #4: the sliders are disabled until there are pairs |
+| Each project names the scope and the fabric | PR #8: the project dialog shows Scope, Fabric, and Interior; Project and Year went |
