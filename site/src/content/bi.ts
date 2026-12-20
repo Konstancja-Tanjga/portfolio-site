@@ -79,7 +79,7 @@ export const bi: CaseStudy = {
             {
               key: "Why it is worth solving",
               value:
-                "A controller needs the reason for a drop in margin before the close. Each drill-down in Excel is built by hand and cannot be repeated.",
+                "Asseco paid dev3, an outside vendor, for this module. Built in-house, it costs less and keeps users in one ecosystem, on one design system.",
             },
             {
               key: "The user",
