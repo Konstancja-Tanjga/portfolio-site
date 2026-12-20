@@ -1,10 +1,11 @@
 import type { CaseStudy } from "./types";
 
 /**
- * Chapter numbers follow the Figma wall (page "BI" in the portfolio file;
- * frames 01, 01a, 02–11), so the file and the canvas stay walkable side by
- * side. 00, 06a, 06b, 12 and 13 have no frame there: they were written for
- * this page.
+ * The order is for a hiring manager (Konstancja, 20 December 2026): the
+ * problem, the user and how they work today first, then the decisions, the
+ * screens, and how I work. Research, the audit, the design system, and the
+ * handoff come after. The numbers no longer follow the Figma wall (page "BI"
+ * in the portfolio file); its frames are still named by the old numbers.
  *
  * The words are text, not pictures of text. The wall used to be twelve PNG
  * exports with every paragraph typeset inside them, which a reader could not
@@ -25,7 +26,7 @@ export const bi: CaseStudy = {
   title: "APplus Analytics",
   what: "Business intelligence for an ERP platform, designed from zero",
   lead:
-    "A standalone BI platform inside APplus ERP: a data warehouse and the analytics application on top of it. It replaced the external BI tool APplus customers had used for their reporting until then.",
+    "A standalone BI platform inside APplus ERP: a data warehouse and the analytics application on top of it. It replaced the BI tool from dev3, an outside vendor, that APplus customers had used for their reporting until then.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -68,35 +69,47 @@ export const bi: CaseStudy = {
             {
               key: "What",
               value:
-                "Dashboards, queries, data models, and an AI analyst on one data foundation, for key users, controllers, production leads, and managing directors.",
+                "Dashboards, queries, data models, and an AI analyst, on the data APplus ERP already holds.",
             },
             {
-              key: "Problem",
+              key: "The problem",
               value:
-                "The PM's Lovable prototype proved that the product could be built. It left open how people find, trust, and share a number.",
+                "People could not question a number in the ERP. They exported it to Excel or to the dev3 tool and lost the trail to its source.",
+            },
+            {
+              key: "Why it is worth solving",
+              value:
+                "Asseco paid dev3 for its BI tool. Built in-house, it costs less and keeps users in one ecosystem, on one design system.",
+            },
+            {
+              key: "The user",
+              value:
+                "Four roles in every manufacturer on APplus: the key user who builds queries, the controller, the production lead, and the managing director.",
+            },
+            {
+              key: "How they solve it today",
+              value:
+                "With Excel exports kept up by hand, drill-downs in Excel, and a PDF sent by e-mail that nobody can question.",
+            },
+            {
+              key: "One constraint",
+              value:
+                "FOX components only, with one designer. Where FOX had no component, such as a pivot grid with grouped headers, the gap shipped.",
+            },
+            {
+              key: "Where AI helps",
+              value:
+                "The AI Data Analyst answers in words and shows its source, down to the SQL. A follow-up question is a branch: apply it or discard it.",
+            },
+            {
+              key: "The one number to move",
+              value:
+                "Excel exports per controller during the monthly close. I will measure it from the logs after release; there is no result yet.",
             },
             {
               key: "My role",
               value:
-                "The only designer: the audit, the information architecture, the nine surface rules, sign-off against every requirement, design review of every pull request, and eight validation sessions.",
-            },
-            {
-              key: "Decision 1",
-              value:
-                "The surface follows the scope of what is acted on. Nine rules give every action type exactly one surface.",
-              shot: { frame: "macbook", src: `${D}/analysis-sheet-1600.webp`, alt: "Graph view with the render side sheet open", to: "#sign-off" },
-            },
-            {
-              key: "Decision 2",
-              value:
-                "A follow-up question to the AI analyst is a branch with two exits, apply or discard, so the analysis never changes without a stated reason.",
-              shot: { frame: "macbook", src: `${D}/analyst-thread-1600.webp`, alt: "A detail thread beside the main analysis", to: "#use-cases" },
-            },
-            {
-              key: "Decision 3",
-              value:
-                "Reach, authorship, and join type are printed on the object itself. Nobody opens a dialog to learn who can see a query.",
-              shot: { frame: "macbook", src: `${D}/models-relationship-1600.webp`, alt: "A join stated on the model canvas", to: "#use-cases" },
+                "The only designer: the audit, the information architecture, nine surface rules, sign-off against every requirement, review of every pull request, and eight validation sessions.",
             },
             {
               key: "Outcome",
@@ -108,36 +121,11 @@ export const bi: CaseStudy = {
       ],
     },
     {
-      id: "what-it-is",
-      n: "01",
-      heading: "What it is",
-      blocks: [
-        {
-          kind: "passage",
-          html:
-            "<p>Analytics is the new business intelligence module inside APplus ERP. It turns the data a company already has into numbers it can act on, and it does that on the data the ERP is already producing.</p>",
-        },
-        {
-          kind: "carousel",
-          items: [
-            { src: `${D}/home-2400.webp`, frame: "macbook", title: "Home", body: "For people who consume: the biggest forecast change of the week, then recent dashboards." },
-            { src: `${D}/dashboards-2400.webp`, frame: "macbook", title: "Dashboards", body: "A library: all, continue, favourites, shared with you, popular." },
-            { src: `${D}/dashboard-open-2400.webp`, frame: "macbook", title: "A dashboard", body: "Two widgets from saved analyses, and the view toolbar with Edit." },
-            { src: `${D}/analyst-chat-2400.webp`, frame: "macbook", title: "AI Data Analyst", body: "An answer that names its cause, and where the number came from, down to Show SQL." },
-            { src: `${D}/analyst-thread-2400.webp`, frame: "macbook", title: "Detail thread", body: "One fragment questioned beside the analysis; Apply or Discard." },
-            { src: `${D}/queries-card-2400.webp`, frame: "macbook", title: "A query", body: "Access, owner, and eligible roles on the query itself; the SQL and a preview below." },
-            { src: `${D}/models-relationship-2400.webp`, frame: "macbook", title: "Data models", body: "The join states its direction and type on the canvas." },
-            { src: `${D}/settings-2400.webp`, frame: "macbook", title: "Settings", body: "Master data sources, and the admin spine: translations, data sources, AI, users, system." },
-          ],
-        },
-      ],
-    },
-    {
       id: "who-for",
-      n: "02",
+      n: "01",
       heading: "Who it is for",
       standfirst:
-        "Four people in every manufacturer that runs APplus, with different jobs against one data foundation. Composites from the old tool's usage and the validation sessions; the quotes are paraphrases.",
+        "Four people, four jobs, one set of data. Composites from the old tool's usage and the validation sessions; the quotes are paraphrases.",
       blocks: [
         {
           kind: "personas",
@@ -191,134 +179,67 @@ export const bi: CaseStudy = {
       ],
     },
     {
-      id: "discovery",
+      id: "decisions",
+      n: "02",
+      heading: "Three decisions",
+      standfirst: "Each decision, with the screen that shows it. The chapters below argue them.",
+      blocks: [
+        {
+          kind: "brief",
+          rows: [
+            {
+              key: "Decision 1",
+              value:
+                "The surface follows the scope of what is acted on. Nine rules give every action type exactly one surface.",
+              shot: { frame: "macbook", src: `${D}/analysis-sheet-1600.webp`, alt: "Graph view with the render side sheet open", to: "#sign-off" },
+            },
+            {
+              key: "Decision 2",
+              value:
+                "A follow-up question to the AI analyst is a branch with two exits, apply or discard, so the analysis never changes without a stated reason.",
+              shot: { frame: "macbook", src: `${D}/analyst-thread-1600.webp`, alt: "A detail thread beside the main analysis", to: "#use-cases" },
+            },
+            {
+              key: "Decision 3",
+              value:
+                "Reach, authorship, and join type are printed on the object itself. Nobody opens a dialog to learn who can see a query.",
+              shot: { frame: "macbook", src: `${D}/models-relationship-1600.webp`, alt: "A join stated on the model canvas", to: "#use-cases" },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "what-it-is",
       n: "03",
-      heading: "Discovery and research",
-      maxim: "A prototype proves a thing can be built. It does not prove it can be found, named, or returned to.",
+      heading: "What it is",
       blocks: [
         {
           kind: "passage",
-          html: "<p>The PM's Lovable prototype was the starting point, not a blank page.</p>",
+          html:
+            "<p>Analytics is the new business intelligence module inside APplus ERP. It turns the data a company already has into numbers it can act on, and it does that on the data the ERP is already producing.</p>",
         },
         {
-          kind: "points",
+          kind: "carousel",
           items: [
-            "<strong>Audited screen by screen</strong>, in Figma, against market practice for BI and against what APplus users already know.",
-            "<strong>Validated in eight sessions</strong>: subject-matter experts, the PM, and the requirements engineer each walked a flow on questions from their own work.",
-          ],
-        },
-        {
-          kind: "stats",
-          items: [
-            { value: "1", label: "prototype audited, screen by screen" },
-            { value: "4", label: "screen clusters" },
-            { value: "7", label: "open questions, each pinned to its screen" },
-            { value: "8", label: "validation sessions with SMEs" },
+            { src: `${D}/home-2400.webp`, frame: "macbook", title: "Home", body: "For people who consume: the biggest forecast change of the week, then recent dashboards." },
+            { src: `${D}/dashboards-2400.webp`, frame: "macbook", title: "Dashboards", body: "A library: all, continue, favourites, shared with you, popular." },
+            { src: `${D}/dashboard-open-2400.webp`, frame: "macbook", title: "A dashboard", body: "Two widgets from saved analyses, and the view toolbar with Edit." },
+            { src: `${D}/analyst-chat-2400.webp`, frame: "macbook", title: "AI Data Analyst", body: "An answer that names its cause, and where the number came from, down to Show SQL." },
+            { src: `${D}/analyst-thread-2400.webp`, frame: "macbook", title: "Detail thread", body: "One fragment questioned beside the analysis; Apply or Discard." },
+            { src: `${D}/queries-card-2400.webp`, frame: "macbook", title: "A query", body: "Access, owner, and eligible roles on the query itself; the SQL and a preview below." },
+            { src: `${D}/models-relationship-2400.webp`, frame: "macbook", title: "Data models", body: "The join states its direction and type on the canvas." },
+            { src: `${D}/settings-2400.webp`, frame: "macbook", title: "Settings", body: "Master data sources, and the admin spine: translations, data sources, AI, users, system." },
           ],
         },
       ],
     },
     {
-      id: "initial-idea",
+      id: "how-i-work",
       n: "04",
-      heading: "What the audit asked",
+      heading: "How I work",
       standfirst:
-        "The purple notes are the seven questions as I pinned them on the Lovable screens. Each one became a product rule or a template; the table is what answered each one.",
-      blocks: [
-        {
-          kind: "duo",
-          items: [
-            {
-              src: `${S}/audit-1.png`,
-              hotspots: [
-                { x: 18, y: 14, text: "Where does this page belong? No breadcrumb, no back." },
-                { x: 52, y: 38, text: "The same screen, rendered without breadcrumbs." },
-                { x: 30, y: 70, text: "What is the correct path, and where does “Visualisierung” come from?" },
-                { x: 72, y: 82, text: "Two searches on one shell." },
-              ],
-            },
-            {
-              src: `${S}/audit-2.png`,
-              hotspots: [
-                { x: 22, y: 22, text: "What should be shown instead of an error?" },
-                { x: 58, y: 52, text: "Third-party or in-house for the designer surface, like Board Designer?" },
-                { x: 40, y: 84, text: "“AI Support”: is that Elly?" },
-              ],
-            },
-          ],
-          caption: "The PM's prototype, imported into Figma and annotated screen by screen.",
-        },
-        {
-          kind: "spec",
-          caption: "Seven questions, seven decisions. Every decision is a rule or a template the rest of the product reuses.",
-          rows: [
-            {
-              key: "Where does this page belong? No breadcrumb, no back.",
-              value: "Two templates, main and detail, both with breadcrumbs and the title in the app bar.",
-            },
-            {
-              key: "The same screen, rendered without breadcrumbs",
-              value: "One template per page type; no screen appears two ways.",
-            },
-            {
-              key: "What is the correct path, and where does “Visualisierung” come from?",
-              value: "Graph, pivot, and table as views of one analysis, switched in its toolbar.",
-            },
-            {
-              key: "Two searches on one shell",
-              value: "One search field in the app bar, shared with Ask AI.",
-            },
-            {
-              key: "What should be shown instead of an error?",
-              value: "Empty, loading, error, and no permission as four states, checked in design QA.",
-            },
-            {
-              key: "Third-party or in-house for the designer surface, like Board Designer?",
-              value: "In-house, on FOX.",
-            },
-            {
-              key: "“AI Support”: is that Elly?",
-              value: "One assistant, one name: AI Data Analyst.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "prototypes",
-      n: "05",
-      heading: "First prototypes",
-      standfirst: "Before a frame was drawn, the requirement went into a generated prototype on FOX components, where a screen was still cheap to throw away.",
-      blocks: [
-        {
-          kind: "flow",
-          stages: [
-            { title: "A settled requirement", body: "Before a frame was drawn, it went into Codex, and later Claude." },
-            { title: "Clickable within hours", body: "A generated prototype on FOX components: cheap enough to throw away." },
-            { title: "Argued over in the room", body: "The eight SME sessions walked these prototypes, not slides." },
-            { title: "Proven, then handed on", body: "The prototype answers the behaviour questions; development builds the same screens on the FOX package." },
-          ],
-          note: "I maintain the skills and the AGENTS.md that keep generated UI on-system.",
-        },
-        {
-          kind: "video",
-          clip: true,
-          frame: "macbook",
-          width: "wall",
-          src: `${C}/new-data-model.mp4`,
-          poster: `${C}/new-data-model.webp`,
-          title: "A data model built from two queries",
-          caption:
-            "In the prototype: two existing queries added, a relationship drawn between their key columns, and a live preview of the joined rows.",
-        },
-      ],
-    },
-    {
-      id: "design-system",
-      n: "06",
-      heading: "Design system",
-      standfirst:
-        "How I worked on this product, drawn: one requirement through the tools it passed, from the PM's prototype to the shipped screen. Then the system itself, in its three homes.",
+        "One requirement through the tools it passed, from the PM's prototype to the shipped screen.",
       blocks: [
         {
           kind: "sheet",
@@ -351,45 +272,11 @@ export const bi: CaseStudy = {
             ],
           },
         },
-        {
-          kind: "fold",
-          title: "FOX under the product: v2.0 to v3.0",
-          hint: "Open: three versions, what each one changed",
-          blocks: [
-            {
-              kind: "evolution",
-              items: [
-                {
-                  version: "v2.0",
-                  claim: "The file is the system",
-                  sourceOfTruth: "The Figma library; code a rendering of it, from a spec and a conversation.",
-                  ships: "Designer edits and writes up; developer reimplements downstream.",
-                  costs: "Two artefacts claim to be the component; drift found by a person, too late.",
-                },
-                {
-                  version: "v2.3",
-                  claim: "The file is bound to the code",
-                  sourceOfTruth: "Still Figma, every component tied to its code through Code Connect.",
-                  ships: "Figma to Storybook to development; code-side work written back over MCP.",
-                  costs: "Binding real, ownership not: the file kept honest by hand whenever code moves first.",
-                },
-                {
-                  version: "v3.0",
-                  claim: "The code is the system",
-                  sourceOfTruth: "Storybook: the library authored, reviewed, and versioned as code, published through Nexus.",
-                  ships: "A component changed where it runs; products move a version, not a frame.",
-                  costs: "No file to lean on: reviewing the system means reading a story.",
-                  moved: "What moved: the authority, from the file that describes the system to the code that is it.",
-                },
-              ],
-            },
-          ],
-        },
       ],
     },
     {
       id: "sign-off",
-      n: "07",
+      n: "05",
       heading: "Design and sign-off",
       standfirst:
         "Every frame carries its REQ number, a date, and a status, then sign-off; REQ-1735 was signed off on 3 June 2026. Two screens that set the layout rules and two flows, one per tab.",
@@ -456,7 +343,7 @@ export const bi: CaseStudy = {
     },
     {
       id: "use-cases",
-      n: "08",
+      n: "06",
       heading: "Two use cases",
       maxim: "Each one makes the thing that could mislead you legible before it does.",
       standfirst:
@@ -628,8 +515,173 @@ export const bi: CaseStudy = {
       ],
     },
     {
-      id: "handoff",
+      id: "discovery",
+      n: "07",
+      heading: "Discovery and research",
+      maxim: "A prototype proves a thing can be built. It does not prove it can be found, named, or returned to.",
+      blocks: [
+        {
+          kind: "passage",
+          html: "<p>The PM's Lovable prototype was the starting point, not a blank page.</p>",
+        },
+        {
+          kind: "points",
+          items: [
+            "<strong>Audited screen by screen</strong>, in Figma, against market practice for BI and against what APplus users already know.",
+            "<strong>Validated in eight sessions</strong>: subject-matter experts, the PM, and the requirements engineer each walked a flow on questions from their own work.",
+          ],
+        },
+        {
+          kind: "stats",
+          items: [
+            { value: "1", label: "prototype audited, screen by screen" },
+            { value: "4", label: "screen clusters" },
+            { value: "7", label: "open questions, each pinned to its screen" },
+            { value: "8", label: "validation sessions with SMEs" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "initial-idea",
+      n: "08",
+      heading: "What the audit asked",
+      standfirst:
+        "The purple notes are the seven questions as I pinned them on the Lovable screens. Each one became a product rule or a template; the table is what answered each one.",
+      blocks: [
+        {
+          kind: "duo",
+          items: [
+            {
+              src: `${S}/audit-1.png`,
+              hotspots: [
+                { x: 18, y: 14, text: "Where does this page belong? No breadcrumb, no back." },
+                { x: 52, y: 38, text: "The same screen, rendered without breadcrumbs." },
+                { x: 30, y: 70, text: "What is the correct path, and where does “Visualisierung” come from?" },
+                { x: 72, y: 82, text: "Two searches on one shell." },
+              ],
+            },
+            {
+              src: `${S}/audit-2.png`,
+              hotspots: [
+                { x: 22, y: 22, text: "What should be shown instead of an error?" },
+                { x: 58, y: 52, text: "Third-party or in-house for the designer surface, like Board Designer?" },
+                { x: 40, y: 84, text: "“AI Support”: is that Elly?" },
+              ],
+            },
+          ],
+          caption: "The PM's prototype, imported into Figma and annotated screen by screen.",
+        },
+        {
+          kind: "spec",
+          caption: "Seven questions, seven decisions. Every decision is a rule or a template the rest of the product reuses.",
+          rows: [
+            {
+              key: "Where does this page belong? No breadcrumb, no back.",
+              value: "Two templates, main and detail, both with breadcrumbs and the title in the app bar.",
+            },
+            {
+              key: "The same screen, rendered without breadcrumbs",
+              value: "One template per page type; no screen appears two ways.",
+            },
+            {
+              key: "What is the correct path, and where does “Visualisierung” come from?",
+              value: "Graph, pivot, and table as views of one analysis, switched in its toolbar.",
+            },
+            {
+              key: "Two searches on one shell",
+              value: "One search field in the app bar, shared with Ask AI.",
+            },
+            {
+              key: "What should be shown instead of an error?",
+              value: "Empty, loading, error, and no permission as four states, checked in design QA.",
+            },
+            {
+              key: "Third-party or in-house for the designer surface, like Board Designer?",
+              value: "In-house, on FOX.",
+            },
+            {
+              key: "“AI Support”: is that Elly?",
+              value: "One assistant, one name: AI Data Analyst.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "prototypes",
       n: "09",
+      heading: "First prototypes",
+      standfirst: "Before a frame was drawn, the requirement went into a generated prototype on FOX components, where a screen was still cheap to throw away.",
+      blocks: [
+        {
+          kind: "flow",
+          stages: [
+            { title: "A settled requirement", body: "Before a frame was drawn, it went into Codex, and later Claude." },
+            { title: "Clickable within hours", body: "A generated prototype on FOX components: cheap enough to throw away." },
+            { title: "Argued over in the room", body: "The eight SME sessions walked these prototypes, not slides." },
+            { title: "Proven, then handed on", body: "The prototype answers the behaviour questions; development builds the same screens on the FOX package." },
+          ],
+          note: "I maintain the skills and the AGENTS.md that keep generated UI on-system.",
+        },
+        {
+          kind: "video",
+          clip: true,
+          frame: "macbook",
+          width: "wall",
+          src: `${C}/new-data-model.mp4`,
+          poster: `${C}/new-data-model.webp`,
+          title: "A data model built from two queries",
+          caption:
+            "In the prototype: two existing queries added, a relationship drawn between their key columns, and a live preview of the joined rows.",
+        },
+      ],
+    },
+    {
+      id: "design-system",
+      n: "10",
+      heading: "Design system",
+      standfirst: "FOX, the system under the product, in three versions.",
+      blocks: [
+        {
+          kind: "fold",
+          title: "FOX under the product: v2.0 to v3.0",
+          hint: "Open: three versions, what each one changed",
+          blocks: [
+            {
+              kind: "evolution",
+              items: [
+                {
+                  version: "v2.0",
+                  claim: "The file is the system",
+                  sourceOfTruth: "The Figma library; code a rendering of it, from a spec and a conversation.",
+                  ships: "Designer edits and writes up; developer reimplements downstream.",
+                  costs: "Two artefacts claim to be the component; drift found by a person, too late.",
+                },
+                {
+                  version: "v2.3",
+                  claim: "The file is bound to the code",
+                  sourceOfTruth: "Still Figma, every component tied to its code through Code Connect.",
+                  ships: "Figma to Storybook to development; code-side work written back over MCP.",
+                  costs: "Binding real, ownership not: the file kept honest by hand whenever code moves first.",
+                },
+                {
+                  version: "v3.0",
+                  claim: "The code is the system",
+                  sourceOfTruth: "Storybook: the library authored, reviewed, and versioned as code, published through Nexus.",
+                  ships: "A component changed where it runs; products move a version, not a frame.",
+                  costs: "No file to lean on: reviewing the system means reading a story.",
+                  moved: "What moved: the authority, from the file that describes the system to the code that is it.",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "handoff",
+      n: "11",
       heading: "Handoff",
       standfirst:
         "Development receives the Figma file through Dev Mode, every component bound to its code by Code Connect, Storybook as the reference, and the working prototype. Three requirements were in the tokens and templates from the start.",
@@ -646,7 +698,7 @@ export const bi: CaseStudy = {
     },
     {
       id: "after-development",
-      n: "10",
+      n: "12",
       heading: "After development",
       standfirst:
         "The developers build on the FOX package, so what reaches review is already made from the right parts. What is left to check is what a component library cannot guarantee: composition, states, real data, German, and whether the requirement was met.",
@@ -715,7 +767,7 @@ export const bi: CaseStudy = {
     },
     {
       id: "results",
-      n: "11",
+      n: "13",
       heading: "What it adds up to",
       standfirst:
         "What exists at release, September 2026. The screens will be redrawn; the parts that can be checked are the ones that last.",

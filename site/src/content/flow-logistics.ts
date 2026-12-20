@@ -10,7 +10,9 @@ import type { CaseStudy } from "./types";
  * drawn phone, and the boards are the Figma pages as they are.
  *
  * Nothing shipped yet and nothing was measured but the tap count, so the
- * Outcome row says so. The seven questions to the product owner are still
+ * Outcome and number rows say so. The order follows the Analytics pilot
+ * (20 December 2026): problem and user first, research and handoff below;
+ * the user lives in the brief, so the strip has no Users row. The seven questions to the product owner are still
  * open; the study states the working assumptions the prototype was built
  * on and names them as assumptions.
  */
@@ -38,13 +40,11 @@ export const flowLogistics: CaseStudy = {
   meta: [
     { label: "Role", value: "Product Designer, the only designer on the project" },
     { label: "Company", value: "APplus" },
-    { label: "Users", value: "Shop-floor and warehouse workers, on a company phone or an industrial terminal, often in gloves" },
     { label: "Method", value: "Requirements from market practice and IATF 16949, hypotheses with fallbacks, a hard scope budget, one test with a fresh person" },
     { label: "Tools", value: "Figma, with a local foundation of variables, text styles, and five components; Claude Code for quick prototypes; Storybook for the design system" },
     { label: "Period", value: "November 2025 to June 2026" },
   ],
   chapters: [
-    /* ---------------------------------------------------------------- 00 */
     {
       id: "in-short",
       n: "00",
@@ -56,78 +56,65 @@ export const flowLogistics: CaseStudy = {
             {
               key: "What",
               value:
-                "A mobile app for shop-floor workers: scan a container or batch label, report what you see, and know what happened to it. The ERP stays; the app is its light front end.",
+                "A phone app for shop-floor workers: scan a container, report what you see, and know what happened to it.",
             },
             {
-              key: "Problem",
+              key: "The problem",
               value:
-                "Reporting a defect meant walking to a computer and retyping what the ERP already knew. Halls lose coverage, workers wear gloves, and a report nobody follows up is the last one they write.",
+                "To report a defect, a worker walked to a computer and retyped what the ERP already knew about the part.",
+            },
+            {
+              key: "Why it is worth solving",
+              value:
+                "In automotive, a defective batch must be traced and held for Quality. A report nobody answers puts workers off reporting the next one.",
+            },
+            {
+              key: "The user",
+              value:
+                "Warehouse and shop-floor workers in the plants of a global automotive supplier, often in gloves and often without network.",
+            },
+            {
+              key: "How they solve it today",
+              value:
+                "They leave the container for a computer and fill in a form of about fifteen fields. Nothing comes back to say what happened.",
+            },
+            {
+              key: "One constraint",
+              value:
+                "Halls lose network and workers wear gloves. The app must work offline, with every control at least 56 dp.",
+            },
+            {
+              key: "Where AI helps",
+              value:
+                "From a photo, voice, or text, the assistant fills type, description, and urgency. The worker checks it, and nothing is sent without them.",
+            },
+            {
+              key: "The one number to move",
+              value:
+                "Time per report, with a target of under 60 seconds. It is not measured yet.",
             },
             {
               key: "My role",
               value:
-                "Product Designer, alone, from brief to handoff: requirements from market practice and the automotive standard, user flow, wireframes, screens, a clickable prototype, and a spec with acceptance criteria.",
-            },
-            {
-              key: "Decision 1",
-              value:
-                "One scan is the whole context. Part, supplier, batch, location, and quantity come from the ERP after the scan; the worker confirms and never retypes (R7).",
-              shot: { src: `${W}/brief/decision-1.webp`, alt: "The item context screen: part, supplier, and batch from the ERP, location as a large editable field", to: "#screens" },
-            },
-            {
-              key: "Decision 2",
-              value:
-                "AI proposes, the worker confirms. From a photo, voice, or text the assistant fills type, description, and urgency; nothing is sent without the worker (R3).",
-              shot: { src: `${W}/brief/decision-2.webp`, alt: "The review screen: the AI suggestion chip over the type and description fields", to: "#use-cases" },
-            },
-            {
-              key: "Decision 3",
-              value:
-                "Work does not stop without network. A report is saved on the phone as pending sync, and the worker proposes a batch hold rather than holding it alone (R1, H4).",
-              shot: { src: `${W}/brief/decision-3.webp`, alt: "The no-network state: report saved locally, batch flagged on this phone", to: "#screens" },
+                "The only designer, from brief to handoff: requirements, user flow, wireframes, screens, a clickable prototype, and a spec with acceptance criteria.",
             },
             {
               key: "Outcome",
               value:
-                "Prototype v1 in one iteration: nine screens, five taps on the main path, tested with one fresh person with no cuts needed. Time per report is not measured yet.",
+                "Prototype v1 in one iteration: nine screens, five taps on the main path, and one test with a fresh person, with no cuts needed.",
             },
             {
               key: "Period and team",
-              value: "One designer, with seven questions open to the client's product owner.",
+              value:
+                "One designer, with seven questions open to the client's product owner.",
             },
           ],
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 01 */
-    {
-      id: "what-it-is",
-      n: "01",
-      heading: "What it is",
-      maxim: "A worker at a container should not need a computer to say what they see.",
-      standfirst: "The main path, screen by screen: scan, context, report, confirmation, and the state without network.",
-      blocks: [
-        {
-          kind: "carousel",
-          shape: "portrait",
-          items: [
-            { src: `${S}/01-start.webp`, title: "Start", body: "One button to scan; the worker's reports with their status underneath." },
-            { src: `${S}/02-scanner.webp`, title: "Scanner", body: "Reads the label by itself. A code it cannot read is typed in the sheet below, on the same screen." },
-            { src: `${S}/03-item-context.webp`, title: "Item context", body: "Part, supplier, and batch from the ERP; location and quantity as large fields to confirm or correct." },
-            { src: `${S}/04-observation-input.webp`, title: "Observation input", body: "A photo first; voice or text as the alternatives. One input is enough." },
-            { src: `${S}/05-review-submit.webp`, title: "Review and submit", body: "Type, description, and urgency proposed by the assistant, a batch hold to propose, and anonymity to switch on." },
-            { src: `${S}/06-confirmation.webp`, title: "Confirmation", body: "Report number, who received it, and the batch marked as pending a quality decision." },
-            { src: `${S}/07-no-network.webp`, title: "No network", body: "The same confirmation with a different status: saved on this phone, pending sync." },
-          ],
-        },
-      ],
-    },
-
-    /* ---------------------------------------------------------------- 02 */
     {
       id: "who-for",
-      n: "02",
+      n: "01",
       heading: "Who it is for",
       standfirst:
         "One role in v1. The shift leader, who receives reports and assigns actions, and Quality, who decides on batch holds, are named in the brief and kept out of the first flow on purpose.",
@@ -150,52 +137,64 @@ export const flowLogistics: CaseStudy = {
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 03 */
     {
-      id: "brief",
-      n: "03",
-      heading: "The brief before the pixels",
-      maxim: "Vendor content is market practice, not a standard; the brief says which is which.",
-      standfirst:
-        "The client sent a roadmap and the phrase AI Virtual Assistant. I sent back a brief first.",
+      id: "decisions",
+      n: "02",
+      heading: "Three decisions",
+      standfirst: "Each decision, with the screen that shows it. The chapters below argue them.",
       blocks: [
         {
-          kind: "shot",
-          width: "wall",
-          src: `${W}/brief/brief-map.webp`,
-          caption: "The brief on one board. Drawn from brief.md, sections 4 to 7.",
-        },
-        {
-          kind: "fold",
-          title: "The eight requirements and why each is there",
-          hint: "R1 to R8",
-          blocks: [
+          kind: "brief",
+          rows: [
             {
-              kind: "spec",
-              rows: [
-                { key: "R1 Offline-first", value: "Local save, background sync, a visible sent or pending sync status. Halls lose coverage; an app that stops without network is not fit for the shop floor." },
-                { key: "R2 Low-friction input", value: "Photo, voice, tags; not fifteen fields. A worker will not stop the shift to fill in a form." },
-                { key: "R3 AI as input assistant", value: "Voice or photo become type, description, and urgency; the worker corrects and confirms. The assistant never sends alone, which is what makes it trusted." },
-                { key: "R4 Anonymous option", value: "For near-miss and safety reports. Fear of blame is the main reason reporting programmes die." },
-                { key: "R5 Visible follow-through", value: "Who received the report, its number, its status, what was done. Without it, reporting stops." },
-                { key: "R6 Shop-floor ergonomics", value: "Targets of 56 dp for gloves, high contrast, worker language, no spinner after a scan." },
-                { key: "R7 One scan, full context", value: "Part, supplier, batch, location, and quantity from the ERP; nothing retyped, so fewer errors and fewer taps." },
-                { key: "R8 Automotive traceability", value: "A quality report is tied to the batch and may propose a hold. It feeds the quality process; it does not replace it." },
-              ],
+              key: "Decision 1",
+              value:
+                "One scan is the whole context. Part, supplier, batch, location, and quantity come from the ERP after the scan; the worker confirms and never retypes (R7).",
+              shot: { src: `${W}/brief/decision-1.webp`, alt: "The item context screen: part, supplier, and batch from the ERP, location as a large editable field", to: "#screens" },
+            },
+            {
+              key: "Decision 2",
+              value:
+                "AI proposes, the worker confirms. From a photo, voice, or text the assistant fills type, description, and urgency; nothing is sent without the worker (R3).",
+              shot: { src: `${W}/brief/decision-2.webp`, alt: "The review screen: the AI suggestion chip over the type and description fields", to: "#use-cases" },
+            },
+            {
+              key: "Decision 3",
+              value:
+                "Work does not stop without network. A report is saved on the phone as pending sync, and the worker proposes a batch hold rather than holding it alone (R1, H4).",
+              shot: { src: `${W}/brief/decision-3.webp`, alt: "The no-network state: report saved locally, batch flagged on this phone", to: "#screens" },
             },
           ],
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 04 */
     {
-      id: "user-flow",
+      id: "what-it-is",
+      n: "03",
+      heading: "What it is",
+      maxim: "A worker at a container should not need a computer to say what they see.",
+      standfirst: "The main path, screen by screen: scan, context, report, confirmation, and the state without network.",
+      blocks: [
+        {
+          kind: "carousel",
+          shape: "portrait",
+          items: [
+            { src: `${S}/01-start.webp`, title: "Start", body: "One button to scan; the worker's reports with their status underneath." },
+            { src: `${S}/02-scanner.webp`, title: "Scanner", body: "Reads the label by itself. A code it cannot read is typed in the sheet below, on the same screen." },
+            { src: `${S}/03-item-context.webp`, title: "Item context", body: "Part, supplier, and batch from the ERP; location and quantity as large fields to confirm or correct." },
+            { src: `${S}/04-observation-input.webp`, title: "Observation input", body: "A photo first; voice or text as the alternatives. One input is enough." },
+            { src: `${S}/05-review-submit.webp`, title: "Review and submit", body: "Type, description, and urgency proposed by the assistant, a batch hold to propose, and anonymity to switch on." },
+            { src: `${S}/06-confirmation.webp`, title: "Confirmation", body: "Report number, who received it, and the batch marked as pending a quality decision." },
+            { src: `${S}/07-no-network.webp`, title: "No network", body: "The same confirmation with a different status: saved on this phone, pending sync." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "how-i-work",
       n: "04",
-      heading: "The user flow, with the taps counted",
-      maxim: "Five taps, and the photo does not count.",
-      standfirst: "Main path on top, branches below: a code the camera cannot read, and a hall without network. The second flow, added after v1, runs along the bottom.",
+      heading: "How I work",
+      standfirst: "One shop-floor app, from a counted flow to a handoff with acceptance criteria.",
       blocks: [
         {
           kind: "sheet",
@@ -217,42 +216,46 @@ export const flowLogistics: CaseStudy = {
             ],
           },
         },
-        {
-          kind: "shot",
-          width: "wall",
-          src: `${B}/user-flow.webp`,
-          hotspots: [
-            { x: 20.5, y: 16.3, text: "Tap 1. The blue chips count taps; photo and voice are not taps." },
-            { x: 45.9, y: 16.1, text: "After the scan the ERP answers with part, supplier, batch, location, and quantity. Nothing retyped (R7)." },
-            { x: 33.2, y: 30.2, text: "The branch for a damaged label or poor light: type the number, on the same screen." },
-            { x: 7.7, y: 43, text: "The assistant proposes type, description, and urgency, marked as a suggestion (R3)." },
-            { x: 20.5, y: 44.4, text: "Tap 4. At most five fields; anonymity as an option; the assistant never sends alone." },
-            { x: 45.9, y: 57.1, text: "No network: saved locally, pending sync, sent when coverage returns (R1)." },
-            { x: 58.6, y: 43, text: "Confirmation: number, recipient, status; the batch marked pending a quality decision (R5, R8)." },
-            { x: 33.2, y: 77.5, text: "Flow 2: the product photo from ERP master data is shown before the move is confirmed." },
-          ],
-          caption: "User flow v1 on page 1 of the file: the main path, the two branches, the tap counter, and flow 2 along the bottom.",
-        },
       ],
     },
-
-    /* ---------------------------------------------------------------- 05 */
     {
-      id: "wireframes",
+      id: "flow-watched",
       n: "05",
-      heading: "Wireframes: one primary element per screen",
-      standfirst: "Grey boxes, no colour, no icons: layout, hierarchy, and the tap count. Each screen carries a note on its primary element and the taps so far.",
+      heading: "The flow, as the prototype plays it",
+      standfirst: "The screens in the order the prototype links them, with the taps drawn. The photo is taken between screens four and five and is not a tap.",
       blocks: [
         {
-          kind: "shot",
-          width: "wall",
-          src: `${B}/wireframes.webp`,
-          caption: "Wireframes v1 on page 2 of the file: nine lo-fi screens at 390 by 844, each with its note. Screens 8 and 9 are flow 2.",
+          kind: "tabs",
+          label: "Two flows, played through",
+          items: [
+            {
+              label: "Flow 1 · Report an observation",
+              blocks: [
+                {
+                  kind: "beside",
+                  html:
+                    "<p><strong>Five taps from the start screen to a report Quality can act on.</strong> The scanner reads by itself; the ERP answers; the assistant fills the form; the worker checks and submits.</p><ul><li><strong>Tap 1, scan.</strong> The viewfinder reads the label; no spinner, straight to the item context.</li><li><strong>Tap 2, report.</strong> Location and quantity stand confirmed by the same tap, so the worker does not confirm twice.</li><li><strong>Tap 3, photo.</strong> Taking it is not counted. Voice or text are the alternatives.</li><li><strong>Tap 4, the hold.</strong> Propose batch hold is already proposed by the assistant; the worker keeps it or not.</li><li><strong>Tap 5, submit.</strong> The confirmation names the number, the recipient, and the batch status.</li></ul>",
+                  video: { src: `${W}/clips/from-scan-to-action.mp4`, poster: `${W}/clips/from-scan-to-action.webp`, title: "Flow 1 played through: scan, context, photo, review, confirmation", mockup: true },
+                  caption: "Flow 1 in the prototype, 15 seconds, looping.",
+                },
+              ],
+            },
+            {
+              label: "Flow 2 · Move a product",
+              blocks: [
+                {
+                  kind: "beside",
+                  html:
+                    "<p><strong>Four taps from the item context to a logged move.</strong> Same scan, same screen; the second flow adds two screens and no new entry point.</p><ul><li><strong>Tap 3, move product.</strong> The secondary action beside Report observation.</li><li><strong>The photo before the decision.</strong> The product from ERP master data, the source location read-only, the target as warehouse, aisle, and sector.</li><li><strong>Scan the target shelf, or type it.</strong> A scan fills the three fields without a tap.</li><li><strong>Tap 4, confirm.</strong> From and to with the thumbnail; ERP updated, or pending sync without network.</li></ul>",
+                  video: { src: `${W}/clips/move-product.mp4`, poster: `${W}/clips/move-product.webp`, title: "Flow 2 played through: item context, move product, confirm, logged", mockup: true },
+                  caption: "Flow 2 in the prototype, 8 seconds, looping.",
+                },
+              ],
+            },
+          ],
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 06 */
     {
       id: "screens",
       n: "06",
@@ -325,48 +328,6 @@ export const flowLogistics: CaseStudy = {
         },
       ],
     },
-
-    /* --------------------------------------------------------------- 06a */
-    {
-      id: "flow-watched",
-      n: "06a",
-      heading: "The flow, as the prototype plays it",
-      standfirst: "The screens in the order the prototype links them, with the taps drawn. The photo is taken between screens four and five and is not a tap.",
-      blocks: [
-        {
-          kind: "tabs",
-          label: "Two flows, played through",
-          items: [
-            {
-              label: "Flow 1 · Report an observation",
-              blocks: [
-                {
-                  kind: "beside",
-                  html:
-                    "<p><strong>Five taps from the start screen to a report Quality can act on.</strong> The scanner reads by itself; the ERP answers; the assistant fills the form; the worker checks and submits.</p><ul><li><strong>Tap 1, scan.</strong> The viewfinder reads the label; no spinner, straight to the item context.</li><li><strong>Tap 2, report.</strong> Location and quantity stand confirmed by the same tap, so the worker does not confirm twice.</li><li><strong>Tap 3, photo.</strong> Taking it is not counted. Voice or text are the alternatives.</li><li><strong>Tap 4, the hold.</strong> Propose batch hold is already proposed by the assistant; the worker keeps it or not.</li><li><strong>Tap 5, submit.</strong> The confirmation names the number, the recipient, and the batch status.</li></ul>",
-                  video: { src: `${W}/clips/from-scan-to-action.mp4`, poster: `${W}/clips/from-scan-to-action.webp`, title: "Flow 1 played through: scan, context, photo, review, confirmation", mockup: true },
-                  caption: "Flow 1 in the prototype, 15 seconds, looping.",
-                },
-              ],
-            },
-            {
-              label: "Flow 2 · Move a product",
-              blocks: [
-                {
-                  kind: "beside",
-                  html:
-                    "<p><strong>Four taps from the item context to a logged move.</strong> Same scan, same screen; the second flow adds two screens and no new entry point.</p><ul><li><strong>Tap 3, move product.</strong> The secondary action beside Report observation.</li><li><strong>The photo before the decision.</strong> The product from ERP master data, the source location read-only, the target as warehouse, aisle, and sector.</li><li><strong>Scan the target shelf, or type it.</strong> A scan fills the three fields without a tap.</li><li><strong>Tap 4, confirm.</strong> From and to with the thumbnail; ERP updated, or pending sync without network.</li></ul>",
-                  video: { src: `${W}/clips/move-product.mp4`, poster: `${W}/clips/move-product.webp`, title: "Flow 2 played through: item context, move product, confirm, logged", mockup: true },
-                  caption: "Flow 2 in the prototype, 8 seconds, looping.",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /* ---------------------------------------------------------------- 07 */
     {
       id: "use-cases",
       n: "07",
@@ -469,11 +430,84 @@ export const flowLogistics: CaseStudy = {
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 08 */
+    {
+      id: "brief",
+      n: "08",
+      heading: "The brief before the pixels",
+      maxim: "Vendor content is market practice, not a standard; the brief says which is which.",
+      standfirst:
+        "The client sent a roadmap and the phrase AI Virtual Assistant. I sent back a brief first.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: `${W}/brief/brief-map.webp`,
+          caption: "The brief on one board. Drawn from brief.md, sections 4 to 7.",
+        },
+        {
+          kind: "fold",
+          title: "The eight requirements and why each is there",
+          hint: "R1 to R8",
+          blocks: [
+            {
+              kind: "spec",
+              rows: [
+                { key: "R1 Offline-first", value: "Local save, background sync, a visible sent or pending sync status. Halls lose coverage; an app that stops without network is not fit for the shop floor." },
+                { key: "R2 Low-friction input", value: "Photo, voice, tags; not fifteen fields. A worker will not stop the shift to fill in a form." },
+                { key: "R3 AI as input assistant", value: "Voice or photo become type, description, and urgency; the worker corrects and confirms. The assistant never sends alone, which is what makes it trusted." },
+                { key: "R4 Anonymous option", value: "For near-miss and safety reports. Fear of blame is the main reason reporting programmes die." },
+                { key: "R5 Visible follow-through", value: "Who received the report, its number, its status, what was done. Without it, reporting stops." },
+                { key: "R6 Shop-floor ergonomics", value: "Targets of 56 dp for gloves, high contrast, worker language, no spinner after a scan." },
+                { key: "R7 One scan, full context", value: "Part, supplier, batch, location, and quantity from the ERP; nothing retyped, so fewer errors and fewer taps." },
+                { key: "R8 Automotive traceability", value: "A quality report is tied to the batch and may propose a hold. It feeds the quality process; it does not replace it." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "user-flow",
+      n: "09",
+      heading: "The user flow, with the taps counted",
+      maxim: "Five taps, and the photo does not count.",
+      standfirst: "Main path on top, branches below: a code the camera cannot read, and a hall without network. The second flow, added after v1, runs along the bottom.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: `${B}/user-flow.webp`,
+          hotspots: [
+            { x: 20.5, y: 16.3, text: "Tap 1. The blue chips count taps; photo and voice are not taps." },
+            { x: 45.9, y: 16.1, text: "After the scan the ERP answers with part, supplier, batch, location, and quantity. Nothing retyped (R7)." },
+            { x: 33.2, y: 30.2, text: "The branch for a damaged label or poor light: type the number, on the same screen." },
+            { x: 7.7, y: 43, text: "The assistant proposes type, description, and urgency, marked as a suggestion (R3)." },
+            { x: 20.5, y: 44.4, text: "Tap 4. At most five fields; anonymity as an option; the assistant never sends alone." },
+            { x: 45.9, y: 57.1, text: "No network: saved locally, pending sync, sent when coverage returns (R1)." },
+            { x: 58.6, y: 43, text: "Confirmation: number, recipient, status; the batch marked pending a quality decision (R5, R8)." },
+            { x: 33.2, y: 77.5, text: "Flow 2: the product photo from ERP master data is shown before the move is confirmed." },
+          ],
+          caption: "User flow v1 on page 1 of the file: the main path, the two branches, the tap counter, and flow 2 along the bottom.",
+        },
+      ],
+    },
+    {
+      id: "wireframes",
+      n: "10",
+      heading: "Wireframes: one primary element per screen",
+      standfirst: "Grey boxes, no colour, no icons: layout, hierarchy, and the tap count. Each screen carries a note on its primary element and the taps so far.",
+      blocks: [
+        {
+          kind: "shot",
+          width: "wall",
+          src: `${B}/wireframes.webp`,
+          caption: "Wireframes v1 on page 2 of the file: nine lo-fi screens at 390 by 844, each with its note. Screens 8 and 9 are flow 2.",
+        },
+      ],
+    },
     {
       id: "handoff",
-      n: "08",
+      n: "11",
       heading: "Handoff: acceptance criteria and a spec in the file",
       maxim: "A prototype without acceptance criteria is a picture.",
       standfirst: "What development receives, in the Figma file.",
@@ -503,11 +537,9 @@ export const flowLogistics: CaseStudy = {
         },
       ],
     },
-
-    /* ---------------------------------------------------------------- 09 */
     {
       id: "evidence",
-      n: "09",
+      n: "12",
       heading: "What was tested, and what was not",
       standfirst: "One session with a person who had not seen the file, five minutes, two tasks. The numbers below are the ones on record.",
       blocks: [
@@ -530,6 +562,5 @@ export const flowLogistics: CaseStudy = {
         },
       ],
     },
-
   ],
 };

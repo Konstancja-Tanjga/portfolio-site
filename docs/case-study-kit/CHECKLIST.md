@@ -10,7 +10,7 @@ Tick every line before the content file is committed.
 
 ## Structure
 - [ ] Chapters in the fixed order, numbered as in Figma, sub-chapters lettered.
-- [ ] "In short" has Context, Problem, My role and scope, Decision 1 to 3, Outcome, Period and team.
+- [ ] "In short" has What, The problem, Why it is worth solving, The user, How they solve it today, One constraint, Where AI helps (if any), The one number to move, My role, Outcome; the three decisions follow in their own chapter.
 - [ ] Each chapter has a surface a skimmer can read; nothing lives only behind a click.
 - [ ] Each use case fills every slot of the template and names the rejected alternative.
 - [ ] Every rule has an id, reused in captions, folders and hotspots.
