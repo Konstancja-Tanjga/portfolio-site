@@ -15,6 +15,10 @@ import type { CaseStudy } from "./types";
  * shots, the tools as a sheet, the study in one chapter, the live product
  * behind tabs. Cut again the same day to nine chapters; the exploration
  * now lives only on the sheet. See docs/copy-edit/log-elly.md.
+ *
+ * Reordered on 20 December 2026 after the Analytics pilot: the problem and
+ * the user first, the decisions and the screens next, the study and the
+ * discovery last.
  */
 const S = "/work/elly-ai-assistant/screens";
 const D = "/work/elly-ai-assistant/device";
@@ -69,15 +73,63 @@ export const elly: CaseStudy = {
                 "Elly Smart Help, the first AI assistant in APplus ERP, on desktop and mobile, with voice input.",
             },
             {
-              key: "Problem",
+              key: "The problem",
               value:
-                "The documentation is enormous, versioned, and partly out of date; an answer can be fluent and wrong, and only the panel can show which.",
+                "The product documentation is enormous, versioned, and partly out of date. An AI answer can sound sure and still be wrong.",
+            },
+            {
+              key: "Why it is worth solving",
+              value:
+                "A consultant who repeats a wrong answer passes it on to a customer. The user must see where each answer comes from.",
+            },
+            {
+              key: "The user",
+              value:
+                "APplus users in Flow mode, and the consultants and solution architects who answer customers' questions about the product.",
+            },
+            {
+              key: "How they solve it today",
+              value:
+                "They open F1 help or search the product documentation themselves, away from the record they are working on.",
+            },
+            {
+              key: "One constraint",
+              value:
+                "Elly reads only the product documentation, and only in Flow mode. She does not see the page the user is on.",
+            },
+            {
+              key: "Where AI helps",
+              value:
+                "Elly answers a how-to question in words, beside the work, and marks each claim with the document it comes from.",
+            },
+            {
+              key: "The one number to move",
+              value:
+                "Trust. It scored lowest in the study: 2 to 3.5 out of 5 for five of the 13 people.",
             },
             {
               key: "My role",
               value:
                 "The only designer: the audit, the layout options, twelve use cases, the prototype, the moderated study with 13 people, and the design that shipped.",
             },
+            {
+              key: "Outcome",
+              value:
+                "Shipped. In the study, 13 of 13 people found Elly unprompted, and 12 of 13 would use it again. Trust scored lowest.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "decisions",
+      n: "01",
+      heading: "Three decisions",
+      standfirst: "Each decision, with the screen that shows it. The chapters below argue them.",
+      blocks: [
+        {
+          kind: "brief",
+          rows: [
             {
               key: "Decision 1",
               value:
@@ -96,18 +148,13 @@ export const elly: CaseStudy = {
                 "Every way an answer can fail has its own state and its own recovery path: retry, rephrase, wait, or ask the administrator.",
               shot: { src: "/work/elly-ai-assistant/09.png", alt: "The panel across sizes, with a model failure and Try again", to: "#uc-errors" },
             },
-            {
-              key: "Outcome",
-              value:
-                "Shipped. In the study, 13 of 13 people found Elly unprompted, and 12 of 13 would use it again. Trust scored lowest.",
-            },
           ],
         },
       ],
     },
     {
       id: "what-it-is",
-      n: "01",
+      n: "02",
       heading: "What it is",
       blocks: [
         {
@@ -123,36 +170,6 @@ export const elly: CaseStudy = {
             { src: `${D}/proto-text-2400.webp`, frame: "macbook", title: "The scope answer", body: "What Elly says when asked what she is: documentation only, Flow mode only, no history saved." },
             { src: `${D}/proto-voice-2400.webp`, frame: "macbook", title: "Voice mode", body: "“Chats won't be saved”, the avatar in the centre, Pause and Finish." },
           ],
-        },
-      ],
-    },
-    {
-      id: "discovery",
-      n: "02",
-      heading: "Discovery and research",
-      standfirst: "Three archetypes for an assistant in software, and a teardown of the one closest to our product.",
-      blocks: [
-        {
-          kind: "points",
-          items: [
-            "<strong>Floating bot.</strong> A corner icon that expands into a panel; cheap to add, easy to ignore.",
-            "<strong>Embedded bot.</strong> Always in the layout; suits products where help is the task.",
-            "<strong>Collapsible panel.</strong> Slides out from the shell on demand; the only fit for an ERP, where the work is the point.",
-          ],
-        },
-        {
-          kind: "shot",
-          width: "wall",
-          folded: true,
-          src: `${S}/audit-aria.png`,
-          hotspots: [
-            { x: 14, y: 23, text: "Switching between suggestions." },
-            { x: 15, y: 50, text: "The chat entry icon on desktop." },
-            { x: 76, y: 35, text: "Navigation on mobile." },
-            { x: 86, y: 30, text: "The chat entry icon on mobile." },
-            { x: 60, y: 86, text: "Early Elly drafts against Aria's states." },
-          ],
-          caption: "Opera's Aria on desktop and mobile, with early Elly drafts against its states.",
         },
       ],
     },
@@ -320,61 +337,8 @@ export const elly: CaseStudy = {
       ],
     },
     {
-      id: "study",
-      n: "07",
-      heading: "The study",
-      maxim: "Twelve of thirteen would use it again, and trust still scored lowest of every dimension.",
-      standfirst:
-        "Thirteen consultants and solution architects, 14 to 25 April 2025, in moderated sessions of 45 minutes on the prototype, before the APplus 9 release.",
-      blocks: [
-        {
-          kind: "stats",
-          items: [
-            { value: "8/13", label: "had never seen Elly, in the company that builds it" },
-            { value: "13/13", label: "found her at once, without prompting" },
-            { value: "12/13", label: "would use her again; easy to use clustered at 4 to 5" },
-            { value: "2 to 3.5", label: "trustworthy, for five participants: the low score" },
-            { value: "10/13", label: "asked for context-awareness, the most requested change" },
-          ],
-        },
-        {
-          kind: "passage",
-          html: "<p><strong>How I read it.</strong> The panel worked; what failed was the contract.</p>",
-        },
-        {
-          kind: "points",
-          items: [
-            "<strong>Discoverability was solved</strong> once shown: the layout read correctly and the flow needed no instruction.",
-            "<strong>People asked for numbers and got directions to documentation;</strong> one answer came confidently from an old release note, with no sign of its age.",
-            "<strong>Two causes, both in the interface:</strong> sources not shown, and no statement of what Elly can know. Hence the citations, the error states, and the scope answer.",
-          ],
-        },
-        {
-          kind: "fold",
-          title: "What they said",
-          hint: "Open: nine quotes from the sessions",
-          blocks: [
-            {
-              kind: "points",
-              items: [
-                "<strong>“Elly is answering as ‘I'm sure’ but should say ‘I guess’ or ‘I think’ in this case.”</strong> Senior consultant, 20 years, on an answer from an outdated release note.",
-                "<strong>“It would be great if Elly recognised the page I'm on and gave concrete answers.”</strong> The same participant, unprompted.",
-                "<strong>“I got a lot of texts with hints about where I can find information; for me it is more like an advertisement for how to get my answers in APplus.”</strong> Team lead, purchase, who wanted a number.",
-                "<strong>“What I have experienced now won't be helpful.”</strong> The same participant, asked whether he would use it.",
-                "<strong>“Normal users would not download the PDF from a link given by Elly.”</strong> Team lead, purchase and sales, six years.",
-                "<strong>“It's cold blue but warm, separated from the main view, which I like. I feel welcomed.”</strong> Consultant, sales; another called the same panel too high-contrast.",
-                "<strong>“Moving topics are invisible for me; they are adverts.”</strong> The same participant, on the animated suggestion carousel.",
-                "<strong>“I don't know, is it a stop button?”</strong> Consultant, warehouse and logistics, then surprised that it did stop Elly mid-thought.",
-                "<strong>“Much better than F1 help, because it is more specific. It is trustworthy.”</strong> Senior consultant, project module, working with ERP since 1995.",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: "live",
-      n: "08",
+      n: "07",
       heading: "The live product",
       standfirst: "Elly as it ships in APplus 9: the film and the screens.",
       blocks: [
@@ -426,6 +390,89 @@ export const elly: CaseStudy = {
               ],
             },
           ],
+        },
+      ],
+    },
+    {
+      id: "study",
+      n: "08",
+      heading: "The study",
+      maxim: "Twelve of thirteen would use it again, and trust still scored lowest of every dimension.",
+      standfirst:
+        "Thirteen consultants and solution architects, 14 to 25 April 2025, in moderated sessions of 45 minutes on the prototype, before the APplus 9 release.",
+      blocks: [
+        {
+          kind: "stats",
+          items: [
+            { value: "8/13", label: "had never seen Elly, in the company that builds it" },
+            { value: "13/13", label: "found her at once, without prompting" },
+            { value: "12/13", label: "would use her again; easy to use clustered at 4 to 5" },
+            { value: "2 to 3.5", label: "trustworthy, for five participants: the low score" },
+            { value: "10/13", label: "asked for context-awareness, the most requested change" },
+          ],
+        },
+        {
+          kind: "passage",
+          html: "<p><strong>How I read it.</strong> The panel worked; what failed was the contract.</p>",
+        },
+        {
+          kind: "points",
+          items: [
+            "<strong>Discoverability was solved</strong> once shown: the layout read correctly and the flow needed no instruction.",
+            "<strong>People asked for numbers and got directions to documentation;</strong> one answer came confidently from an old release note, with no sign of its age.",
+            "<strong>Two causes, both in the interface:</strong> sources not shown, and no statement of what Elly can know. Hence the citations, the error states, and the scope answer.",
+          ],
+        },
+        {
+          kind: "fold",
+          title: "What they said",
+          hint: "Open: nine quotes from the sessions",
+          blocks: [
+            {
+              kind: "points",
+              items: [
+                "<strong>“Elly is answering as ‘I'm sure’ but should say ‘I guess’ or ‘I think’ in this case.”</strong> Senior consultant, 20 years, on an answer from an outdated release note.",
+                "<strong>“It would be great if Elly recognised the page I'm on and gave concrete answers.”</strong> The same participant, unprompted.",
+                "<strong>“I got a lot of texts with hints about where I can find information; for me it is more like an advertisement for how to get my answers in APplus.”</strong> Team lead, purchase, who wanted a number.",
+                "<strong>“What I have experienced now won't be helpful.”</strong> The same participant, asked whether he would use it.",
+                "<strong>“Normal users would not download the PDF from a link given by Elly.”</strong> Team lead, purchase and sales, six years.",
+                "<strong>“It's cold blue but warm, separated from the main view, which I like. I feel welcomed.”</strong> Consultant, sales; another called the same panel too high-contrast.",
+                "<strong>“Moving topics are invisible for me; they are adverts.”</strong> The same participant, on the animated suggestion carousel.",
+                "<strong>“I don't know, is it a stop button?”</strong> Consultant, warehouse and logistics, then surprised that it did stop Elly mid-thought.",
+                "<strong>“Much better than F1 help, because it is more specific. It is trustworthy.”</strong> Senior consultant, project module, working with ERP since 1995.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "discovery",
+      n: "09",
+      heading: "Discovery and research",
+      standfirst: "Three archetypes for an assistant in software, and a teardown of the one closest to our product.",
+      blocks: [
+        {
+          kind: "points",
+          items: [
+            "<strong>Floating bot.</strong> A corner icon that expands into a panel; cheap to add, easy to ignore.",
+            "<strong>Embedded bot.</strong> Always in the layout; suits products where help is the task.",
+            "<strong>Collapsible panel.</strong> Slides out from the shell on demand; the only fit for an ERP, where the work is the point.",
+          ],
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          folded: true,
+          src: `${S}/audit-aria.png`,
+          hotspots: [
+            { x: 14, y: 23, text: "Switching between suggestions." },
+            { x: 15, y: 50, text: "The chat entry icon on desktop." },
+            { x: 76, y: 35, text: "Navigation on mobile." },
+            { x: 86, y: 30, text: "The chat entry icon on mobile." },
+            { x: 60, y: 86, text: "Early Elly drafts against Aria's states." },
+          ],
+          caption: "Opera's Aria on desktop and mobile, with early Elly drafts against its states.",
         },
       ],
     },
