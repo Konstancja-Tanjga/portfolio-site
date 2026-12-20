@@ -19,9 +19,9 @@ import { documentsExploded } from "./exploded";
  * have no use cases and describe the audiences without personas.
  *
  * Rebuilt 25 October 2026 the Analytics way, then cut a second time the
- * same day: 00 is the sixty-second page with the three decisions as
- * pictures, the tool chain is the sheet in 04, the sign-off screens sit
- * behind one row of tabs, and nothing is said twice. docs/copy-edit/log-dms.md
+ * same day. Since 20 December 2026, 00 is the brief, the three decisions
+ * as pictures are 01, the tool chain is the sheet in 03, the sign-off
+ * screens sit behind one row of tabs, and nothing is said twice. docs/copy-edit/log-dms.md
  * has the cuts.
  */
 const S = "/work/applus-documents/screens";
@@ -112,7 +112,7 @@ export const dms: CaseStudy = {
             {
               key: "The one number to move",
               value:
-                "Searches that return nothing. I will measure them after release; there is no result yet.",
+                "Searches that return nothing, measured after release. No result yet.",
             },
             {
               key: "My role",

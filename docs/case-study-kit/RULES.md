@@ -47,7 +47,10 @@ in it; a chapter is never renamed to sound bigger.
 | 12 | Evidence | `stats` + `video` clips | What was measured, what was recorded. A result that was not measured is not stated. |
 | 13 | What I would do differently | `joint` | A question set large, joined to its answers. A second `joint` for "What I will measure". |
 
-Chapters are numbered in reading order, 00 upwards, with no gaps. The Figma
+Chapters are numbered in reading order, 00 upwards, with no gaps. Below
+the use cases, the reference chapters (07 to 12) may follow the order the
+project ran in: Documents shows its prototypes before its discovery, and
+Elly its study, which is its evidence, before its discovery. The Figma
 walls keep their old frame numbers; a study's header comment says so.
 
 ### Lead, metadata, and "In short" say different things
@@ -152,7 +155,8 @@ and can still be checked step by step.
   source. "Thirteen sessions of 45 minutes" needs the research log.
 - Role and team as they were. "Team of two" where it was two. A title is
   the title on the contract.
-- Period and team on every study, as a row in "In short".
+- Period and team on every study: in the metadata strip, or as the last
+  row of "In short" when the strip has no Team row.
 
 ## 7. Do
 

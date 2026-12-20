@@ -11,14 +11,15 @@ import type { CaseStudy } from "./types";
  * participants, 13 sessions of 45 minutes, 14–25 April 2025), the scores, the
  * panel widths and the 331 prototype interactions. Nothing is rounded up.
  *
- * Rebuilt on 25 October 2026 the Analytics way: chapter 00 with decision
- * shots, the tools as a sheet, the study in one chapter, the live product
+ * History: rebuilt on 25 October 2026 the Analytics way, with chapter 00
+ * holding the decision shots, the tools as a sheet, the study in one chapter, the live product
  * behind tabs. Cut again the same day to nine chapters; the exploration
  * now lives only on the sheet. See docs/copy-edit/log-elly.md.
  *
  * Reordered on 20 December 2026 after the Analytics pilot: the problem and
  * the user first, the decisions and the screens next, the study and the
- * discovery last.
+ * discovery last. The study is this product's evidence, so it comes before
+ * the discovery that preceded it. Ten chapters, 00 to 09.
  */
 const S = "/work/elly-ai-assistant/screens";
 const D = "/work/elly-ai-assistant/device";
@@ -105,7 +106,7 @@ export const elly: CaseStudy = {
             {
               key: "The one number to move",
               value:
-                "Trust. It scored lowest in the study, 2 to 3.5 out of 5 for five of 13 people. After a later study, users rate each answer from 1 to 5.",
+                "Trust, the lowest score in the study: 2 to 3.5 out of 5 for five of 13 people. After a later study, users rate each answer from 1 to 5.",
             },
             {
               key: "My role",
@@ -115,7 +116,7 @@ export const elly: CaseStudy = {
             {
               key: "Outcome",
               value:
-                "Shipped. In the study, 13 of 13 people found Elly unprompted, and 12 of 13 would use it again. Trust scored lowest.",
+                "Shipped. In the study, 13 of 13 people found Elly unprompted, and 12 of 13 would use it again.",
             },
           ],
         },
@@ -176,7 +177,7 @@ export const elly: CaseStudy = {
     {
       id: "how-i-worked",
       n: "03",
-      heading: "How I worked",
+      heading: "How I work",
       standfirst: "One assistant through the tools it passed, on FOX v2.2 before Code Connect: the sidebar component set in Figma was the contract.",
       blocks: [
         {
@@ -354,7 +355,7 @@ export const elly: CaseStudy = {
                 {
                   kind: "video",
                   src: "/work/elly-ai-assistant/elly-help.mp4",
-                  title: "Elly Help in APplus — Asseco Solutions product film",
+                  title: "Elly Help in APplus, the Asseco Solutions product film",
                   poster: "/work/elly-ai-assistant/video-poster.jpg",
                   caption: "The vendor's product film, four minutes, in German; the English subtitles are my translation.",
                   subtitles: {
