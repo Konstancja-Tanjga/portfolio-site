@@ -26,7 +26,7 @@ export const bi: CaseStudy = {
   title: "APplus Analytics",
   what: "Business intelligence for an ERP platform, designed from zero",
   lead:
-    "A standalone BI platform inside APplus ERP: a data warehouse and the analytics application on top of it. It replaced the external BI tool APplus customers had used for their reporting until then.",
+    "A standalone BI platform inside APplus ERP: a data warehouse and the analytics application on top of it. It replaced the BI tool from dev3, an outside vendor, that APplus customers had used for their reporting until then.",
   status: { state: "live" },
   group: "product",
   cover: {
@@ -74,12 +74,12 @@ export const bi: CaseStudy = {
             {
               key: "The problem",
               value:
-                "People could not question a number in the ERP. They exported it to Excel or an external BI tool and lost the trail to its source.",
+                "People could not question a number in the ERP. They exported it to Excel or to the dev3 tool and lost the trail to its source.",
             },
             {
               key: "Why it is worth solving",
               value:
-                "Asseco paid dev3, an outside vendor, for this module. Built in-house, it costs less and keeps users in one ecosystem, on one design system.",
+                "Asseco paid dev3 for its BI tool. Built in-house, it costs less and keeps users in one ecosystem, on one design system.",
             },
             {
               key: "The user",
