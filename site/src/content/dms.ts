@@ -2,8 +2,9 @@ import type { CaseStudy } from "./types";
 import { documentsExploded } from "./exploded";
 
 /**
- * Chapter numbers are this page's own, 00–08, in the same skeleton as
- * APplus Analytics (bi.ts). The Figma wall these chapters came from is the
+ * Chapter numbers are this page's own, 00–10, in the same order as
+ * APplus Analytics (bi.ts) since 20 December 2026: the problem and the user
+ * first, research, the design system, and the handoff below. The Figma wall these chapters came from is the
  * Documents page of the portfolio file, frames 12–22 with 18a.
  *
  * The words are text, not pictures of text. The wall used to be thirteen PNG
@@ -84,15 +85,58 @@ export const dms: CaseStudy = {
                 "Versions, metadata, search, permissions, and retention for the documents an ERP produces and receives.",
             },
             {
-              key: "Problem",
+              key: "The problem",
               value:
-                "Documents lived in network drives and mail threads, outside the ERP that produced them.",
+                "Documents lived in network drives and mail threads, outside the ERP that produced them and the rules that govern them.",
+            },
+            {
+              key: "Why it is worth solving",
+              value:
+                "German law (GoBD) requires a company to keep its business documents and show what happened to each one. A network drive cannot.",
+            },
+            {
+              key: "The user",
+              value:
+                "People at mid-sized and large manufacturers who file and find documents, the administrators who set the rules, and external partners.",
+            },
+            {
+              key: "How they solve it today",
+              value:
+                "They save files to network drives, send them by e-mail, and look for one by browsing folders of tens of thousands.",
+            },
+            {
+              key: "One constraint",
+              value:
+                "Retention law: a document under retention cannot simply be deleted, and every state must hold up when an auditor walks it.",
+            },
+            {
+              key: "The one number to move",
+              value:
+                "Searches that return nothing. I will measure them after release; there is no result yet.",
             },
             {
               key: "My role",
               value:
                 "The only designer: the shape of the product, the flows, the competitive analysis, the Figma Make prototypes, sign-off against every requirement, review of every build.",
             },
+            {
+              key: "Outcome",
+              value:
+                "A paper trail an auditor can walk in either direction; six SME sessions before specification; the patterns this product needed went into FOX and came back at a pinned version.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "decisions",
+      n: "01",
+      heading: "Three decisions",
+      standfirst: "Each decision, with the screen that shows it. The chapters below argue them.",
+      blocks: [
+        {
+          kind: "brief",
+          rows: [
             {
               key: "Decision 1",
               value:
@@ -111,18 +155,13 @@ export const dms: CaseStudy = {
                 "Every frame carries a REQ identifier, its requirement text, and a dated sign-off, so a frame names its requirement and a requirement finds its frame.",
               shot: { frame: "macbook", src: `${D}/documentation-1600.webp`, alt: "A documented frame with its Jira link, acceptance criteria, and sign-off", to: "#sign-off" },
             },
-            {
-              key: "Outcome",
-              value:
-                "A paper trail an auditor can walk in either direction; six SME sessions before specification; the patterns this product needed went into FOX and came back at a pinned version.",
-            },
           ],
         },
       ],
     },
     {
       id: "what-it-is",
-      n: "01",
+      n: "02",
       heading: "What it is",
       maxim:
         "Finding a file is a permissions problem, deleting one is a compliance problem, and a search box solves neither.",
@@ -145,99 +184,10 @@ export const dms: CaseStudy = {
       ],
     },
     {
-      id: "discovery",
-      n: "02",
-      heading: "Discovery and research",
-      standfirst:
-        "Business requirements from the stakeholders, then six sessions with internal subject-matter experts, before anything was specified.",
-      blocks: [
-        {
-          kind: "points",
-          items: [
-            "<strong>Three questions first.</strong> What kinds of documents move through the system, who exchanges them with whom, and where things go wrong today.",
-            "<strong>A competitor annotated in place</strong>: where the actions sit, how many clicks reach a document, which choices break under retention law.",
-            "<strong>Decisions borrowed, not styling</strong>, from products with dense data, many roles, and long lists.",
-          ],
-        },
-        {
-          kind: "shot",
-          width: "wall",
-          src: `${S}/ref-finance-app.png`,
-          hotspots: [
-            { x: 19, y: 18, text: "Open tasks counted per company before anything is offered to do." },
-            { x: 63, y: 25, text: "A landing surface summarises state before it offers actions." },
-            { x: 67, y: 72, text: "A table readable at a few hundred rows, set for the archive, not the demo." },
-          ],
-          caption: "A finance tool: tasks counted first, then an inbox table of invoices.",
-        },
-      ],
-    },
-    {
-      id: "prototypes",
+      id: "how-i-work",
       n: "03",
-      heading: "Prototypes",
-      standfirst:
-        "Disagreements happened in the Figma Make prototype, one step before REQ identifiers and sign-off made them expensive.",
-      blocks: [
-        {
-          kind: "tabs",
-          label: "Three walks through the dossier prototype",
-          items: [
-            {
-              label: "A dossier",
-              blocks: [
-                {
-                  kind: "video",
-                  clip: true,
-                  frame: "macbook",
-                  width: "wall",
-                  src: `${C}/dossier-details.mp4`,
-                  poster: `${C}/dossier-details.webp`,
-                  title: "A dossier and what defines it",
-                  caption: "Company 466 and what defines it: CompanyID, the 16 document types it accepts, its sub-dossier types.",
-                },
-              ],
-            },
-            {
-              label: "Down to a document",
-              blocks: [
-                {
-                  kind: "video",
-                  clip: true,
-                  frame: "macbook",
-                  width: "wall",
-                  src: `${C}/dossier-to-document.mp4`,
-                  poster: `${C}/dossier-to-document.webp`,
-                  title: "From a dossier down to a document, and back up",
-                  caption: "Company 466, a Customer Invoice File, invoice CI-2026-008874, and its Dossiers tab listing the five dossiers that hold it.",
-                },
-              ],
-            },
-            {
-              label: "Nested search",
-              blocks: [
-                {
-                  kind: "video",
-                  clip: true,
-                  frame: "macbook",
-                  width: "wall",
-                  src: `${C}/dossier-search-nested.mp4`,
-                  poster: `${C}/dossier-search-nested.webp`,
-                  title: "Search and filters across nested dossiers",
-                  caption: "Scope switched to Nested: a search for Northwind reaches the sub-dossiers, each match saying which property matched.",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "design-system",
-      n: "04",
-      heading: "Design system",
-      standfirst:
-        "I lead FOX, so on this product I was both a consumer of the system and its maintainer.",
+      heading: "How I work",
+      standfirst: "One requirement, from the specification to the reviewed build.",
       blocks: [
         {
           kind: "sheet",
@@ -265,12 +215,11 @@ export const dms: CaseStudy = {
             ],
           },
         },
-        { kind: "exploded", screen: documentsExploded },
       ],
     },
     {
       id: "sign-off",
-      n: "05",
+      n: "04",
       heading: "Design and sign-off",
       maxim: "A frame without an identifier is an opinion. A frame with one is a commitment somebody can check.",
       standfirst:
@@ -358,8 +307,106 @@ export const dms: CaseStudy = {
       ],
     },
     {
-      id: "handoff",
+      id: "prototypes",
+      n: "05",
+      heading: "Prototypes",
+      standfirst:
+        "Disagreements happened in the Figma Make prototype, one step before REQ identifiers and sign-off made them expensive.",
+      blocks: [
+        {
+          kind: "tabs",
+          label: "Three walks through the dossier prototype",
+          items: [
+            {
+              label: "A dossier",
+              blocks: [
+                {
+                  kind: "video",
+                  clip: true,
+                  frame: "macbook",
+                  width: "wall",
+                  src: `${C}/dossier-details.mp4`,
+                  poster: `${C}/dossier-details.webp`,
+                  title: "A dossier and what defines it",
+                  caption: "Company 466 and what defines it: CompanyID, the 16 document types it accepts, its sub-dossier types.",
+                },
+              ],
+            },
+            {
+              label: "Down to a document",
+              blocks: [
+                {
+                  kind: "video",
+                  clip: true,
+                  frame: "macbook",
+                  width: "wall",
+                  src: `${C}/dossier-to-document.mp4`,
+                  poster: `${C}/dossier-to-document.webp`,
+                  title: "From a dossier down to a document, and back up",
+                  caption: "Company 466, a Customer Invoice File, invoice CI-2026-008874, and its Dossiers tab listing the five dossiers that hold it.",
+                },
+              ],
+            },
+            {
+              label: "Nested search",
+              blocks: [
+                {
+                  kind: "video",
+                  clip: true,
+                  frame: "macbook",
+                  width: "wall",
+                  src: `${C}/dossier-search-nested.mp4`,
+                  poster: `${C}/dossier-search-nested.webp`,
+                  title: "Search and filters across nested dossiers",
+                  caption: "Scope switched to Nested: a search for Northwind reaches the sub-dossiers, each match saying which property matched.",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "discovery",
       n: "06",
+      heading: "Discovery and research",
+      standfirst:
+        "Business requirements from the stakeholders, then six sessions with internal subject-matter experts, before anything was specified.",
+      blocks: [
+        {
+          kind: "points",
+          items: [
+            "<strong>Three questions first.</strong> What kinds of documents move through the system, who exchanges them with whom, and where things go wrong today.",
+            "<strong>A competitor annotated in place</strong>: where the actions sit, how many clicks reach a document, which choices break under retention law.",
+            "<strong>Decisions borrowed, not styling</strong>, from products with dense data, many roles, and long lists.",
+          ],
+        },
+        {
+          kind: "shot",
+          width: "wall",
+          src: `${S}/ref-finance-app.png`,
+          hotspots: [
+            { x: 19, y: 18, text: "Open tasks counted per company before anything is offered to do." },
+            { x: 63, y: 25, text: "A landing surface summarises state before it offers actions." },
+            { x: 67, y: 72, text: "A table readable at a few hundred rows, set for the archive, not the demo." },
+          ],
+          caption: "A finance tool: tasks counted first, then an inbox table of invoices.",
+        },
+      ],
+    },
+    {
+      id: "design-system",
+      n: "07",
+      heading: "Design system",
+      standfirst:
+        "I lead FOX, so on this product I was both a consumer of the system and its maintainer.",
+      blocks: [
+        { kind: "exploded", screen: documentsExploded },
+      ],
+    },
+    {
+      id: "handoff",
+      n: "08",
       heading: "Handoff",
       standfirst:
         "Three requirements were in the tokens and templates from the start, never per screen.",
@@ -376,7 +423,7 @@ export const dms: CaseStudy = {
     },
     {
       id: "after-development",
-      n: "07",
+      n: "09",
       heading: "After development",
       standfirst:
         "What is left to check: that every state tells the truth about the document behind it, whether deleted, restored, hidden, or versioned.",
@@ -451,7 +498,7 @@ export const dms: CaseStudy = {
     },
     {
       id: "results",
-      n: "08",
+      n: "10",
       heading: "What it adds up to",
       blocks: [
         {
