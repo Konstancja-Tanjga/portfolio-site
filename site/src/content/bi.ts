@@ -54,7 +54,7 @@ export const bi: CaseStudy = {
     },
     { label: "Team", value: "Seven: three developers, a requirements engineer, QA, a PM, and me" },
     { label: "Period", value: "January to September 2026" },
-    { label: "Launch", value: "Presented at Vision Days on 22 September 2026; generally available from October 2026" },
+    { label: "Launch", value: "Generally available from October 2026" },
     { label: "Product context", value: "APplus: ERP-System des Jahres, Gold in the User Experience category, 2025 and 2026" },
   ],
   chapters: [
@@ -262,7 +262,7 @@ export const bi: CaseStudy = {
               { drawing: "nexus", tool: "Nexus", mark: "sonatype", file: "package", title: "Six products move a version", body: "A component changes where it runs." },
               { drawing: "merge", lines: ["Storybook", "Design QA against the REQ", "Reviewed on the build, by me"], tool: "GitHub", mark: "github", file: "pull request", title: "Reviewed on the running build", body: "Every pull request that changes a screen." },
               { drawing: "code", tool: "Claude Code", mark: "claude", file: "Figma MCP", title: "The file follows the code", body: "An accepted deviation is written back into the frame over MCP." },
-              { drawing: "shipped", tool: "APplus", mark: "", file: "Analytics", title: "Shipped", body: "Vision Days, 22 September 2026; generally available from October." },
+              { drawing: "shipped", tool: "APplus", mark: "", file: "Analytics", title: "Shipped", body: "Generally available from October 2026." },
             ],
             block: [
               ["Sheet", "How I worked on Analytics"],
