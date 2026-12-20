@@ -66,7 +66,7 @@ export const flowLogistics: CaseStudy = {
             {
               key: "Why it is worth solving",
               value:
-                "In automotive, a defective batch must be traced and held for Quality. A report nobody follows up is the last one a worker writes.",
+                "In automotive, a defective batch must be traced and held for Quality. A report nobody answers puts workers off reporting the next one.",
             },
             {
               key: "The user",

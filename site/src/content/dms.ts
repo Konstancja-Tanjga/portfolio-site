@@ -2,7 +2,7 @@ import type { CaseStudy } from "./types";
 import { documentsExploded } from "./exploded";
 
 /**
- * Chapter numbers are this page's own, 00–10, in the same order as
+ * Chapter numbers are this page's own, 00–09, in the same order as
  * APplus Analytics (bi.ts) since 20 December 2026: the problem and the user
  * first, research, the design system, and the handoff below. The Figma wall these chapters came from is the
  * Documents page of the portfolio file, frames 12–22 with 18a.
@@ -92,7 +92,7 @@ export const dms: CaseStudy = {
             {
               key: "Why it is worth solving",
               value:
-                "German law (GoBD) requires a company to keep its business documents and show what happened to each one. A network drive cannot.",
+                "It cuts cost, keeps documents in the APplus ecosystem, and meets German law (GoBD), which asks for a trail for every document.",
             },
             {
               key: "The user",
@@ -492,22 +492,6 @@ export const dms: CaseStudy = {
                 ],
               },
             },
-          ],
-        },
-      ],
-    },
-    {
-      id: "results",
-      n: "10",
-      heading: "What it adds up to",
-      blocks: [
-        {
-          kind: "joint",
-          question: "What will I measure after release, and how?",
-          answers: [
-            "<strong>Whether documents left the drives.</strong> With the researcher, back to the people from discovery.",
-            "<strong>Whether retrieval works.</strong> Which searches return nothing.",
-            "<strong>Whether hand-offs hold.</strong> Where hand-offs between companies stall; findings into the backlog under the same REQ structure.",
           ],
         },
       ],

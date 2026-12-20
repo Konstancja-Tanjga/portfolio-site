@@ -80,12 +80,12 @@ export const elly: CaseStudy = {
             {
               key: "Why it is worth solving",
               value:
-                "A consultant who repeats a wrong answer passes it on to a customer. The user must see where each answer comes from.",
+                "Consultants take too long to answer, and the processes and the documentation are complex. Users need an answer here and now.",
             },
             {
               key: "The user",
               value:
-                "APplus users in Flow mode, and the consultants and solution architects who answer customers' questions about the product.",
+                "APplus users who need help while they work in the ERP.",
             },
             {
               key: "How they solve it today",
@@ -105,7 +105,7 @@ export const elly: CaseStudy = {
             {
               key: "The one number to move",
               value:
-                "Trust. It scored lowest in the study: 2 to 3.5 out of 5 for five of the 13 people.",
+                "Trust. It scored lowest in the study, 2 to 3.5 out of 5 for five of 13 people. After a later study, users rate each answer from 1 to 5.",
             },
             {
               key: "My role",
@@ -211,13 +211,15 @@ export const elly: CaseStudy = {
       standfirst: "Six states for one question; five of them are where the user decides whether to trust the sixth.",
       blocks: [
         {
-          kind: "set",
-          size: "phone",
-          items: [
-            { src: `${S}/text-question.png`, caption: "The question typed." },
-            { src: `${S}/text-thinking.png`, caption: "Elly thinking." },
-            { src: `${S}/text-answer.png`, caption: "The answer, markers [1] and [2], Resources collapsed." },
-          ],
+          kind: "beside",
+          html:
+            "<p><strong>One panel, from the greeting to an answer with its sources.</strong> The prototype on a phone, played through.</p><ul><li><strong>A question typed</strong> under the greeting and the suggested prompts.</li><li><strong>The answer</strong> carries a marker at each claim; Resources names the documents.</li><li><strong>The scope answer</strong> says what Elly can know: documentation only, Flow mode only, no history saved.</li><li><strong>Each failure</strong> says what happened and what to do next.</li></ul>",
+          video: {
+            src: "/work/elly-ai-assistant/text-mode.mp4",
+            poster: "/work/elly-ai-assistant/text-mode.webp",
+            title: "Elly text mode on a phone: questions, answers with sources, and the error states",
+          },
+          caption: "Text mode on the phone, in the prototype.",
         },
         {
           kind: "usecase",
@@ -267,9 +269,9 @@ export const elly: CaseStudy = {
           video: {
             src: "/work/elly-ai-assistant/voice-mode.mp4",
             poster: "/work/elly-ai-assistant/voice-mode.webp",
-            title: "Elly voice mode on a phone, from the greeting to Finish",
+            title: "Elly voice mode on a phone: the microphone, the consent line, Elly listening, Finish",
           },
-          caption: "Voice mode on the phone, in the prototype.",
+          caption: "Voice mode on the phone, animated from the prototype's screens: the microphone tapped, Elly listening, Finish back to text.",
         },
       ],
     },
