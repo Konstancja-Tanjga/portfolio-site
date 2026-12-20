@@ -17,11 +17,15 @@ import type { CaseStudy } from "./types";
  *
  * "Before" is https://nadlesnym.pl (WordPress and Kubio), measured and
  * captured on 12 December 2026 with Playwright at 1440 by 900 and 390 by
- * 844, at 2x. "After" is the prototype at commit 909f8df of the private
- * repository, served locally, at the same sizes; the fabric clip is a screen
- * recording of the same page. Photographs of finished work on the new site
- * are stand-ins from Pexels until the client's own arrive, and the captions
- * say so. Every number has its source in docs/copy-edit/log-studiobukle.md.
+ * 844, at 2x. "After" is the site at commit 6d53d40 of
+ * Konstancja-Tanjga/studiobukle (18 December 2026, with the client's
+ * corrections of 17 December applied), served locally, at the same sizes.
+ * Contact, process, and the try-on tool are from commit 909f8df of the
+ * earlier private repository, Konstancja-Tanjga/studiobukle-prywatne,
+ * because those parts did not change. The fabric clip is from 909f8df too:
+ * it shows the earlier set of 22 swatches, and its caption names none of
+ * them. The photographs of finished work are the client's own. Every number has its source in
+ * docs/copy-edit/log-studiobukle.md.
  * Nothing about use was measured, so the Outcome row says what was
  * delivered, and that use is not measured.
  */
@@ -40,7 +44,7 @@ export const studiobukle: CaseStudy = {
     kicker: "CLIENT WORK · NAME, IDENTITY, AND WEBSITE",
     headline: ["An upholstery", "studio"],
     subline: "from four rounds of directions to a fabric on a chair in 3D",
-    stamp: "NAMING · BRAND BOOK · ONE PAGE · FABRICS IN 3D · LABELS",
+    stamp: "NAMING · BRAND BOOK · FIVE PAGES · FABRICS IN 3D · LABELS",
     credit: "Name, identity, design, and direction · Built with Claude · 2026",
     org: "studiobukle",
     art: { src: `${C}/00-cover.jpg` },
@@ -52,7 +56,7 @@ export const studiobukle: CaseStudy = {
     { label: "Made with", value: "HTML, CSS, and JavaScript, no framework. three.js for the fabrics in 3D" },
     { label: "Live", value: "studiobukle.pl", href: "https://studiobukle.pl" },
     { label: "Before", value: "nadlesnym.pl, a WordPress site. Its screens are in chapter 01" },
-    { label: "Screens", value: "In Polish, as on the site. Photographs of finished work are stand-ins until the client's own arrive" },
+    { label: "Screens", value: "In Polish, as on the site. The photographs of finished work are the client's own" },
     { label: "Period", value: "December 2026" },
   ],
   chapters: [
@@ -84,7 +88,7 @@ export const studiobukle: CaseStudy = {
             {
               key: "Decision 1",
               value: "The page is one scroll. The right half always shows the work that the visitor is reading about.",
-              shot: { src: `${C}/new-desk-areas.jpg`, alt: "Restoration on the left, a restored armchair on the right", to: "#full-height" },
+              shot: { src: `${C}/new-desk-areas.jpg`, alt: "Restoration on the left, a green upholstered bench from her finished work on the right", to: "#full-height" },
             },
             {
               key: "Decision 2",
@@ -98,7 +102,7 @@ export const studiobukle: CaseStudy = {
             },
             {
               key: "Outcome",
-              value: "The client chose the name and the direction. The site is online and waits for her photographs and texts. Use is not measured yet.",
+              value: "The client chose the name and the direction. The site is online, with her photographs, her texts, and two reviews from her clients. Use is not measured yet.",
             },
             {
               key: "Period and team",
@@ -301,9 +305,9 @@ export const studiobukle: CaseStudy = {
           kind: "shot",
           width: "wall",
           src: `${C}/new-desk-areas.jpg`,
-          caption: "After, on a desktop: the visitor reads about restoration, and the right half shows a restored armchair.",
+          caption: "After, on a desktop: the visitor reads about restoration, and the right half shows the studio's finished work.",
           hotspots: [
-            { x: 20, y: 42, text: "Four areas of work, one at a time: restoration, furniture to order, window dressing, and fabrics." },
+            { x: 20, y: 57, text: "Three areas of work, one at a time: restoration, furniture to order, and window and interior dressing. Each leads to a page of its own." },
             { x: 72, y: 45, text: "When the next area scrolls in, its picture rolls down like a Roman blind, with a brass line on the edge.", side: "left" },
           ],
         },
@@ -311,16 +315,17 @@ export const studiobukle: CaseStudy = {
           kind: "shot",
           width: "wall",
           src: `${C}/new-desk-cases.jpg`,
-          caption: "Finished work: a slider compares before and after. The photographs are stand-ins until the client's own arrive.",
+          caption: "Finished work in the client's own photographs: five projects on the home page, one at a time.",
           hotspots: [
-            { x: 57, y: 50, text: "Drag to compare. The pair here is a stand-in from a photo library.", side: "left" },
-            { x: 20, y: 70, text: "Each project names the scope, the fabric, and the interior designer." },
+            { x: 52, y: 6, text: "Her own photograph. The counter shows one of five." },
+            { x: 20, y: 42, text: "Each project names the scope and the fabric." },
           ],
         },
         {
           kind: "points",
           items: [
             "<b>A phone has its own layout.</b> On a phone, a fixed picture took half the screen from the text. The client said that it did not work, so the phone shows the video at the top and carousels below it.",
+            "<b>Before and after waits for pairs.</b> The slider and the switch are built, and they stay off until the client has photographs from before the work.",
           ],
         },
         {
@@ -329,7 +334,7 @@ export const studiobukle: CaseStudy = {
           items: [
             { src: `${C}/new-phone-hero.jpg`, caption: "After, on a phone: her video at the top, then one sentence and the button." },
             { src: `${C}/new-phone-areas.jpg`, caption: "The areas as a carousel with a counter." },
-            { src: `${C}/new-phone-cases.jpg`, caption: "Before and after as a switch, because dragging would fight the carousel." },
+            { src: `${C}/new-phone-cases.jpg`, caption: "Finished work as a carousel, with the scope and the fabric under each photograph." },
             { src: `${C}/new-phone-contact.jpg`, caption: "Contact: WhatsApp first, then a free 30-minute consultation." },
           ],
           caption: "After, on a phone, 390 by 844 px.",
@@ -356,8 +361,8 @@ export const studiobukle: CaseStudy = {
           kind: "points",
           items: [
             "<b>Three models of my own.</b> An armchair, a sofa with a floor lamp, and a window with a Roman blind, built in three.js beside a white wall.",
-            "<b>Patterns at their real scale.</b> A pattern repeats at about 55 cm, as on a roll of fabric. Plain fabrics take the colour of the swatch, with grain, and velvet gets a sheen.",
-            "<b>Filters that a designer uses.</b> 22 swatches, filtered by kind, colour, and pattern. Los caballos is my own watercolour pattern, credited on the swatch.",
+            "<b>Patterns at their real scale.</b> A pattern repeats at about 55 cm, as on a roll of fabric. Plain fabrics take the colour of the swatch, with grain, and velour gets a sheen.",
+            "<b>Filters that a designer uses.</b> 76 swatches, filtered by kind, colour, and pattern. Most are from the collections of the producers the client works with. Los caballos is my own watercolour pattern, credited on the swatch.",
             "<b>Nothing breaks without WebGL.</b> The tabs disappear, and the photograph of the swatch stays.",
           ],
         },
@@ -402,7 +407,7 @@ export const studiobukle: CaseStudy = {
           kind: "tabs",
           label: "For designers",
           items: [
-            { label: "Finished work", blocks: [{ kind: "shot", width: "wall", src: `${C}/new-desk-all-cases.jpg`, caption: "All finished work, with filters and their counts. The photographs are stand-ins." }] },
+            { label: "Finished work", blocks: [{ kind: "shot", width: "wall", src: `${C}/new-desk-all-cases.jpg`, caption: "All finished work, 36 projects, with filters and their counts." }] },
             { label: "Contact", blocks: [{ kind: "shot", width: "wall", src: `${C}/new-desk-contact.jpg`, caption: "Contact: WhatsApp, the form, and the place for her calendar." }] },
             { label: "Process", blocks: [{ kind: "shot", width: "wall", src: `${C}/new-desk-process.jpg`, caption: "How the work goes, in two versions: the studio makes the designer's project, or designs it with them." }] },
           ],
@@ -417,15 +422,53 @@ export const studiobukle: CaseStudy = {
 
     /* ---------------------------------------------------------------- 08 */
     {
-      id: "differently",
+      id: "corrections",
       n: "08",
+      heading: "Her corrections, applied",
+      maxim: "A site for a craft is finished when the craft is on it: her photographs, her words, her fabrics.",
+      standfirst: "On 17 December 2026 the client sent her photographs, her texts, and a list of corrections. Each one became a change of its own, merged on 17 and 18 December.",
+      blocks: [
+        {
+          kind: "points",
+          items: [
+            "<b>Her own work.</b> 58 of her photographs became 36 projects, and the stand-ins are gone. The home page shows five of them.",
+            "<b>A page for each area.</b> Restoration, furniture to order, and window and interior dressing each got a page, with her categories and her photographs. Where she had no photographs yet, simple drawings show the shapes, and nothing pretends to be finished work.",
+            "<b>Her words.</b> Her own text in About me, her portrait, and two reviews from her clients in place of the empty quotes. The scan of her diploma stays off the page.",
+            "<b>Her fabrics.</b> Velour in place of velvet, and new kinds for wool and for abstract patterns. The swatches went from 22 to 76, and the new ones come from the collections of the producers she works with.",
+            "<b>No notes to fill in.</b> I removed every “to be completed” and “coming soon” note. An empty field is now hidden.",
+            "<b>Two small fixes.</b> The loop under the logo now lies on the progress line, and the Roman blind in 3D lost a bracket that it does not have.",
+          ],
+        },
+        {
+          kind: "set",
+          size: "wide",
+          items: [
+            { src: `${C}/new-desk-renovation.jpg`, caption: "Restoration: modern and mid-century furniture, in her photographs." },
+            { src: `${C}/new-desk-to-order.jpg`, caption: "Furniture to order, one category after another." },
+            { src: `${C}/new-desk-decor.jpg`, caption: "Window and interior dressing: five curtain headings, each drawn." },
+          ],
+          caption: "The three area pages added after her corrections, on a desktop.",
+        },
+        {
+          kind: "shot",
+          src: `${C}/new-desk-reviews.jpg`,
+          caption: "Reviews from two of her clients, in English, as they wrote them.",
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------- 09 */
+    {
+      id: "differently",
+      n: "09",
       heading: "What I would do differently",
       blocks: [
         {
           kind: "joint",
           question: "What would make the next project faster and easier to judge?",
           answers: [
-            "Ask for the client's own photographs before the design. The finished work on the site still shows stand-ins.",
+            "Ask for the client's own photographs and texts before the design. They arrived after the layout was set, and 58 photographs had to be sorted into 36 projects.",
+            "Ask for photographs from before the work, too. The before and after slider is built and waits for them.",
             "Count the enquiries from the old site first, so that the new site can show a change.",
             "Check the domain before the name is final. Our first choice, bukle.pl, was taken.",
           ],
