@@ -79,7 +79,7 @@ export const bi: CaseStudy = {
             {
               key: "Why it is worth solving",
               value:
-                "Asseco paid dev3 for its BI tool. Built in-house, it costs less and keeps users in one ecosystem, on one design system.",
+                "Asseco paid dev3 for its BI tool. Built in-house, Analytics costs less and keeps users in one ecosystem, on one design system.",
             },
             {
               key: "The user",
@@ -104,7 +104,7 @@ export const bi: CaseStudy = {
             {
               key: "The one number to move",
               value:
-                "Excel exports per controller during the monthly close. I will measure it from the logs after release; there is no result yet.",
+                "Excel exports per controller during the monthly close. Measured from the logs since release; no result yet.",
             },
             {
               key: "My role",

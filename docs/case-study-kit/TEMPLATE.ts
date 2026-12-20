@@ -1,7 +1,9 @@
 /**
  * Case-study template. Copy to site/src/content/<slug>.ts, fill every
  * slot, delete the chapters the project has nothing for. The order is
- * fixed; see RULES.md for what each chapter must say.
+ * fixed (problem and user first, research and handoff below) and the
+ * chapters are numbered in reading order; see RULES.md for what each
+ * chapter must say.
  *
  * Replace every "TODO" string. A slot you cannot fill with a fact on
  * record is deleted, not guessed.
@@ -55,41 +57,25 @@ export const study: CaseStudy = {
         {
           kind: "brief",
           rows: [
-            { key: "Context", value: "TODO" },
-            { key: "Problem", value: "TODO" },
-            { key: "My role and scope", value: "TODO" },
-            { key: "Decision 1", value: "TODO" },
-            { key: "Decision 2", value: "TODO" },
-            { key: "Decision 3", value: "TODO" },
+            { key: "What", value: "TODO" },
+            { key: "The problem", value: "TODO the user's problem" },
+            { key: "Why it is worth solving", value: "TODO for the business and for the user" },
+            { key: "The user", value: "TODO who, by role" },
+            { key: "How they solve it today", value: "TODO the tool or workaround, named" },
+            { key: "One constraint", value: "TODO business or technical" },
+            { key: "Where AI helps", value: "TODO or delete the row" },
+            { key: "The one number to move", value: "TODO and whether it is measured" },
+            { key: "My role", value: "TODO" },
             { key: "Outcome", value: "TODO measured, or 'not measured'" },
-            { key: "Period and team", value: "TODO" },
+            // only when the strip has no Team row
+            { key: "Period and team", value: "TODO or delete the row" },
           ],
         },
       ],
     },
     {
-      id: "what-it-is",
-      n: "01",
-      heading: "What it is",
-      maxim: "TODO one sentence the chapter earns.",
-      standfirst: "TODO what is on this page.",
-      blocks: [
-        { kind: "points", items: ["<strong>TODO claim.</strong> One reason.", "<strong>TODO claim.</strong> One reason."] },
-        {
-          kind: "carousel",
-          items: [{ src: `${D}/home-2400.webp`, frame: "macbook", title: "TODO part", body: "TODO what it is for" }],
-        },
-      ],
-    },
-    {
-      id: "hard-brief",
-      n: "01a",
-      heading: "Why this is a hard brief",
-      blocks: [{ kind: "points", items: ["<strong>TODO hardest constraint first.</strong> Why."] }],
-    },
-    {
       id: "who-for",
-      n: "02",
+      n: "01",
       heading: "Who it is for",
       blocks: [
         {
@@ -111,80 +97,62 @@ export const study: CaseStudy = {
       ],
     },
     {
-      id: "discovery",
+      id: "decisions",
+      n: "02",
+      heading: "Three decisions",
+      standfirst: "Each decision, with the screen that shows it. The chapters below argue them.",
+      blocks: [
+        {
+          kind: "brief",
+          rows: [
+            { key: "Decision 1", value: "TODO", shot: { frame: "macbook", src: `${D}/decision-1-1600.webp`, alt: "TODO", to: "#sign-off" } },
+            { key: "Decision 2", value: "TODO", shot: { frame: "macbook", src: `${D}/decision-2-1600.webp`, alt: "TODO", to: "#use-cases" } },
+            { key: "Decision 3", value: "TODO", shot: { frame: "macbook", src: `${D}/decision-3-1600.webp`, alt: "TODO", to: "#use-cases" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "what-it-is",
       n: "03",
-      heading: "Discovery and research",
+      heading: "What it is",
+      maxim: "TODO one sentence the chapter earns.",
+      standfirst: "TODO what is on this page.",
       blocks: [
-        { kind: "points", items: ["<strong>TODO finding.</strong> Source."] },
-        { kind: "shot", width: "wall", src: `${S}/diagram.png`, folded: true, caption: "TODO what to look at" },
+        {
+          kind: "carousel",
+          items: [{ src: `${D}/home-2400.webp`, frame: "macbook", title: "TODO part", body: "TODO what it is for" }],
+        },
       ],
     },
     {
-      id: "initial-idea",
+      id: "how-i-work",
       n: "04",
-      heading: "What the audit asked",
+      heading: "How I work",
+      standfirst: "TODO one requirement, from where it started to the shipped screen.",
       blocks: [
         {
-          kind: "duo",
-          items: [
-            {
-              src: `${D}/audit-1-2400.webp`,
-              frame: "macbook",
-              caption: "TODO",
-              hotspots: [{ x: 50, y: 40, text: "TODO the question this screen provoked" }],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "prototypes",
-      n: "05",
-      heading: "First prototypes",
-      blocks: [{ kind: "flow", stages: [{ title: "TODO stage", body: "TODO one sentence" }] }],
-    },
-    {
-      id: "design-system",
-      n: "06",
-      heading: "Design system",
-      blocks: [
-        {
-          kind: "evolution",
-          items: [
-            { version: "vX.Y", claim: "TODO one line", sourceOfTruth: "TODO", ships: "TODO who edits, who reimplements", costs: "TODO what it costs", moved: "TODO what moved, or delete" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "screen-architecture",
-      n: "06a",
-      heading: "Screen architecture",
-      blocks: [
-        {
-          kind: "annotated",
-          items: [
-            {
-              id: "01",
-              title: "TODO screen",
-              standfirst: "TODO what this screen sets",
-              shot: { src: `${D}/screen-2400.webp`, frame: "macbook" },
-              rules: [{ id: "R1", text: "TODO rule" }],
-              notes: [{ label: "TODO", body: "TODO" }],
-            },
-          ],
+          kind: "sheet",
+          sheet: {
+            tools: [{ name: "Figma", mark: "figma", what: "TODO" }],
+            stations: [{ tool: "Figma", mark: "figma", file: "TODO", title: "TODO", body: "TODO one sentence", image: { src: `${S}/station-1.png`, alt: "TODO" } }],
+            block: [
+              ["Sheet", "How I worked on TODO"],
+              ["Drawn for", "TODO"],
+            ],
+          },
         },
       ],
     },
     {
       id: "sign-off",
-      n: "07",
+      n: "05",
       heading: "Design and sign-off",
       blocks: [{ kind: "set", items: [{ src: `${D}/final-2400.webp`, frame: "macbook", caption: "TODO" }] }],
     },
     {
       id: "use-cases",
-      n: "08",
+      n: "06",
       heading: "Three use cases",
       maxim: "TODO what the three have in common.",
       standfirst: "One per area. Open a tile and the use case unfolds to the right.",
@@ -228,14 +196,60 @@ export const study: CaseStudy = {
       ],
     },
     {
-      id: "handoff",
+      id: "discovery",
+      n: "07",
+      heading: "Discovery and research",
+      blocks: [
+        { kind: "points", items: ["<strong>TODO finding.</strong> Source."] },
+        { kind: "shot", width: "wall", src: `${S}/diagram.png`, folded: true, caption: "TODO what to look at" },
+      ],
+    },
+    {
+      id: "initial-idea",
+      n: "08",
+      heading: "What the audit asked",
+      blocks: [
+        {
+          kind: "duo",
+          items: [
+            {
+              src: `${D}/audit-1-2400.webp`,
+              frame: "macbook",
+              caption: "TODO",
+              hotspots: [{ x: 50, y: 40, text: "TODO the question this screen provoked" }],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "prototypes",
       n: "09",
+      heading: "First prototypes",
+      blocks: [{ kind: "flow", stages: [{ title: "TODO stage", body: "TODO one sentence" }] }],
+    },
+    {
+      id: "design-system",
+      n: "10",
+      heading: "Design system",
+      blocks: [
+        {
+          kind: "evolution",
+          items: [
+            { version: "vX.Y", claim: "TODO one line", sourceOfTruth: "TODO", ships: "TODO who edits, who reimplements", costs: "TODO what it costs", moved: "TODO what moved, or delete" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "handoff",
+      n: "11",
       heading: "Handoff",
       blocks: [{ kind: "steps", items: [{ n: "01", stage: "TODO", title: "TODO", rule: { label: "Rule", body: "TODO" } }] }],
     },
     {
       id: "evidence",
-      n: "10",
+      n: "12",
       heading: "Evidence",
       blocks: [
         { kind: "stats", items: [{ value: "TODO", label: "TODO with a source" }] },
@@ -244,7 +258,7 @@ export const study: CaseStudy = {
     },
     {
       id: "reflection",
-      n: "11",
+      n: "13",
       heading: "What I would do differently",
       blocks: [
         { kind: "joint", question: "What would I do differently?", answers: ["<strong>TODO.</strong> Why."] },

@@ -86,7 +86,7 @@ export const flowLogistics: CaseStudy = {
             {
               key: "Where AI helps",
               value:
-                "From a photo, voice, or text, the assistant fills type, description, and urgency. The worker checks it, and nothing is sent without them.",
+                "The worker takes a photo or speaks; the assistant turns it into a filled report, so nobody types with gloves on.",
             },
             {
               key: "The one number to move",
