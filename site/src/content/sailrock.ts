@@ -33,7 +33,7 @@ export const sailrock: CaseStudy = {
   what: "A dive planner for the phone that reads the printed tables as a diver does: next greater depth, next longer time, no interpolation",
   lead:
     "I plan dives from two paper tables. SailRock puts them on a phone and keeps their rules.",
-  status: { state: "live" },
+  status: { state: "hidden" },
   group: "practice",
   cover: {
     kicker: "PERSONAL PROJECT · DIVE PLANNING",

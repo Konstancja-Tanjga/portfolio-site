@@ -94,10 +94,7 @@ export function Home() {
             </li>
             <li className="hm-chip">
               <strong>Salesforce</strong>
-              <span>
-                SLDS and Lightning Experience behind APplus;{" "}
-                <Link to="/work/fsc-wealth-management">a Financial Services Cloud concept with Agentforce</Link>
-              </span>
+              <span>SLDS and Lightning Experience behind APplus</span>
             </li>
           </ul>
         </div>

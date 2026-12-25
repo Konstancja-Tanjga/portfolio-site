@@ -26,7 +26,7 @@ export const fsc: CaseStudy = {
   what: "A Salesforce Financial Services Cloud concept in SLDS 2, with Agentforce and a coded prototype",
   lead:
     "Five Lightning screens that get a wealth advisor ready for a client review: home, client, household, financial account, and an Agentforce brief grounded in the record.",
-  status: { state: "live" },
+  status: { state: "hidden" },
   group: "practice",
   cover: {
     kicker: "PERSONAL PROJECT · SALESFORCE FINANCIAL SERVICES CLOUD",

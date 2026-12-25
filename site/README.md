@@ -105,6 +105,9 @@ Held projects are left off the work page and out of the previous/next chain. The
 URL still resolves, so the wall can be sent to someone directly. On release day,
 change `status` to `{ state: "live" }` and drop the PNGs in.
 
+A project taken off the listings with no return date carries
+`status: { state: "hidden" }`. Its URL still resolves, with no notice on the page.
+
 There is no passphrase gate and there should not be one: a client-side check ships
 the content it is hiding inside the JavaScript bundle, and the audience for this
 site will find that within a minute.
