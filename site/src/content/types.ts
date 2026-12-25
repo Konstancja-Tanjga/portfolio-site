@@ -566,9 +566,11 @@ export type Cover = {
  * live — listed (on Work or Practice) and in the build
  * held — finished, published on `until`. Excluded from the production
  *        bundle; visible locally with `npm run dev`.
+ * hidden — taken off the listings with no date to return. The page still
+ *        opens at its own address, with no notice; `live` brings it back.
  */
 export type Status =
-  { state: "live" } | { state: "held"; until: string; why: string };
+  { state: "live" } | { state: "held"; until: string; why: string } | { state: "hidden" };
 
 /**
  * Which band a wall sits in, and so which listing: product, identity, and website are

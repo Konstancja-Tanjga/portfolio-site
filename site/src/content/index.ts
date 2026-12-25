@@ -35,8 +35,9 @@ import type { CaseStudy, Group, Process } from "./types";
  * holds Ogólnopolska Strefa Talentu. `practice` follows the order
  * Konstancja set on 13 December 2026: World of Raptors first, at full width,
  * then in pairs: its sisters World of Sketches and World of Turtles (added on
- * 25 December 2026, at her request), Client 360 beside SailRock, Big Hat beside FOX, and Tinder
- * for Chihuahua beside Futures Thinking. The mentor website led
+ * 25 December 2026, at her request), Big Hat beside FOX, and Tinder for
+ * Chihuahua beside Futures Thinking. Client 360 and SailRock are hidden since
+ * 25 December 2026, at her request. The mentor website led
  * this band from 7 December 2026; on 9 December it moved to its own band,
  * `website`, at her request, because it is client work. studiobukle, added on
  * 12 December 2026, leads that band as the newest client site.
@@ -65,8 +66,8 @@ export const cases: CaseStudy[] = [
   sky,
   sketches, // December 2026, in progress
   turtles, // December 2026
-  fsc,
-  sailrock,
+  fsc, // hidden
+  sailrock, // hidden
   bighat,
   fox,
   chihuahua,
@@ -82,7 +83,8 @@ export const cases: CaseStudy[] = [
 /**
  * What the listings show (Work and Practice) and what gets a link-preview page. A held wall keeps its URL — the reasoning
  * is there and it can be sent to one person — it just isn't advertised
- * until the product it describes is generally available.
+ * until the product it describes is generally available. A hidden wall keeps
+ * its URL in the same way, with no date to return.
  */
 export const published: CaseStudy[] = cases.filter((c) => c.status.state === "live");
 
