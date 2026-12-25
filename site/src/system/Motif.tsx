@@ -10,7 +10,7 @@
  * (pathLength 1), `chart__dots` circles light up, each staggered by
  * inline delay. Drawn in a 520 × 200 box, like the chart.
  */
-export type MotifName = "chart" | "documents" | "chat" | "tokens" | "network" | "kettle" | "report" | "quantifiers";
+export type MotifName = "chart" | "documents" | "chat" | "tokens" | "network" | "kettle" | "report" | "leaf" | "shell" | "quantifiers";
 
 const SAND = "#e3d2ad";
 const FILL = "rgba(227,210,173,0.55)";
@@ -175,6 +175,58 @@ const MOTIFS: Record<Exclude<MotifName, "quantifiers">, () => JSX.Element> = {
         })}
         <g className="chart__dots" fill="none" stroke={SAND} strokeWidth="2">
           <circle cx="440" cy="40" r="16" style={ms(900)} />
+        </g>
+      </>
+    );
+  },
+
+  /** World of Sketches: a leaf drawn to measure, its length and width marked. */
+  leaf() {
+    const veins = [130, 180, 230, 280, 330];
+    return (
+      <>
+        <path className="chart__line" d="M80 100 C130 30 290 20 420 100 C290 180 130 170 80 100 Z" fill="none" stroke={SAND} strokeWidth="2.8" strokeLinejoin="round" pathLength={1} style={ms(600)} />
+        <path className="chart__line" d="M36 104 Q60 100 80 100 L420 100" fill="none" stroke={SAND} strokeWidth="2.2" strokeLinecap="round" pathLength={1} style={ms(1000)} />
+        {veins.map((x, i) => {
+          const r = [26, 34, 34, 28, 18][i];
+          return (
+            <path key={x} className="chart__line" d={`M${x} 100 Q${x + 18} ${100 - r * 0.6} ${x + 40} ${100 - r} M${x} 100 Q${x + 18} ${100 + r * 0.6} ${x + 40} ${100 + r}`} fill="none" stroke={SAND} strokeWidth="1.6" strokeOpacity="0.7" strokeLinecap="round" pathLength={1} style={ms(1300 + i * 110)} />
+          );
+        })}
+        <path className="chart__line" d="M80 184 L420 184 M80 177 L80 191 M420 177 L420 191" fill="none" stroke={SAND} strokeWidth="1.5" strokeOpacity="0.6" pathLength={1} style={ms(1900)} />
+        <path className="chart__line" d="M460 41 L460 159 M453 41 L467 41 M453 159 L467 159" fill="none" stroke={SAND} strokeWidth="1.5" strokeOpacity="0.6" pathLength={1} style={ms(2050)} />
+        <g className="chart__dots" fill={SAND}>
+          <circle cx="80" cy="100" r="4" style={ms(2200)} />
+          <circle cx="420" cy="100" r="4" style={ms(2300)} />
+        </g>
+      </>
+    );
+  },
+
+  /** World of Turtles: a shell from above, five scutes along the spine and four pairs beside them. */
+  shell() {
+    const seams = [190, 236, 284, 330];
+    const rim = Array.from({ length: 24 }, (_, i) => {
+      const a = ((i + 0.5) * Math.PI) / 12;
+      const at = (rx: number, ry: number) => `${(260 + rx * Math.cos(a)).toFixed(1)} ${(100 + ry * Math.sin(a)).toFixed(1)}`;
+      return `M${at(118, 62)} L${at(144, 82)}`;
+    });
+    return (
+      <>
+        <path className="chart__line" d="M116 100 A144 82 0 0 1 404 100 A144 82 0 0 1 116 100 Z" fill="none" stroke={SAND} strokeWidth="2.8" pathLength={1} style={ms(600)} />
+        <path className="chart__line" d="M142 100 A118 62 0 0 1 378 100 A118 62 0 0 1 142 100 Z" fill="none" stroke={SAND} strokeWidth="1.8" pathLength={1} style={ms(850)} />
+        {rim.map((d, i) => (
+          <path key={i} className="chart__line" d={d} fill="none" stroke={SAND} strokeWidth="1.4" strokeOpacity="0.7" pathLength={1} style={ms(1000 + i * 30)} />
+        ))}
+        <path className="chart__line" d="M150 78 L190 84 L213 72 L236 84 L260 72 L284 84 L307 72 L330 84 L370 78 M150 122 L190 116 L213 128 L236 116 L260 128 L284 116 L307 128 L330 116 L370 122" fill="none" stroke={SAND} strokeWidth="1.8" strokeLinejoin="round" pathLength={1} style={ms(1500)} />
+        {seams.map((x, i) => (
+          <path key={x} className="chart__line" d={`M${x} 84 L${x} 116`} fill="none" stroke={SAND} strokeWidth="1.8" pathLength={1} style={ms(1700 + i * 80)} />
+        ))}
+        <path className="chart__line" d="M213 72 L210 43 M260 72 L260 38 M307 72 L310 43 M213 128 L210 157 M260 128 L260 162 M307 128 L310 157" fill="none" stroke={SAND} strokeWidth="1.8" pathLength={1} style={ms(1950)} />
+        <path className="chart__line" d="M402 84 C440 72 462 84 462 100 C462 116 440 128 402 116" fill="none" stroke={SAND} strokeWidth="2.4" strokeLinecap="round" pathLength={1} style={ms(2050)} />
+        <g className="chart__dots" fill={SAND}>
+          <circle cx="446" cy="92" r="3" style={ms(2300)} />
+          <circle cx="446" cy="108" r="3" style={ms(2300)} />
         </g>
       </>
     );
