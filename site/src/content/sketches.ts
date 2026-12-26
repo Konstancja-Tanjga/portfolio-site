@@ -9,9 +9,10 @@ import type { CaseStudy } from "./types";
  * made with Claude. The credit follows the app's own About page
  * (/o-projekcie); change them together.
  *
- * The screens are the app at commit 8e5333d, running locally at 1440 px, in
- * Polish. The herbarium shows sample progress. The clip moves one slider step
- * per frame, so its pace is the film's, not the app's.
+ * The screens are the app at commit 8e5333d, the plan and the herbarium at
+ * e705554, running locally at 1440 px, in Polish. The herbarium shows sample
+ * progress. The clip moves one slider step per frame, so its pace is the
+ * film's, not the app's.
  *
  * Every number has its source in docs/copy-edit/log-sketches.md. The
  * repository is private, so the page links the live site only.
@@ -49,7 +50,7 @@ export const sketches: CaseStudy = {
     { label: "Scope", value: "Course plan, lessons with quizzes, a gallery of my work, an assistant, a herbarium, and a page on the masters" },
     { label: "System", value: "Big Hat 4.9 underneath, with a product layer for type, colour, and the drawings", href: "https://konstancja-tanjga.github.io/bighat-design-system/" },
     { label: "Live", value: "worldofsketches.com", href: "https://www.worldofsketches.com/" },
-    { label: "Period", value: "Since 18 December 2026, in progress; figures as of 25 December 2026" },
+    { label: "Period", value: "Since 18 December 2026, in progress; figures as of 26 December 2026" },
   ],
   chapters: [
     {
@@ -93,7 +94,7 @@ export const sketches: CaseStudy = {
             },
             {
               key: "Outcome",
-              value: "Live, with 7 of 16 modules ready: 35 lessons and 56 instructional drawings. Nothing was measured with other learners.",
+              value: "Live, with 8 of 16 modules ready, the whole path of techniques: 40 lessons and 63 instructional drawings. Nothing was measured with other learners.",
             },
           ],
         },
@@ -218,7 +219,7 @@ export const sketches: CaseStudy = {
           kind: "joint",
           question: "What is still missing?",
           answers: [
-            "<strong>Nine modules.</strong> The last technique, the seven groups of organisms, and the final project.",
+            "<strong>Eight modules.</strong> The seven groups of organisms and the final project.",
             "<strong>The assistant, switched on.</strong> The page and the rules it follows are built; the live site does not run it yet.",
             "<strong>Accounts.</strong> Progress lives in one browser and does not follow me to another.",
           ],
