@@ -1,5 +1,5 @@
 from PIL import Image
-import numpy as np,os,subprocess
+import os,subprocess
 Image.MAX_IMAGE_PIXELS=None
 for d in ('art/france','art/birds','out/birds'): os.makedirs(d,exist_ok=True)
 B=os.path.expanduser('~/Documents/Watercolors')
@@ -16,12 +16,9 @@ out={
  'france/12-tuffeau-dwellings-of-saumur':trim(flat('Tuffeau Dwellings of Saumur.png'),(.004,.006,.006,.004)),
  'birds/05-spoonbills-barbate':trim(flat('*20261023_09531965.png'),(.004,.004,.004,.012)),
  'birds/06-kestrel':flat('pustulka_czyste_tlo.png')}
-for n,f in (('birds/07-griffon-vultures','insta_05_sepy_plowe.png'),('birds/08-great-cormorant','insta_06_kormoran.png')):
-    m=flat(f); a=np.asarray(m).astype(int)
-    # the painting has a neutral paper, the ground a warm beige: red minus blue tells them apart
-    blk=(a[...,0]-a[...,2])<10
-    ys=np.where(blk[:940,60:1020].mean(1)>.35)[0]; xs=np.where(blk[260:900].mean(0)>.35)[0]
-    box=tuple(int(v) for v in (xs[0]+4,ys[0]+4,xs[-1]-3,ys[-1]-3)); print(f,box); out[n]=m.crop(box)
+# scanned upright, so turned to landscape; the trim takes off the scanner's bed
+for n,f,low in (('birds/07-griffon-vultures','Birds_20261229_21493383.png',.024),('birds/08-double-crested-cormorant','Birds_20261229_21514796.png',.012)):
+    out[n]=trim(flat(f).rotate(-90,expand=True),(.012,.026,.004,low))
 s=Image.new('RGB',(2000,840),'#a33')
 for i,(k,m) in enumerate(out.items()):
     m.thumbnail((3200,3200),Image.LANCZOS); m.save(f'art/{k}.jpg',quality=95); t=m.copy(); t.thumbnail((490,400)); s.paste(t,((i%4)*500+5,(i//4)*420+5)); print(k,m.size)

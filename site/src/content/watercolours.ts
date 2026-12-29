@@ -135,7 +135,7 @@ export const watercolours: Category[] = [
       { src: "/watercolours/birds/05-spoonbills-barbate-mockup.jpg", thumb: "/watercolours/birds/05-spoonbills-barbate-mockup-thumb.jpg", title: "Spoonbills, Barbate" },
       { src: "/watercolours/birds/06-kestrel-mockup.jpg", thumb: "/watercolours/birds/06-kestrel-mockup-thumb.jpg", title: "Kestrel" },
       { src: "/watercolours/birds/07-griffon-vultures-mockup.jpg", thumb: "/watercolours/birds/07-griffon-vultures-mockup-thumb.jpg", title: "Griffon vultures" },
-      { src: "/watercolours/birds/08-great-cormorant-mockup.jpg", thumb: "/watercolours/birds/08-great-cormorant-mockup-thumb.jpg", title: "Great cormorant" },
+      { src: "/watercolours/birds/08-double-crested-cormorant-mockup.jpg", thumb: "/watercolours/birds/08-double-crested-cormorant-mockup-thumb.jpg", title: "Double-crested cormorant" },
     ],
   },
   {
