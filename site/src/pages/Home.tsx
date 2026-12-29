@@ -1,4 +1,4 @@
-import type { MouseEvent, RefObject } from "react";
+import type { CSSProperties, MouseEvent, RefObject } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useReveal } from "../system/Reveal";
@@ -10,6 +10,7 @@ import { byGroup, findCase } from "../content";
 import type { CaseStudy } from "../content/types";
 import { asset } from "../system/asset";
 import { offScreen, sheet } from "../home/story";
+import { clients } from "../home/clients";
 import { Sheet } from "../home/Sheet";
 import { QuickNav } from "../components/QuickNav";
 import { JumpBar } from "../components/JumpBar";
@@ -102,17 +103,7 @@ export function Home() {
 
       <Exploded screen={analyticsExploded} />
 
-      <div className="hm-marquee" aria-hidden="true">
-        <div className="hm-marquee__track">
-          {[0, 1].map((k) => (
-            <span key={k} className="hm-marquee__run">
-              {["Enterprise software", "Design systems in code", "Salesforce Lightning", "AI products", "Research every release", "Watercolour", "Birds of prey", "Botanical illustration"].map((w) => (
-                <span key={w} className="hm-marquee__item">{w}</span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
+      <Clients />
 
       {/* The wrapper bounds the sticky bar: it shows while the work is on screen, and leaves with it. */}
       <div className="hm-workwrap">
@@ -200,6 +191,35 @@ export function Home() {
       </section>
       <QuickNav stops={[{ id: "stop-work", label: "Selected work" }, { id: "stop-how", label: "How I work" }, { id: "stop-off", label: "Off screen" }, { id: "stop-contact", label: "Contact" }]} />
     </div>
+  );
+}
+
+/**
+ * The logos run twice, so the strip can loop without a seam. The second run
+ * is a copy for the eye only: a screen reader gets the list once, and with
+ * reduced motion the copy is gone and the logos stand still, wrapped.
+ */
+function Clients() {
+  return (
+    <section className="hm-marquee" aria-label="Companies and clients I have worked with">
+      <div className="hm-marquee__track">
+        {[false, true].map((copy) => (
+          <ul key={String(copy)} className="hm-marquee__run" aria-hidden={copy || undefined}>
+            {clients.map((c) => (
+              <li key={c.name} className="hm-marquee__item">
+                <span
+                  className="hm-marquee__logo"
+                  role="img"
+                  aria-label={c.name}
+                  style={{ "--logo": `url("${asset(c.src)}")`, "--ratio": c.ratio, "--scale": c.scale } as CSSProperties}
+                />
+                {c.text && <span className="hm-marquee__name" aria-hidden="true">{c.text}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
   );
 }
 

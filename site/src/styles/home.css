@@ -307,37 +307,52 @@
   to { transform: none; opacity: 1; }
 }
 
-/* the marquee */
+/* the marquee: logos of companies and clients, in one ink, with room above and below */
 .hm-marquee {
+  --unit: clamp(2.5rem, 3.6vw, 4rem);
+  --gap: clamp(4rem, 8vw, 8.5rem);
+  --edge: 0px;
   margin-top: var(--bh-space-4);
-  padding: var(--bh-space-3) 0;
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
   border-top: 1px solid var(--kt-line);
   border-bottom: 1px solid var(--kt-line);
+  /* solid, so the journey's lines and dust do not run behind the logos */
+  background: var(--kt-ground);
   overflow: hidden;
-  white-space: nowrap;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) + 8%), #000 92%, transparent);
 }
-.hm-marquee__track { display: inline-flex; animation: marquee 48s linear infinite; }
+/* where the scale ruler stands on the left edge, the logos fade out before they reach it */
+@media (min-width: 64.01rem) { .hm-marquee { --edge: 6.5rem; } }
+.hm-marquee__track { display: inline-flex; animation: marquee 80s linear infinite; }
 .hm-marquee:hover .hm-marquee__track { animation-play-state: paused; }
-.hm-marquee__run { display: inline-flex; }
-.hm-marquee__item {
-  display: inline-flex;
+/* never narrower than the window, or a very wide screen would show the end of the loop */
+.hm-marquee__run {
+  display: flex;
+  flex: none;
   align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-marquee__item { display: flex; flex: none; align-items: center; gap: 1rem; margin: 0; padding-inline: calc(var(--gap) / 2); }
+.hm-marquee__logo {
+  display: block;
+  height: calc(var(--unit) * var(--scale));
+  aspect-ratio: var(--ratio);
+  background: var(--kt-ink);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.hm-marquee__name {
   font-family: var(--kt-font-display);
   font-weight: 600;
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-size: calc(var(--unit) * 0.46);
+  line-height: 1.05;
   letter-spacing: -0.01em;
-  color: var(--kt-ink-3);
-  padding-right: 2.2rem;
-}
-.hm-marquee__item::after {
-  content: "";
-  display: inline-block;
-  width: 0.45em;
-  height: 0.45em;
-  margin-left: 2.2rem;
-  border-radius: 50%;
-  background: var(--kt-sand);
+  color: var(--kt-ink);
+  max-width: min-content;
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -359,7 +374,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero__aurora { animation: none; }
-  .hm-marquee__track { animation: none; }
+  .hm-marquee { mask-image: none; }
+  .hm-marquee__track { display: block; animation: none; }
+  .hm-marquee__run { flex-wrap: wrap; justify-content: center; row-gap: var(--gap); min-width: 0; }
+  .hm-marquee__run[aria-hidden] { display: none; }
   .hm-tile__cover { transform: none; transition: none; }
   .hm-numbers > div { opacity: 1; transform: none; transition: none; }
 }
