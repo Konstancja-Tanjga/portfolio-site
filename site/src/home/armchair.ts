@@ -17,11 +17,11 @@ import type { BufferGeometry, Material, Texture } from "three";
 export type Fabric = { src: string; kind: "boucle" | "velour" | "print" };
 export type Armchair = {
   /**
-   * Resolves once the fabric is on the chair; rejects when its image does not
-   * load. `before` runs with the old fabric freshly drawn, the only moment
+   * Resolves to true once the fabric is on the chair, to false when a later
+   * call replaced it; rejects when its image does not load. `before` runs with the old fabric freshly drawn, the only moment
    * a WebGL canvas can be copied.
    */
-  dress(fabric: Fabric, before?: () => void): Promise<void>;
+  dress(fabric: Fabric, before?: () => void): Promise<boolean>;
   /** Radians. */
   turn(angle: number): void;
   resize(): void;
@@ -93,8 +93,8 @@ function plain([r, g, b]: [number, number, number], grain: number): CanvasTextur
   return new CanvasTexture(c);
 }
 
-/** Throws when the browser has no WebGL. */
-export function createArmchair(canvas: HTMLCanvasElement): Armchair {
+/** Throws when the browser has no WebGL. `onLost` runs when the graphics context is lost and does not come back. */
+export function createArmchair(canvas: HTMLCanvasElement, onLost: () => void): Armchair {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -161,6 +161,14 @@ export function createArmchair(canvas: HTMLCanvasElement): Armchair {
     if (!frame && !gone) frame = requestAnimationFrame(() => { frame = 0; renderer.render(scene, camera); });
   };
 
+  // A phone may take the context from a page in the background. three rebuilds
+  // its state when it returns, but this viewer has no loop, so it draws here.
+  let wait = 0;
+  const lost = () => { clearTimeout(wait); wait = window.setTimeout(onLost, 4000); };
+  const restored = () => { clearTimeout(wait); render(); };
+  canvas.addEventListener("webglcontextlost", lost);
+  canvas.addEventListener("webglcontextrestored", restored);
+
   type Dressed = { map: Texture; rgb?: [number, number, number] };
   const wardrobe = new Map<string, Promise<Dressed>>();
   const loader = new TextureLoader();
@@ -187,7 +195,7 @@ export function createArmchair(canvas: HTMLCanvasElement): Armchair {
     async dress(f, before) {
       const mine = ++job;
       const { map, rgb } = await fetchFabric(f);
-      if (gone || mine !== job) return; // a later swatch was chosen meanwhile
+      if (gone || mine !== job) return false; // a later swatch was chosen meanwhile
       if (before) { renderer.render(scene, camera); before(); }
       const velour = f.kind === "velour", boucle = f.kind === "boucle";
       fabric.map = map;
@@ -201,6 +209,7 @@ export function createArmchair(canvas: HTMLCanvasElement): Armchair {
       fabric.specularIntensity = velour ? 0.15 : 0.3;
       fabric.needsUpdate = true;
       renderer.render(scene, camera); // now, so a wipe over it can start at once
+      return true;
     },
     turn(angle) {
       chair.rotation.y = angle;
@@ -222,6 +231,9 @@ export function createArmchair(canvas: HTMLCanvasElement): Armchair {
     dispose() {
       gone = true;
       cancelAnimationFrame(frame);
+      clearTimeout(wait);
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
       scene.traverse((o) => {
         if (o instanceof Mesh) { o.geometry.dispose(); (o.material as Material).dispose(); }
       });

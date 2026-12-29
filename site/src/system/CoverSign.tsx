@@ -3,12 +3,13 @@ import type { CoverTone } from "../content/types";
 
 /**
  * One small drawing per project, in the tile's own colour: what the product
- * does, in one movement. A chart draws itself, a code is scanned, ∀ and ∃
- * step up to their bar. It plays once when the tile arrives and again when
+ * does, in one movement. A chart draws itself, a code is scanned, a bar
+ * slides in to ∀ and ∃. It plays once when the tile arrives and again when
  * the reader points at it. With reduced motion it is a still.
  *
  * Classes: `d` is a line that draws itself, `r` rises from its foot, `p`
- * appears. `--at` is the delay in ms. The colours live in brand.css.
+ * appears; `scan`, `slide`, `column` and `bar` each move in their own sign.
+ * `is-soft` and `is-full` set the weight of the colour. `--at` is the delay in ms. The colours live in brand.css.
  */
 const at = (n: number) => ({ "--at": `${n}ms` }) as CSSProperties;
 const Line = ({ d, t = 0, soft }: { d: string; t?: number; soft?: boolean }) => (

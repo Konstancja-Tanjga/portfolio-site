@@ -259,13 +259,13 @@ Konstancja asked for the other studies to be rebuilt as Analytics was. Fourteen 
 Konstancja asked for a page that stays professional and shows range: small motion, 3D, invention. Six changes, each one showing something from a project:
 
 - **Covers have their own colour and one sign.** Each project's tile takes a tone (`tone` in its content file, the values in `brand.css`) and a small animated drawing of what the product does (`CoverSign.tsx`). White text holds at least 7:1 on every tone's deep end.
-- **The armchair from studiobukle, in 3D.** A swatch upholsters it, a drag or two buttons turn it. The model is the one written for the client's site. three.js (121 kB gzip) loads only when the section comes near; without WebGL the case study's screenshot stands in.
+- **The armchair from studiobukle, in 3D.** A swatch upholsters it, a drag or two buttons turn it. The model is the one written for the client's site. three.js (121 kB gzip) loads only when the section comes near; if the viewer cannot start, the case study's screenshot stands in.
 - **Off screen is a sky.** Five raptors circle to one scale, their outlines exported from World of Raptors. A bird that is pointed at, tapped or focused stops and says how to tell it apart. The three courses are listed below, an exception to "Practice is not on Home".
 - **The hero** has a wider headline, and the laptop leans towards the cursor.
 - **The journey through scales** is drawn only in the gaps between sections, never behind text.
-- **The last screen is a message window.** The screen taken apart at the top comes together here, addressed to the visitor. The page sends and stores nothing; the button opens the visitor's mail program.
+- **The last screen is a message window.** The screen taken apart at the top comes together here as a message to Konstancja, for the visitor to write. The page sends and stores nothing; the button opens the visitor's mail program.
 
-With reduced motion nothing moves by itself: the birds are placed, the fabric changes at once, the window is whole. One fix on every study: the cover no longer hides the row of tags at the top of the page.
+With reduced motion nothing moves by itself: the birds are placed, the fabric changes at once, the window is whole. The tones also colour the typeset covers on the study pages; the signs stay on Home. One fix on every study: the cover no longer hides the row of tags at the top of the page.
 
 ![The hero](livelier-hero.jpg)
 ![Covers with their tones and signs](livelier-covers.jpg)

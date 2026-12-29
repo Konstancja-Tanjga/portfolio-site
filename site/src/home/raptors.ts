@@ -1,8 +1,8 @@
 /**
  * Five raptors for the sky over Off screen. The outlines come from the
  * silhouette engine of World of Raptors (src/lib/sylwetka.ts and
- * sylwetki.ts), exported as paths: seen from below, 200 units from wingtip
- * to wingtip, the head towards negative y. `span` is the wingspan in cm and
+ * sylwetki.ts), exported as paths: seen from below, about 200 units from
+ * wingtip to wingtip (Kettle.tsx measures each), the head towards negative y. `span` is the wingspan in cm and
  * the cue is shortened from the course (content/gatunki.json).
  */
 export type Raptor = { id: string; name: string; latin: string; span: [number, number]; cue: string; path: string };

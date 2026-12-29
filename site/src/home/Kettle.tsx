@@ -35,6 +35,8 @@ export function Kettle() {
     if (!el) return;
     const phase = ORBITS.map((o) => o.at);
     let raf = 0, last = 0;
+    /** The drawings differ in width, so each is measured: the wings, not the box, are to scale. */
+    const fit = birds.current.map((b) => 216 / (b?.querySelector("path")?.getBBox().width || 200));
     const place = () => {
       const W = el.clientWidth, H = el.clientHeight;
       ORBITS.forEach((o, i) => {
@@ -45,10 +47,10 @@ export function Kettle() {
         // the head (negative y) points along the circle
         const heading = Math.atan2(Math.cos(a) * o.ry * H, -Math.sin(a) * o.rx * W) + Math.PI / 2;
         const [low, high] = raptors[i].span;
-        b.style.width = `${(((low + high) / 2) * scale(W)).toFixed(1)}px`;
+        b.style.width = `${(((low + high) / 2) * scale(W) * fit[i]).toFixed(1)}px`;
         b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-        // banked into the turn: the inner wing is lower, so it looks shorter
-        (b.firstElementChild as SVGElement).style.transform = `rotate(${heading.toFixed(3)}rad) rotateY(24deg)`;
+        // banked into the turn: the inner wing is lower, nearer to the reader below
+        (b.firstElementChild as SVGElement).style.transform = `rotate(${heading.toFixed(3)}rad) rotateY(-24deg)`;
       });
     };
     const step = (now: number) => {
@@ -82,9 +84,9 @@ export function Kettle() {
             type="button"
             className={held === i ? "ket__bird is-held" : "ket__bird"}
             ref={(el) => { birds.current[i] = el; }}
-            aria-label={`${r.name}. ${r.cue}`}
+            aria-label={`${r.name}, ${r.latin}. ${r.span[0]} to ${r.span[1]} cm. ${r.cue}`}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(i); }}
-            onPointerLeave={(e) => { if (e.pointerType === "mouse") setHeld((h) => (h === i ? null : h)); }}
+            onPointerLeave={(e) => { if (e.pointerType !== "mouse") return; const f = birds.current.indexOf(document.activeElement as HTMLButtonElement); setHeld(f < 0 ? null : f); }}
             onFocus={() => setHeld(i)}
             onBlur={() => setHeld((h) => (h === i ? null : h))}
             onClick={() => setHeld(i)}

@@ -7,22 +7,23 @@ import { useEffect, useRef, useState } from "react";
  * scenes are drawn only in the gaps between sections (`JourneyGap`), and
  * are clipped to them, so no line ever runs behind a word: in the first gap
  * the component hands over to the token, in the second the token to the
- * pixel. The outgoing scene zooms past and the next one resolves out of it. A ruler on the left edge and
- * a readout in the masthead say where the reader is, in pixels.
+ * pixel. The outgoing scene zooms past and the next one resolves out of it.
+ * A ruler on the left edge and a readout in the masthead say where the reader is, in pixels.
  *
  * Every scene is drawn from lines and rectangles in the site's two inks,
  * with dust that streaks while the page moves. Nothing runs off screen,
- * and under prefers-reduced-motion each stop is a still.
+ * and under prefers-reduced-motion the dust is still and the scenes
+ * cross-fade in their gaps without the zoom.
  */
-export type Stop = { id: string; label: string; unit: string; px: number; scene: Scene };
-type Scene = "screen" | "component" | "token" | "pixel";
+export type Stop = { id: string; label: string; unit: string; px: number };
+type Scene = "component" | "token" | "pixel";
 
 export const STOPS: Stop[] = [
-  { id: "hero", label: "Screen", unit: "1920 × 1080 px", px: 1920, scene: "screen" },
-  { id: "work", label: "Component", unit: "304 px", px: 304, scene: "component" },
-  { id: "how", label: "Token", unit: "8 px", px: 8, scene: "token" },
-  { id: "off", label: "Pixel", unit: "1 px", px: 1, scene: "pixel" },
-  { id: "contact", label: "Screen", unit: "1920 × 1080 px", px: 1920, scene: "screen" },
+  { id: "hero", label: "Screen", unit: "1920 × 1080 px", px: 1920 },
+  { id: "work", label: "Component", unit: "304 px", px: 304 },
+  { id: "how", label: "Token", unit: "8 px", px: 8 },
+  { id: "off", label: "Pixel", unit: "1 px", px: 1 },
+  { id: "contact", label: "Screen", unit: "1920 × 1080 px", px: 1920 },
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -76,8 +77,9 @@ export function ScaleJourney() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, dpr = 1;
     const gaps = [...document.querySelectorAll<HTMLElement>(".hm-gap")];
-    /** Height of the gap being drawn, and the scale that fits a scene into it. */
+    /** Height of the gap being drawn. */
     let G = 0;
+    /** The height the scenes are drawn for; a lower gap scales them down. */
     const SCENE = 440;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -92,30 +94,12 @@ export function ScaleJourney() {
     const motes: Mote[] = Array.from({ length: 320 }, () => ({ x: Math.random(), y: Math.random(), z: 0.2 + Math.random() * 0.8, tw: Math.random() * 6.28 }));
     let energy = 0, lastY = window.scrollY, px = 0, py = 0;
     const onScroll = () => { const dy = window.scrollY - lastY; lastY = window.scrollY; energy = Math.min(1, energy + Math.abs(dy) / 700); if (reduced && !raf) raf = requestAnimationFrame(draw); };
-    const onMove = (e: MouseEvent) => { px = (e.clientX / W - 0.5) * 2; py = (e.clientY / H - 0.5) * 2; };
+    const onMove = (e: MouseEvent) => { if (reduced) return; px = (e.clientX / W - 0.5) * 2; py = (e.clientY / H - 0.5) * 2; };
 
     const line = (x1: number, y1: number, x2: number, y2: number) => { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); };
     const rect = (x: number, y: number, w: number, h: number) => ctx.rect(x, y, w, h);
 
     /* ---- scenes: each draws centred, at unit scale, alpha a, time t ---- */
-    const screen = (a: number, t: number) => {
-      // the viewport itself as an app shell: the reader is inside the screen
-      const x = W * 0.06, y = SCENE * 0.1, w = W * 0.88, h = SCENE * 0.78;
-      ctx.strokeStyle = `rgba(${INK},${(a * 0.16).toFixed(3)})`; ctx.lineWidth = 1;
-      ctx.beginPath();
-      rect(x, y, w, h);
-      rect(x, y, w * 0.025, h);
-      rect(x + w * 0.025, y, w * 0.11, h);
-      line(x + w * 0.135, y + h * 0.07, x + w, y + h * 0.07);
-      for (let i = 0; i < 7; i++) rect(x + w * 0.009, y + h * 0.04 + i * h * 0.06, w * 0.007, w * 0.007);
-      for (let i = 0; i < 12; i++) line(x + w * 0.04, y + h * 0.06 + i * h * 0.065, x + w * 0.125 - (i % 3) * w * 0.018, y + h * 0.06 + i * h * 0.065);
-      ctx.stroke();
-      ctx.strokeStyle = `rgba(${SAND},${(a * 0.55).toFixed(3)})`;
-      ctx.setLineDash([6, 8]); ctx.lineDashOffset = -t * 0.02;
-      ctx.beginPath(); rect(x - 8, y - 8, w + 16, h + 16); ctx.stroke(); ctx.setLineDash([]);
-      label(x, y - 16, "1 screen · 1920 × 1080 · scope: the whole object (R1)", a);
-      dim(x, y + h + 22, x + w, y + h + 22, "1920 px", a);
-    };
     const component = (a0: number, t: number) => {
       // one card component, exploded: shell, media, title, meta, overflow, with dimension lines.
       const a = a0 * 0.8;
@@ -197,7 +181,7 @@ export function ScaleJourney() {
       ctx.stroke();
       if (s) label((x1 + x2) / 2 - 20, y1 === y2 ? y1 - 6 : (y1 + y2) / 2, s, a);
     };
-    const SCENES: Record<Scene, (a: number, t: number) => void> = { screen, component, token, pixel };
+    const SCENES: Record<Scene, (a: number, t: number) => void> = { component, token, pixel };
 
     /** One scene inside the gap at `top`, zoomed about its middle. */
     const drawScene = (scene: Scene, a: number, z: number, t: number, top: number) => {
@@ -220,8 +204,8 @@ export function ScaleJourney() {
       const hand = smooth((p - 0.4) / 0.2);
       ctx.save();
       ctx.beginPath(); ctx.rect(0, r.top, W, G); ctx.clip();
-      drawScene(gap.dataset.from as Scene, 1 - hand, 1 + hand * (ZOOM - 1), t, r.top);
-      drawScene(gap.dataset.to as Scene, hand, 1 / ZOOM + (1 - 1 / ZOOM) * hand, t, r.top);
+      drawScene(gap.dataset.from as Scene, 1 - hand, reduced ? 1 : 1 + hand * (ZOOM - 1), t, r.top);
+      drawScene(gap.dataset.to as Scene, hand, reduced ? 1 : 1 / ZOOM + (1 - 1 / ZOOM) * hand, t, r.top);
       ctx.globalCompositeOperation = "destination-out";
       const fade = ctx.createLinearGradient(0, r.top, 0, r.bottom);
       fade.addColorStop(0, "#000"); fade.addColorStop(0.18, "transparent"); fade.addColorStop(0.82, "transparent"); fade.addColorStop(1, "#000");

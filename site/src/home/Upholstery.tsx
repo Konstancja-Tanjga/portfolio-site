@@ -5,7 +5,7 @@ import { asset } from "../system/asset";
 import { reduced } from "../system/motion";
 import type { Armchair, Fabric } from "./armchair";
 
-const F = "/work/studiobukle/fabrics";
+const F = asset("/work/studiobukle/fabrics");
 const FABRICS: (Fabric & { name: string })[] = [
   { name: "Peacocks, printed", src: `${F}/tkanina-pawie.jpg`, kind: "print" },
   { name: "Bouclé, sage", src: `${F}/tkanina-boucle.jpg`, kind: "boucle" },
@@ -19,8 +19,8 @@ const STEP = Math.PI / 8;
 /**
  * The armchair from studiobukle.pl, on the home page: a swatch upholsters
  * it, a drag or the two buttons turn it. The viewer and three.js load when
- * the section comes near the screen. Without WebGL the section shows the
- * photograph of the same screen from the case study instead.
+ * the section comes near the screen. If the viewer cannot start, or loses
+ * its graphics context, a screenshot from the case study stands in.
  */
 export function Upholstery() {
   const root = useRef<HTMLDivElement | null>(null);
@@ -32,41 +32,45 @@ export function Upholstery() {
   const spin = useRef(0);
   const drag = useRef<{ x: number; from: number } | null>(null);
   const chosen = useRef(0);
+  const dressed = useRef(false);
   const [state, setState] = useState<"waiting" | "ready" | "failed">("waiting");
   const [fabric, setFabric] = useState(0);
+  /** The fabric on the chair; it follows `fabric` once the image has loaded. */
+  const [worn, setWorn] = useState<number | null>(null);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     const el = root.current, cv = canvas.current;
     if (!el || !cv) return;
     let gone = false;
+    const fail = (err: unknown) => {
+      if (gone) return;
+      console.error("The armchair did not start or stopped", err);
+      resize.disconnect();
+      chair.current?.dispose();
+      chair.current = null;
+      setState("failed");
+    };
     const resize = new ResizeObserver(() => chair.current?.resize());
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       near.disconnect();
       import("./armchair")
-        .then(async ({ createArmchair }) => {
+        .then(({ createArmchair }) => {
           if (gone) return;
-          const made = createArmchair(cv);
+          const made = createArmchair(cv, () => fail(new Error("The graphics context was lost")));
           chair.current = made;
           made.turn(angle.current);
           made.resize();
-          await made.dress(FABRICS[chosen.current]);
-          if (gone) return;
           resize.observe(cv);
-          setState("ready");
+          void dress(chosen.current);
         })
-        .catch((err) => {
-          if (gone) return;
-          console.error("The armchair did not start", err);
-          chair.current?.dispose();
-          chair.current = null;
-          setState("failed");
-        });
+        .catch(fail);
     }, { rootMargin: "600px 0px" });
     near.observe(el);
     return () => {
       gone = true;
+      dressed.current = false;
       near.disconnect();
       resize.disconnect();
       cancelAnimationFrame(spin.current);
@@ -96,19 +100,24 @@ export function Upholstery() {
     setMissing(false);
     const c = chair.current, cv = canvas.current, top = old.current;
     if (!c || !cv || !top) return;
+    const first = !dressed.current;
     try {
-      await c.dress(FABRICS[i], () => {
+      const applied = await c.dress(FABRICS[i], () => {
         top.width = cv.width;
         top.height = cv.height;
         top.getContext("2d")?.drawImage(cv, 0, 0);
       });
+      if (!applied) return; // a later swatch was chosen meanwhile
     } catch (err) {
+      if (chair.current !== c) return;
       console.error("The fabric did not load", err);
       if (chosen.current === i) setMissing(true);
       return;
     }
-    if (chosen.current !== i) return;
-    if (!reduced()) {
+    dressed.current = true;
+    setWorn(i);
+    setState("ready");
+    if (!first && !reduced()) {
       top.animate(
         [{ clipPath: "inset(0 0 0 0)", opacity: 1 }, { clipPath: "inset(100% 0 0 0)", opacity: 1 }],
         { duration: 750, easing: "cubic-bezier(.65,0,.25,1)" },
@@ -147,14 +156,14 @@ export function Upholstery() {
               ref={canvas}
               className={state === "ready" ? "uph__canvas is-ready" : "uph__canvas"}
               role="img"
-              aria-label={`An armchair in 3D, upholstered in ${FABRICS[fabric].name}`}
+              aria-label={worn === null ? "An armchair in 3D, loading" : `An armchair in 3D, upholstered in ${FABRICS[worn].name}`}
               onPointerDown={down}
               onPointerMove={move}
               onPointerUp={up}
               onPointerCancel={up}
             />
             <canvas ref={old} className="uph__old" aria-hidden="true" />
-            <span className="uph__hint" aria-hidden="true">Drag to turn</span>
+            <span className="uph__hint" aria-hidden="true">{state === "ready" ? "Drag to turn" : missing ? "" : "Loading the armchair"}</span>
             <div className="uph__turn">
               <button type="button" onClick={() => turnTo(goal.current - STEP)} disabled={state !== "ready"} aria-label="Turn the armchair left"><span aria-hidden="true">←</span></button>
               <button type="button" onClick={() => turnTo(goal.current + STEP)} disabled={state !== "ready"} aria-label="Turn the armchair right"><span aria-hidden="true">→</span></button>
@@ -168,12 +177,13 @@ export function Upholstery() {
           An interior designer has to see the fabric on the furniture before a client pays for it. The chair is a model
           built in code for studiobukle, an upholstery studio, and it runs on their site.
         </p>
+        {state === "failed" && <p className="uph__name">The 3D chair could not start here, so this is a picture of it. Reload the page to try again.</p>}
         {state !== "failed" && (
           <>
             <div className="uph__swatches" role="radiogroup" aria-label="Fabric" onKeyDown={keys}>
               {FABRICS.map((f, i) => (
                 <button key={f.src} type="button" role="radio" aria-checked={i === fabric} tabIndex={i === fabric ? 0 : -1} aria-label={f.name} onClick={() => void dress(i)}>
-                  <img src={asset(f.src)} alt="" loading="lazy" decoding="async" />
+                  <img src={f.src} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

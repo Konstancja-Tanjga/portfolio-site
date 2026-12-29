@@ -1,4 +1,5 @@
 import type { CSSProperties, MouseEvent, RefObject } from "react";
+import { useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useReveal } from "../system/Reveal";
@@ -318,6 +319,8 @@ function Tile({ study, index = 0, compact }: { study: CaseStudy; index?: number;
   const year = study.cover.credit.match(/\d{4}(?:[–-]\d{4})?/)?.[0];
   const { ref, shown } = useReveal<HTMLAnchorElement>();
   const cover = useTilt<HTMLSpanElement>(3);
+  // each visit of the pointer swaps the sign's keyframes, which replays it
+  const [again, setAgain] = useState(false);
   const carry = useCoverTransition(`/work/${study.slug}`, cover);
 
   const follow = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -334,7 +337,8 @@ function Tile({ study, index = 0, compact }: { study: CaseStudy; index?: number;
       ref={ref}
       to={`/work/${study.slug}`}
       id={tileId(study)}
-      className={`hm-tile${shape}${shown ? " is-shown" : ""}`}
+      className={`hm-tile${shape}${shown ? " is-shown" : ""}${again ? " is-again" : ""}`}
+      onMouseEnter={() => setAgain((v) => !v)}
       style={{ transitionDelay: `${(index % 2) * 120}ms` }}
       onMouseMove={follow}
       onClick={carry}
