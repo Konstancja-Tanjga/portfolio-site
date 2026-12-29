@@ -42,15 +42,17 @@ export function useMagnetic<T extends HTMLElement>(strength = 0.35, radius = 80)
 /**
  * A card that tilts toward the cursor, a few degrees at most, and lies
  * flat again when the cursor leaves. Sets --rx and --ry on the element;
- * the stylesheet applies them.
+ * the stylesheet applies them. `within` names an ancestor to listen on
+ * instead, for an element that takes no pointer of its own.
  */
-export function useTilt<T extends HTMLElement>(max = 4) {
+export function useTilt<T extends HTMLElement>(max = 4, within?: string) {
   const ref = useRef<T | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced() || !window.matchMedia("(hover: hover)").matches) return;
+    const area = (within && el.closest<HTMLElement>(within)) || el;
     const move = (e: MouseEvent) => {
-      const r = el.getBoundingClientRect();
+      const r = area.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
       el.style.setProperty("--ry", `${(x * max * 2).toFixed(2)}deg`);
@@ -60,12 +62,12 @@ export function useTilt<T extends HTMLElement>(max = 4) {
       el.style.setProperty("--ry", "0deg");
       el.style.setProperty("--rx", "0deg");
     };
-    el.addEventListener("mousemove", move, { passive: true });
-    el.addEventListener("mouseleave", leave);
+    area.addEventListener("mousemove", move, { passive: true });
+    area.addEventListener("mouseleave", leave);
     return () => {
-      el.removeEventListener("mousemove", move);
-      el.removeEventListener("mouseleave", leave);
+      area.removeEventListener("mousemove", move);
+      area.removeEventListener("mouseleave", leave);
     };
-  }, [max]);
+  }, [max, within]);
   return ref;
 }

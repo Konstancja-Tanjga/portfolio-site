@@ -43,6 +43,7 @@ export const pzu: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "shield",
     kicker: "PRODUCT DESIGN · INSURANCE AND HEALTHCARE",
     headline: ["MojePZU"],
     subline: "the customer portal of an insurer",

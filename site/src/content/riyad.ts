@@ -18,6 +18,7 @@ export const riyad: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "rings",
     kicker: "PRODUCT DESIGN · BANKING AND PAYMENTS",
     headline: ["The future", "of finance"],
     subline: "Digital Insights, for Riyad Bank",

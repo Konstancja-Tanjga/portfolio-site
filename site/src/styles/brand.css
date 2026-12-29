@@ -166,3 +166,21 @@ html, body { overflow-x: clip; }
 .qnav__sheet { border-color: var(--kt-line); background: rgba(15, 15, 14, 0.94); backdrop-filter: blur(10px); }
 .qnav__stop { color: var(--kt-ink-2); }
 .qnav__stop.is-current { background: var(--kt-sand); color: var(--kt-ground); }
+
+/* ---------- the colour of each project's cover ----------
+   Each cover carries a colour from its product or its brand, so thirteen
+   tiles read as thirteen projects. White on --tone-deep holds 7:1 or more;
+   --tone is for the light behind the device and for the sign. */
+[data-tone="analytics"] { --tone: #5b95f0; --tone-deep: #163a78; }
+[data-tone="documents"] { --tone: #35b5ad; --tone-deep: #0c4a4c; }
+[data-tone="scan"] { --tone: #f0b429; --tone-deep: #5a3d05; }
+[data-tone="catalogue"] { --tone: #f58a3c; --tone-deep: #6b2c0a; }
+[data-tone="chat"] { --tone: #a78bfa; --tone-deep: #3d2a7d; }
+[data-tone="navigation"] { --tone: #9fb0c9; --tone-deep: #2d3b52; }
+[data-tone="report"] { --tone: #7f9bd1; --tone-deep: #1f335f; }
+[data-tone="rings"] { --tone: #2cc5ae; --tone-deep: #33287a; }
+[data-tone="wells"] { --tone: #d674f7; --tone-deep: #4d1a75; }
+[data-tone="shield"] { --tone: #4dbdf0; --tone-deep: #00406f; }
+[data-tone="quantifiers"] { --tone: #ff7a5c; --tone-deep: #1b1f3b; }
+[data-tone="thread"] { --tone: #c9a552; --tone-deep: #1f4636; }
+[data-tone="calendar"] { --tone: #7ed63a; --tone-deep: #23304f; }

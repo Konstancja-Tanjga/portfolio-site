@@ -37,6 +37,7 @@ export const mentorWebsite: CaseStudy = {
   status: { state: "live" },
   group: "website",
   cover: {
+    tone: "calendar",
     kicker: "CLIENT WORK · WEBSITE REBUILD",
     headline: ["A mentor's", "website"],
     subline: "from a first visit to one page that ends in a calendar",

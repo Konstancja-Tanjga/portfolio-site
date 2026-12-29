@@ -29,6 +29,7 @@ export const flowLogistics: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "scan",
     kicker: "PRODUCT DESIGN · AUTOMOTIVE MANUFACTURING",
     headline: ["From scan", "to action"],
     subline: "A shop-floor app for the plants of a global automotive supplier",

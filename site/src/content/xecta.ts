@@ -40,6 +40,7 @@ export const xecta: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "wells",
     kicker: "PRODUCT DESIGN · INDUSTRIAL ENERGY",
     headline: ["Production", "surveillance"],
     subline: "and optimisation for upstream oil and gas, and the company website",

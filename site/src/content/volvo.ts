@@ -83,6 +83,7 @@ export const volvo: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "report",
     kicker: "PRODUCT DESIGN · ENTERPRISE SOFTWARE",
     headline: ["Enterprise", "Resource Planning"],
     subline: "for Volvo Group",

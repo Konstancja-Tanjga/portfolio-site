@@ -513,8 +513,19 @@ export type Chapter = {
   blocks: Block[];
 };
 
+/**
+ * The colour of a cover and the small drawing on its tile, one per project
+ * on the home page. The colours are in brand.css, the drawings in
+ * system/CoverSign.tsx.
+ */
+export type CoverTone =
+  | "analytics" | "documents" | "scan" | "catalogue" | "chat" | "navigation" | "report"
+  | "rings" | "wells" | "shield" | "quantifiers" | "thread" | "calendar";
+
 /** The cover, on the card and at the top of the wall. */
 export type Cover = {
+  /** Without a tone the cover keeps the page's own warm grey. */
+  tone?: CoverTone;
   /** "PRODUCT DESIGN · ENTERPRISE SOFTWARE" */
   kicker: string;
   /** two lines, set large */

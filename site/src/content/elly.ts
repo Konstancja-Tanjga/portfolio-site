@@ -33,6 +33,7 @@ export const elly: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "chat",
     kicker: "PRODUCT DESIGN · AI IN PRODUCTION",
     headline: ["AI assistant", "for ERP"],
     subline: "Elly, for APplus ERP",

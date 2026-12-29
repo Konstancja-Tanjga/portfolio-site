@@ -30,6 +30,7 @@ export const bi: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "analytics",
     kicker: "PRODUCT DESIGN · ENTERPRISE SOFTWARE",
     headline: ["APplus", "Analytics"],
     subline: "for APplus ERP",
