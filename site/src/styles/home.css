@@ -241,7 +241,7 @@
 @media (max-width: 40rem) { .hm-plates { grid-template-columns: repeat(2, 1fr); } }
 
 /* ---------- contact ---------- */
-.hm-contact { padding: var(--bh-space-8) 0 var(--bh-space-6); text-align: left; }
+.hm-contact { padding-block: var(--bh-space-8) var(--bh-space-6); text-align: left; }
 .hm-contact__claim {
   margin: 0 0 var(--bh-space-4);
   font-family: var(--kt-font-display);
@@ -993,3 +993,159 @@
 @media (prefers-reduced-motion: reduce) {
   .routes__stop { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- the covers in their own colours, each with its sign ---------- */
+.tcover[data-tone] {
+  background:
+    radial-gradient(75% 85% at 92% 62%, color-mix(in srgb, var(--tone) 62%, transparent), transparent 72%),
+    linear-gradient(150deg, var(--tone-deep), color-mix(in srgb, var(--tone-deep) 62%, var(--kt-ground)) 75%);
+}
+.tcover[data-tone] .tcover__kicker, .tcover[data-tone] .tcover__org, .tcover[data-tone] .tcover__sub { color: var(--kt-ink); }
+.sign { position: absolute; left: clamp(0.7rem, 4.4cqw, 1.4rem); top: 17%; width: 25%; height: auto; overflow: visible; fill: none; stroke: var(--tone); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sign .r, .sign .p, .sign .bar, .sign .is-full { fill: var(--tone); stroke: none; }
+.sign .is-soft { opacity: 0.55; }
+.sign .p:not(.is-full) { fill-opacity: 0.75; }
+.sign .slide, .sign .column { fill: color-mix(in srgb, var(--tone) 45%, transparent); }
+.sign .scan { fill: var(--kt-ink); stroke: none; }
+.tcover[data-tone="quantifiers"] .sign .p { fill: var(--kt-ink); }
+.sign .r { transform-box: fill-box; transform-origin: 50% 100%; }
+.sign .d { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* hidden until the tile arrives, so nothing plays off screen */
+  .hm-tile:not(.is-shown) .sign { opacity: 0; }
+  .hm-tile.is-shown .sign .d { animation: sign-draw 900ms calc(350ms + var(--at, 0ms)) cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .hm-tile.is-shown .sign .r { animation: sign-rise 600ms calc(350ms + var(--at, 0ms)) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hm-tile.is-shown .sign .p { animation: sign-show 400ms calc(350ms + var(--at, 0ms)) ease-out both; }
+  .hm-tile.is-shown .sign .scan { animation: sign-scan 1500ms 700ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .hm-tile.is-shown .sign .slide { animation: sign-slide 700ms 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hm-tile.is-shown .sign .column { animation: sign-column 900ms 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hm-tile.is-shown .sign .bar { animation: sign-bar 800ms 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* the same keyframes under a second name: a new name starts them again */
+  .hm-tile.is-shown:hover .sign .d { animation-name: sign-draw-again; animation-delay: var(--at, 0ms); }
+  .hm-tile.is-shown:hover .sign .r { animation-name: sign-rise-again; animation-delay: var(--at, 0ms); }
+  .hm-tile.is-shown:hover .sign .p { animation-name: sign-show-again; animation-delay: var(--at, 0ms); }
+  .hm-tile.is-shown:hover .sign .scan { animation-name: sign-scan-again; animation-delay: 200ms; }
+  .hm-tile.is-shown:hover .sign .slide { animation-name: sign-slide-again; animation-delay: 100ms; }
+  .hm-tile.is-shown:hover .sign .column { animation-name: sign-column-again; animation-delay: 150ms; }
+  .hm-tile.is-shown:hover .sign .bar { animation-name: sign-bar-again; animation-delay: 300ms; }
+}
+@keyframes sign-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sign-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sign-rise { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes sign-rise-again { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes sign-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sign-show-again { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sign-scan { from { transform: none; } 50% { transform: translateY(52px); } to { transform: translateY(26px); } }
+@keyframes sign-scan-again { from { transform: none; } 50% { transform: translateY(52px); } to { transform: translateY(26px); } }
+@keyframes sign-slide { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sign-slide-again { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sign-column { from { transform: translateX(-50px); } to { transform: none; } }
+@keyframes sign-column-again { from { transform: translateX(-50px); } to { transform: none; } }
+@keyframes sign-bar { from { transform: translateX(-56px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sign-bar-again { from { transform: translateX(-56px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* the mentor's narrow tile: the page steps aside for a long first line */
+.tcover[data-tone="calendar"] .tcover__device { right: -30%; }
+
+/* ---------- hero: the claim gets the room of three lines ---------- */
+@media (min-width: 56.01rem) {
+  .hm > .hm-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--bh-space-3); align-items: center; }
+  .hm-hero__claim { font-size: clamp(2rem, 4.05vw, 3.9rem); max-width: none; white-space: nowrap; }
+  .hm-hero__lead { max-width: 31rem; }
+  /* the screens run on to the edge of the window, so they lose no size to the claim */
+  .hm > .hm-hero > .hm-hero__stage { width: calc(100% + max(var(--bh-gutter), (100vw - var(--bh-page)) / 2 + var(--bh-gutter)) + 1vw); max-width: 62rem; margin-left: 0; perspective: 1600px; }
+}
+
+/* ---------- the gaps where one scale becomes the next ---------- */
+.hm-gap { height: clamp(16rem, 44vh, 27rem); margin-top: var(--bh-space-8); }
+@media (max-width: 56rem) { .hm-gap { display: none; } }
+/* clear of the button that goes back to the top */
+.hm-readout { right: 6.5rem; }
+
+/* ---------- a fabric on a chair ---------- */
+.uph { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--bh-space-6); align-items: center; margin-top: var(--bh-space-8); }
+/* the studio's own light room, so the fabric shows its colour on a dark page */
+.uph__room { position: relative; aspect-ratio: 5 / 4; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, var(--kt-ink) 0 66%, color-mix(in srgb, var(--kt-sand) 70%, var(--kt-ink)) 66.2% 100%); }
+.uph__canvas, .uph__old { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uph__canvas { opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 500ms; }
+.uph__canvas.is-ready { opacity: 1; }
+.uph__canvas:active { cursor: grabbing; }
+.uph__old { opacity: 0; pointer-events: none; }
+.uph__still { width: 100%; height: 100%; object-fit: cover; }
+.uph__turn { position: absolute; left: 0; right: 0; bottom: var(--bh-space-3); display: flex; justify-content: space-between; padding: 0 var(--bh-space-3); color: var(--kt-on-sand); pointer-events: none; }
+.uph__hint { position: absolute; top: var(--bh-space-3); left: var(--bh-space-4); color: var(--kt-on-sand); font-size: var(--bh-size-small); pointer-events: none; }
+.uph__turn button { pointer-events: auto; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in srgb, var(--kt-on-sand) 55%, transparent); border-radius: 50%; background: var(--kt-ink); color: var(--kt-on-sand); font-size: 1.1rem; cursor: pointer; }
+.uph__turn button:focus-visible { outline: 2px solid var(--kt-on-sand); outline-offset: 2px; }
+.uph__turn button:hover { background: var(--kt-sand); }
+.uph__title, .hm-courses__title { margin: 0 0 var(--bh-space-3); font-family: var(--kt-font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.08; color: var(--kt-ink); text-wrap: balance; }
+.uph__note { margin: 0 0 var(--bh-space-4); color: var(--kt-ink-2); }
+.uph__swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+.uph__swatches button { width: 3.5rem; height: 3.5rem; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.uph__swatches button:hover { transform: translateY(-3px); }
+.uph__swatches button[aria-checked="true"] { box-shadow: 0 0 0 3px var(--kt-ground), 0 0 0 5px var(--kt-sand); }
+.uph__swatches button:focus-visible { outline: 2px solid var(--kt-ink); outline-offset: 7px; }
+.uph__swatches img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uph__name { margin: var(--bh-space-3) 0 var(--bh-space-4); color: var(--kt-ink); }
+@media (max-width: 56rem) { .uph { grid-template-columns: minmax(0, 1fr); gap: var(--bh-space-4); } .uph__room { aspect-ratio: 1; } }
+
+/* ---------- the sky over Off screen ---------- */
+.ket__sky { position: relative; height: clamp(17rem, 32vw, 26rem); }
+.ket__bird { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: var(--kt-ink-2); cursor: help; perspective: 600px; will-change: transform; }
+/* a kestrel is 30 px across: the target is larger than the bird */
+.ket__bird::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: max(100%, 48px); transform: translate(-50%, -50%); border-radius: 50%; }
+.ket__bird svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.ket__bird path { transition: fill 200ms; }
+.ket__bird.is-held { color: var(--kt-sand); z-index: 1; }
+.ket__bird:focus-visible { outline: 0; }
+.ket__bird:focus-visible::before { outline: 2px solid var(--kt-sand); outline-offset: 4px; }
+.ket__foot { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--bh-space-4); padding: var(--bh-space-3) 0; border-top: 1px solid var(--kt-line); }
+.ket__cue { margin: 0; min-height: 3.2em; color: var(--kt-ink-2); max-width: 44rem; }
+.ket__cue strong { font-family: var(--kt-font-display); color: var(--kt-sand); }
+.ket__cue i { color: var(--kt-ink-3); margin-right: 0.5em; }
+.ket__pause { flex: none; padding: 0.5em 1em; border: 1px solid var(--kt-ink-3); border-radius: 999px; background: none; color: var(--kt-ink); font: inherit; font-size: var(--bh-size-small); cursor: pointer; }
+.ket__pause:hover { border-color: var(--kt-sand); color: var(--kt-sand); }
+
+.hm-courses__title { margin-top: var(--bh-space-8); }
+.hm-courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bh-space-4); }
+.hm-course { display: grid; gap: 0.35em; color: var(--kt-ink-2); }
+.hm-course img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: var(--bh-space-2); transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hm-course:hover img { transform: translateY(-4px); }
+.hm-course__name { font-family: var(--kt-font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.015em; color: var(--kt-ink); }
+.hm-course:hover .hm-course__name { color: var(--kt-sand); }
+.hm-course__what { font-size: var(--bh-size-small); }
+@media (max-width: 48rem) { .hm-courses { grid-template-columns: minmax(0, 1fr); } .ket__foot { flex-direction: column; } }
+
+/* ---------- the last screen: a message to me ---------- */
+.cmp { perspective: 1900px; perspective-origin: 50% 20%; }
+.cmp__rig {
+  --apart: 0;
+  position: relative; display: grid; gap: 1px; max-width: 46rem; margin: 0;
+  border: 1px solid var(--kt-ink-3); border-radius: 12px; background: var(--kt-ground-2);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--apart) * 60px)) rotateX(calc(var(--apart) * 52deg)) rotateZ(calc(var(--apart) * -26deg)) scale(calc(1 - var(--apart) * 0.25));
+}
+.cmp__rig > [style] { transform: translateZ(calc(var(--z) * var(--apart) * 1px)); background: var(--kt-ground-2); box-shadow: 0 calc(var(--apart) * 26px) calc(var(--apart) * 46px) rgba(0, 0, 0, calc(var(--apart) * 0.5)); }
+/* once together, no transform at all, so the text stays sharp */
+.cmp__rig.is-whole, .cmp__rig.is-whole > [style] { transform: none; box-shadow: none; }
+.cmp__window { display: flex; align-items: center; gap: 7px; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--kt-line); color: var(--kt-ink-2); font-size: var(--bh-size-small); }
+.cmp__window span { margin-right: auto; }
+.cmp__window i { width: 9px; height: 9px; border-radius: 50%; background: var(--kt-line); }
+.cmp__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin: 0; padding: 0.9rem 1.25rem; border: 0; min-width: 0; }
+.cmp__key { flex: none; width: 4.5rem; padding: 0; color: var(--kt-ink-3); font-size: var(--bh-size-small); }
+.cmp__subjects .cmp__key { float: left; }
+.cmp__to { color: var(--kt-sand); font-family: var(--kt-font-display); font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.35rem); overflow-wrap: anywhere; }
+.cmp__to:hover { color: var(--kt-ink); }
+.cmp__copy { margin-left: auto; padding: 0.4em 0.9em; border: 1px solid var(--kt-ink-3); border-radius: 999px; background: none; color: var(--kt-ink); font: inherit; font-size: var(--bh-size-small); cursor: pointer; }
+.cmp__copy:hover { border-color: var(--kt-sand); color: var(--kt-sand); }
+.cmp__said { margin: 0; padding: 0 1.25rem 0.6rem; font-size: var(--bh-size-small); color: var(--kt-ink-2); }
+.cmp__subject { position: relative; cursor: pointer; }
+.cmp__subject input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cmp__subject span { display: block; padding: 0.45em 0.95em; border: 1px solid var(--kt-ink-3); border-radius: 999px; color: var(--kt-ink); font-size: var(--bh-size-small); }
+.cmp__subject input:checked + span { background: var(--kt-sand); border-color: var(--kt-sand); color: var(--kt-on-sand); }
+.cmp__subject input:focus-visible + span { outline: 2px solid var(--kt-ink); outline-offset: 3px; }
+.cmp__body { display: grid; gap: 0.5rem; padding: 0.9rem 1.25rem; }
+.cmp__body textarea { width: 100%; box-sizing: border-box; padding: 0.8rem; border: 1px solid var(--kt-ink-3); border-radius: 6px; background: var(--kt-ground); color: var(--kt-ink); font: inherit; resize: vertical; }
+.cmp__send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.9rem 1.25rem 1.25rem; border-radius: 0 0 12px 12px; color: var(--kt-ink-3); font-size: var(--bh-size-small); }
+.cmp__send button { padding: 0.75em 1.4em; border: 0; border-radius: 999px; background: var(--kt-ink); color: var(--kt-ground); font: inherit; font-weight: 600; cursor: pointer; }
+.cmp__send button:hover { background: var(--kt-sand); }
+.cmp :is(button, a, textarea):focus-visible { outline: 2px solid var(--kt-sand); outline-offset: 3px; }

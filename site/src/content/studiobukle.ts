@@ -41,6 +41,7 @@ export const studiobukle: CaseStudy = {
   status: { state: "live" },
   group: "website",
   cover: {
+    tone: "thread",
     kicker: "CLIENT WORK · NAME, IDENTITY, AND WEBSITE",
     headline: ["An upholstery", "studio"],
     subline: "from four rounds of directions to a fabric on a chair in 3D",

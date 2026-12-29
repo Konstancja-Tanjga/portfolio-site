@@ -35,6 +35,7 @@ export const flow: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "navigation",
     kicker: "PRODUCT DESIGN · ENTERPRISE SOFTWARE",
     headline: ["Flow mode"],
     subline: "navigation and page layout for APplus ERP",

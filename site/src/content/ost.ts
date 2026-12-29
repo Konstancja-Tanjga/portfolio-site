@@ -46,6 +46,7 @@ export const ost: CaseStudy = {
   status: { state: "live" },
   group: "identity",
   cover: {
+    tone: "quantifiers",
     kicker: "VISUAL IDENTITY · EDUCATION",
     headline: ["∀ For every student,", "∃ there exists a talent"],
     subline: "Ogólnopolska Strefa Talentu",

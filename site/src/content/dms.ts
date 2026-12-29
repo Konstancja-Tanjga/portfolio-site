@@ -37,6 +37,7 @@ export const dms: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "documents",
     kicker: "PRODUCT DESIGN · ENTERPRISE SOFTWARE",
     headline: ["APplus", "Documents"],
     subline: "for APplus ERP",

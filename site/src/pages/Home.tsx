@@ -4,13 +4,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useReveal } from "../system/Reveal";
 import { reduced, useTilt } from "../system/motion";
 import { Counter } from "../system/Data";
-import { JourneyReadout, JourneyRuler, ScaleJourney } from "../system/ScaleJourney";
+import { JourneyGap, JourneyReadout, JourneyRuler, ScaleJourney } from "../system/ScaleJourney";
 import { Layers, TypeCover, firstDevice } from "../system/Cover";
 import { byGroup, findCase } from "../content";
 import type { CaseStudy } from "../content/types";
 import { asset } from "../system/asset";
 import { offScreen, sheet } from "../home/story";
 import { clients } from "../home/clients";
+import { Upholstery } from "../home/Upholstery";
+import { Kettle } from "../home/Kettle";
+import { Compose } from "../home/Compose";
 import { Sheet } from "../home/Sheet";
 import { QuickNav } from "../components/QuickNav";
 import { JumpBar } from "../components/JumpBar";
@@ -28,7 +31,11 @@ import { analyticsExploded } from "../home/exploded";
 export function Home() {
   const products = byGroup("product");
   // Practice is not on Home (Konstancja, 16 December 2026): it lives on
-  // /practice only, reached from the navigation.
+  // /practice only, reached from the navigation. The exception is the three
+  // courses, listed under Off screen (Konstancja, 29 December 2026).
+  const courses = ["reading-the-sky", "world-of-turtles", "world-of-sketches"]
+    .map((slug) => findCase(slug))
+    .filter((c): c is CaseStudy => c?.status.state === "live");
   const identity = byGroup("identity");
   const websites = byGroup("website");
   const award = findCase("erp-of-the-year");
@@ -50,6 +57,7 @@ export function Home() {
         <div className="hm-hero__stage" aria-hidden="true">
           <Layers
             motif={null}
+            within=".hm-hero"
             layers={[
               { src: "/work/applus-analytics/device/dashboards-2400.webp", label: "APplus Analytics" },
               { src: "/work/elly-ai-assistant/device/answer-desktop-2400.webp", label: "Elly, the AI assistant" },
@@ -141,9 +149,13 @@ export function Home() {
           </>
         )}
 
+        <Upholstery />
+
         <Numbers />
       </section>
       </div>
+
+      <JourneyGap from="component" to="token" />
 
       <section id="stop-how" className="page hm-how" aria-labelledby="about-heading">
         <div className="hm-how__head">
@@ -161,6 +173,8 @@ export function Home() {
         <Sheet data={sheet} />
       </section>
 
+      <JourneyGap from="token" to="pixel" />
+
       <section id="stop-off" className="page hm-off" aria-labelledby="off-heading">
         <h2 id="off-heading" className="hm-h2">Off screen</h2>
         <p className="hm-note">
@@ -168,11 +182,24 @@ export function Home() {
           apart in flight. Botanical illustration.{" "}
           <Link className="hm-link" to="/watercolours">The paintings</Link>
         </p>
+        <Kettle />
         <ul className="hm-plates">
           {offScreen.map((p) => (
             <li key={p.src} className="hm-plate">
               <img src={asset(p.src)} alt={p.alt} loading="lazy" decoding="async" />
               <span className="hm-plate__caption">{p.caption}</span>
+            </li>
+          ))}
+        </ul>
+        <h3 className="hm-courses__title">Three courses of my own</h3>
+        <ul className="hm-courses">
+          {courses.map((c) => (
+            <li key={c.slug}>
+              <Link className="hm-course" to={`/work/${c.slug}`}>
+                {c.cover.shot.src && <img src={asset(c.cover.shot.src)} alt="" loading="lazy" decoding="async" />}
+                <span className="hm-course__name">{c.title}</span>
+                <span className="hm-course__what">{c.what}</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -182,7 +209,7 @@ export function Home() {
         <h2 id="contact-heading" className="hm-contact__claim">
           Open to a lead or IC role, remote, B2B.
         </h2>
-        <a className="hm-contact__mail" href="mailto:tanjgakonstancja@gmail.com">tanjgakonstancja@gmail.com</a>
+        <Compose />
         <p className="hm-contact__links">
           <a href="https://linkedin.com/in/konstancja-tanjga">LinkedIn</a>
           <a href="https://github.com/konstancja-tanjga">GitHub</a>
@@ -313,7 +340,7 @@ function Tile({ study, index = 0, compact }: { study: CaseStudy; index?: number;
       onClick={carry}
     >
       <span className="hm-tile__cover" ref={cover}>
-        <TypeCover cover={study.cover} device={firstDevice(study)} />
+        <TypeCover cover={study.cover} device={firstDevice(study)} sign />
         <span className="hm-tile__scan" aria-hidden="true" />
         <span className="hm-tile__view" aria-hidden="true">View</span>
       </span>

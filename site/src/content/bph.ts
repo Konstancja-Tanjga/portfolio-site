@@ -28,6 +28,7 @@ export const bph: CaseStudy = {
   status: { state: "live" },
   group: "product",
   cover: {
+    tone: "catalogue",
     kicker: "PRODUCT DESIGN · ENTERPRISE SOFTWARE",
     headline: ["Best Practice", "Hub"],
     subline: "for APplus ERP",

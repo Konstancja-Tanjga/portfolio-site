@@ -6,6 +6,7 @@ import { asset } from "./asset";
 import { useTilt } from "./motion";
 import { Lane } from "./Wall";
 import { Motif, type MotifName } from "./Motif";
+import { CoverSign } from "./CoverSign";
 
 /**
  * The intro. The title first, set very large on the ground, with the
@@ -28,8 +29,9 @@ export function Cover({ cover, art: device }: { cover: CoverData; art?: string }
     const move = () => {
       frame = 0;
       const r = el.getBoundingClientRect();
-      // The image travels at 85% of the page's speed, a few pixels either way.
-      const y = Math.max(-r.height, Math.min(r.height, r.top)) * -0.15;
+      // The image travels at 85% of the page's speed. Upwards it stops at half
+      // the gap above it, or it would cover the row of tags at the page's top.
+      const y = Math.max(-12, Math.max(-r.height, Math.min(r.height, r.top)) * -0.15);
       el.style.setProperty("--cover-shift", `${y.toFixed(1)}px`);
     };
     const onScroll = () => {
@@ -98,8 +100,8 @@ export function Cover({ cover, art: device }: { cover: CoverData; art?: string }
  * drawn over them defaults to the chart; `motif={null}` draws none, which
  * the home hero uses: the signs belong to each study's own cover.
  */
-export function Layers({ layers, motif }: { layers: { src: string; label: string }[]; motif?: MotifName | null }) {
-  const tilt = useTilt<HTMLDivElement>(3);
+export function Layers({ layers, motif, within }: { layers: { src: string; label: string }[]; motif?: MotifName | null; /** A selector: the ancestor whose pointer the stack leans to. Its own box without it. */ within?: string }) {
+  const tilt = useTilt<HTMLDivElement>(within ? 5 : 3, within);
   return (
     <div className="layers" ref={tilt} style={{ "--layers": layers.length } as React.CSSProperties}>
       {layers.map((l, i) => (
@@ -122,7 +124,7 @@ export function Layers({ layers, motif }: { layers: { src: string; label: string
  * `cover.art` overrides it; without either the cover is type alone. The tile names and dates the link in text
  * below the cover, so the cover is hidden from assistive technology.
  */
-export function TypeCover({ cover, device, eager }: { cover: CoverData; device?: string; eager?: boolean }) {
+export function TypeCover({ cover, device, eager, sign }: { cover: CoverData; device?: string; eager?: boolean; /** Draw the project's sign, on the home page tiles. */ sign?: boolean }) {
   const parts = cover.credit.split("·").map((x) => x.trim());
   const orgRaw = cover.org ?? (parts.length === 3 ? parts[1] : undefined);
   // "Personal project" already in the kicker is not said twice
@@ -131,7 +133,8 @@ export function TypeCover({ cover, device, eager }: { cover: CoverData; device?:
   const art = cover.art?.src ?? device;
   const cls = ["tcover", art && "tcover--device", cover.art?.portrait && "tcover--portrait"].filter(Boolean).join(" ");
   return (
-    <span className={cls} aria-hidden="true">
+    <span className={cls} data-tone={cover.tone} aria-hidden="true">
+      {sign && cover.tone && <CoverSign tone={cover.tone} />}
       <span className="tcover__kicker">{cover.kicker}</span>
       {org && <span className="tcover__org">{org}</span>}
       <span className="tcover__headline">
