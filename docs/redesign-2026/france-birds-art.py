@@ -1,6 +1,7 @@
 from PIL import Image
 import numpy as np,os,subprocess
 Image.MAX_IMAGE_PIXELS=None
+for d in ('art/france','art/birds','out/birds'): os.makedirs(d,exist_ok=True)
 B=os.path.expanduser('~/Documents/Watercolors')
 def find(n):
     r=subprocess.run(['find',B,'-name',n],capture_output=True,text=True).stdout.split('\n'); assert r[0],n; return r[0]
