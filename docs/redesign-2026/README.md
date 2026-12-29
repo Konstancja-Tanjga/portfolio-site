@@ -273,3 +273,9 @@ With reduced motion nothing moves by itself: the birds are placed, the fabric ch
 ![The sky under Off screen](livelier-off-screen.jpg)
 ![The three courses](livelier-courses.jpg)
 ![The message window, settling](livelier-contact.jpg)
+
+### 29 December, later: full rows in Watercolours
+
+On her note that one picture alone in a row looks wrong, France grew from nine to twelve (the castle of the dukes of Brittany, the shipyard of Nantes, the tuffeau dwellings of Saumur) and Birds from three to eight (red kite, spoonbills, kestrel, griffon vultures, great cormorant), so both fill their rows of four. Made as in October: rooms generated empty (Figma AI), her scans composited in by [mockups2.py](mockups2.py); the red kite is her own mockup, cropped. The scans are prepared by [france-birds-art.py](france-birds-art.py), the jobs are in [mockups2-france-birds-jobs.json](mockups2-france-birds-jobs.json). The vultures and the cormorant come from her Instagram cards (964 px wide), as their scans were not on disk; replace them when the scans turn up.
+
+![The seven new mockups and the red kite](france-birds-mockups.jpg)

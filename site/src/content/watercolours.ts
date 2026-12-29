@@ -53,6 +53,9 @@ export const watercolours: Category[] = [
           { src: "/watercolours/architecture/france/07-great-elephant-from-nantes-mockup.jpg", thumb: "/watercolours/architecture/france/07-great-elephant-from-nantes-mockup-thumb.jpg", title: "The Great Elephant, Nantes" },
           { src: "/watercolours/architecture/france/08-levazereau-mockup.jpg", thumb: "/watercolours/architecture/france/08-levazereau-mockup-thumb.jpg", title: "Le Vazereau" },
           { src: "/watercolours/architecture/france/09-pierre-bertrand-couly-mockup.jpg", thumb: "/watercolours/architecture/france/09-pierre-bertrand-couly-mockup-thumb.jpg", title: "Pierre Bertrand Couly" },
+          { src: "/watercolours/architecture/france/10-chateau-des-ducs-de-bretagne-mockup.jpg", thumb: "/watercolours/architecture/france/10-chateau-des-ducs-de-bretagne-mockup-thumb.jpg", title: "Château des ducs de Bretagne" },
+          { src: "/watercolours/architecture/france/11-shipyard-of-nantes-mockup.jpg", thumb: "/watercolours/architecture/france/11-shipyard-of-nantes-mockup-thumb.jpg", title: "The shipyard, Nantes" },
+          { src: "/watercolours/architecture/france/12-tuffeau-dwellings-of-saumur-mockup.jpg", thumb: "/watercolours/architecture/france/12-tuffeau-dwellings-of-saumur-mockup-thumb.jpg", title: "Tuffeau dwellings, Saumur" },
         ],
       },
       {
@@ -128,6 +131,11 @@ export const watercolours: Category[] = [
       { src: "/watercolours/birds/01-flaming-na-krzesle-w-ramce-copy.jpg", thumb: "/watercolours/birds/01-flaming-na-krzesle-w-ramce-copy-thumb.jpg", title: "Flamingo on a chair" },
       { src: "/watercolours/birds/02-gaviota-i-monstera-copy.jpg", thumb: "/watercolours/birds/02-gaviota-i-monstera-copy-thumb.jpg", title: "Gaviota and monstera" },
       { src: "/watercolours/birds/03-glossy-ibis-mockup.jpg", thumb: "/watercolours/birds/03-glossy-ibis-mockup-thumb.jpg", title: "Ibis grzywiasty" },
+      { src: "/watercolours/birds/04-red-kite-mockup.jpg", thumb: "/watercolours/birds/04-red-kite-mockup-thumb.jpg", title: "Red kite" },
+      { src: "/watercolours/birds/05-spoonbills-barbate-mockup.jpg", thumb: "/watercolours/birds/05-spoonbills-barbate-mockup-thumb.jpg", title: "Spoonbills, Barbate" },
+      { src: "/watercolours/birds/06-kestrel-mockup.jpg", thumb: "/watercolours/birds/06-kestrel-mockup-thumb.jpg", title: "Kestrel" },
+      { src: "/watercolours/birds/07-griffon-vultures-mockup.jpg", thumb: "/watercolours/birds/07-griffon-vultures-mockup-thumb.jpg", title: "Griffon vultures" },
+      { src: "/watercolours/birds/08-great-cormorant-mockup.jpg", thumb: "/watercolours/birds/08-great-cormorant-mockup-thumb.jpg", title: "Great cormorant" },
     ],
   },
   {
