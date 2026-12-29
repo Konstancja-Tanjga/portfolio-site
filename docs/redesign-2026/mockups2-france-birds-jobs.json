@@ -1,0 +1,9 @@
+[
+ ["france", "10-chateau-des-ducs-de-bretagne", "rooms/bg-01.png", [176, 142, 78], 0.18, 1040, 942, 1000, true, 0.3],
+ ["france", "11-shipyard-of-nantes", "rooms/bg-02.png", [44, 46, 50], 0.0, 1060, 1060, 1000, true, 0.3],
+ ["france", "12-tuffeau-dwellings-of-saumur", "rooms/bg-03.png", [178, 146, 104], 0.3, 1060, 1150, 1000, true, 0.3],
+ ["birds", "05-spoonbills-barbate", "rooms/bg-04.png", [194, 160, 116], 0.32, 1060, 1312, 1000, true, 0.3],
+ ["birds", "06-kestrel", "rooms/bg-05.png", [96, 64, 42], 0.4, 1000, 1230, 1000, true, 0.1],
+ ["birds", "07-griffon-vultures", "rooms/bg-06.png", [30, 30, 32], 0.0, 960, 1215, 1000, true, 0.3],
+ ["birds", "08-double-crested-cormorant", "rooms/bg-07.png", [238, 235, 228], 0.0, 1040, 890, 960, false, 0.3]
+]
